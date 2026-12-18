@@ -178,7 +178,419 @@ canvas{max-width:100%;background:var(--bg);border-radius:6px}
 .lib-bar>i{display:block;height:100%;background:linear-gradient(90deg,#3b6ef5,#6ee7b7)}
 .lib-link{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 12px;margin:8px 0 10px;border-radius:10px;border:1px solid rgba(79,130,255,.28);background:rgba(79,130,255,.07);font-size:13px}
 
-</style><script src="https://identity.netlify.com/v1/netlify-identity-widget.js" async defer></script></head><body><div class="app"><nav id="nav"></nav><main id="v"></main></div><div id="fab"></div>
+
+/* === MINIMAL LINE ICONS & STABLE MOBILE NAV === */
+svg.i,.i{
+  width:19px!important;
+  height:19px!important;
+  flex:none;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.35!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.fabb svg.i{width:17px!important;height:17px!important;stroke-width:1.4!important}
+@media(max-width:760px){
+  nav button{
+    padding:7px 11px!important;
+    min-width:66px!important;
+    border-radius:14px!important;
+    border:1px solid transparent!important;
+    font-size:10.5px!important;
+    font-weight:500!important;
+    letter-spacing:0.01em;
+    gap:3px!important;
+  }
+  nav button.on{
+    background:rgba(139,92,246,0.18)!important;
+    color:#FFFFFF!important;
+    border-color:rgba(196,181,253,0.45)!important;
+    box-shadow:0 0 14px rgba(124,58,237,0.22)!important;
+    font-weight:600!important;
+  }
+  :root[data-theme="light"] nav button.on{
+    background:rgba(109,40,217,0.10)!important;
+    color:#4C1D95!important;
+    border-color:rgba(109,40,217,0.35)!important;
+    box-shadow:none!important;
+  }
+  .fabb{bottom:78px!important;right:14px!important;padding:9px 14px!important;font-size:12.5px!important}
+}
+
+
+/* === INLINE MINIMAL LINE ICONS (NO SYSTEM EMOJIS) === */
+svg.i.mi{
+  width:15px!important;
+  height:15px!important;
+  vertical-align:-2.5px;
+  margin-right:5px;
+  stroke-width:1.45!important;
+  display:inline-block;
+  flex:none;
+}
+button svg.i.mi{vertical-align:-2.5px}
+label svg.i.mi{vertical-align:-2.5px}
+
+</style><style id="mf-violet-theme">
+/* === NOCTURNAL VIOLET GLASS THEME — REFINED v2 === */
+:root{
+  --bg:#09070F;
+  --side:rgba(12,9,20,0.82);
+  --card:rgba(20,15,34,0.72);
+  --el:rgba(167,139,250,0.12);
+  --tx:#F6F4FA;
+  --mut:#ADA6C2;
+  --bd:rgba(255,255,255,0.09);
+  --acc:#7C3AED;
+  --accb:#8B5CF6;
+  --accs:#C4B5FD;
+  --pri:#FFFFFF;
+  --pas:rgba(255,255,255,0.06);
+  --ok:#6EE7B7;
+  --bad:#FCA5A5;
+  --fr:#DDD6FE;
+  --btx:#0B0812;
+  --dp:"Bricolage Grotesque",Manrope,"Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F5F3FB;
+  --side:rgba(255,255,255,0.92);
+  --card:rgba(255,255,255,0.96);
+  --el:rgba(109,40,217,0.08);
+  --tx:#18122B;
+  --mut:#5D5475;
+  --bd:rgba(76,29,149,0.13);
+  --acc:#6D28D9;
+  --accb:#7C3AED;
+  --accs:#5B21B6;
+  --pri:#4C1D95;
+  --pas:rgba(109,40,217,0.07);
+  --ok:#047857;
+  --bad:#B91C1C;
+  --fr:#4C1D95;
+  --btx:#FFFFFF;
+  color-scheme:light;
+}
+
+/* Ambient nocturnal radial violet glow canvas */
+html,body{
+  background:var(--bg);
+  color:var(--tx);
+  font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif;
+  font-size:15.5px;
+  line-height:1.58;
+}
+body{
+  background-image:
+    radial-gradient(58% 44% at 14% 10%, rgba(124,58,237,0.26) 0%, rgba(76,29,149,0.11) 44%, transparent 72%),
+    radial-gradient(46% 38% at 88% 20%, rgba(109,40,217,0.20) 0%, rgba(49,46,129,0.09) 48%, transparent 74%),
+    radial-gradient(56% 42% at 50% 94%, rgba(76,29,149,0.18) 0%, transparent 70%);
+  background-attachment:fixed;
+}
+:root[data-theme="light"] body{
+  background-image:
+    radial-gradient(55% 42% at 12% 10%, rgba(167,139,250,0.18) 0%, transparent 65%),
+    radial-gradient(48% 38% at 88% 18%, rgba(196,181,253,0.22) 0%, transparent 65%);
+}
+
+/* Balanced layout container */
+.app{grid-template-columns:236px 1fr}
+main{padding:22px clamp(16px,3.2vw,44px) 72px;max-width:1140px}
+.top{border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:10px;margin-bottom:18px;font-size:13px}
+
+/* Refined typographic scale */
+.br{padding:0 10px 16px}
+.br b{font:800 19px/1.05 var(--dp);letter-spacing:-0.01em;color:var(--tx)}
+.br small{color:var(--mut);font-size:11.5px;line-height:1.35}
+.eb{
+  font-style:normal;
+  font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--accs);
+  margin-bottom:6px;
+}
+h1.hero{
+  font:800 clamp(40px,5.4vw,66px)/.96 var(--dp);
+  letter-spacing:-0.02em;
+  margin:4px 0 8px;
+  color:#FFFFFF;
+  text-shadow:0 6px 30px rgba(139,92,246,0.26);
+}
+:root[data-theme="light"] h1.hero{color:#18122B;text-shadow:none}
+h2{font:800 clamp(26px,3.2vw,36px)/1.12 var(--dp);letter-spacing:-0.02em;margin:0 0 12px}
+h3{font:700 19px/1.25 var(--dp);letter-spacing:-0.01em;margin:16px 0 8px}
+.sub{font-size:clamp(16px,1.9vw,19.5px);margin:0}
+.sub2{font-size:14.5px;margin:4px 0 18px}
+
+/* Tabular clean figures for timers & counters */
+#dtimer,.tm,.dt-time,.day-meta,input,select{
+  font-family:Manrope,Inter,"Segoe UI",system-ui,sans-serif !important;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Frosted translucent glass sidebar & mobile dock */
+nav{
+  background:var(--side);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-right:1px solid var(--bd);
+  padding:18px 10px;
+}
+nav button{
+  border-radius:999px;
+  padding:8.5px 14px;
+  font-size:14px;
+  color:var(--mut);
+  font-weight:500;
+  transition:background .16s ease,color .16s ease;
+}
+nav button:hover{background:rgba(255,255,255,0.08);color:var(--tx)}
+nav button.on{
+  background:#FFFFFF;
+  color:#0B0812;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(124,58,237,0.30);
+}
+:root[data-theme="light"] nav button.on{background:#5B21B6;color:#FFFFFF}
+@media(max-width:760px){
+  .app,.app:has(nav.col){grid-template-columns:1fr}
+  main{padding:16px 14px 92px}
+  nav,nav.col{
+    background:rgba(12,9,20,0.90);
+    backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px);
+    border-top:1px solid rgba(255,255,255,0.10);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  }
+  nav button{border-radius:14px;padding:6px 9px;min-width:60px;font-size:10.5px}
+  :root[data-theme="light"] nav,:root[data-theme="light"] nav.col{background:rgba(255,255,255,0.95)}
+}
+
+/* Glassmorphic cards — clean uniform borders (no awkward curved left stripe!) */
+.c,.res-card,.plan-row,.drv-item,.ta-board,.ev-box{
+  background:var(--card);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  padding:18px 20px;
+}
+.note,.lib-bar{
+  background:rgba(20,15,34,0.68);
+  border:1px solid rgba(255,255,255,0.10) !important;
+  border-left:1px solid rgba(255,255,255,0.10) !important;
+  border-radius:18px !important;
+  padding:14px 16px;
+}
+:root[data-theme="light"] .note,:root[data-theme="light"] .lib-bar{
+  background:#FFFFFF;
+  border:1px solid rgba(76,29,149,0.14) !important;
+}
+
+.lib-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib-filters input,.lib-filters select{
+  min-width:140px;
+  padding:8px 13px !important;
+  font-size:13.5px !important;
+  border-radius:999px !important;
+}
+.lib-card{
+  background:linear-gradient(155deg,rgba(46,28,82,0.42) 0%,rgba(19,14,32,0.80) 100%);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:18px;
+  padding:15px;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.lib-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(196,181,253,0.44);
+  box-shadow:0 12px 30px rgba(91,33,182,0.22);
+}
+:root[data-theme="light"] .lib-card{background:#FFFFFF;border-color:rgba(76,29,149,0.12)}
+
+/* Signature glowing Featured Hero Card */
+.feat{
+  background:
+    radial-gradient(85% 95% at 22% 18%, rgba(167,139,250,0.42) 0%, transparent 58%),
+    linear-gradient(135deg, rgba(109,40,217,0.80) 0%, rgba(59,7,100,0.86) 54%, rgba(17,12,30,0.96) 100%);
+  border:1px solid rgba(221,214,254,0.26);
+  border-radius:22px;
+  padding:clamp(18px,3vw,30px);
+  min-height:210px;
+  box-shadow:0 18px 48px rgba(76,29,149,0.32),inset 0 1px 0 rgba(255,255,255,0.18);
+  color:#FFFFFF;
+}
+.feat h2,.feat h3,.feat b{color:#FFFFFF}
+.feat .eb{color:#EDE9FE}
+
+/* CRISP WHITE PILL PRIMARY BUTTONS (guaranteed high contrast!) */
+button.b,.b{
+  background:#FFFFFF !important;
+  color:#0B0812 !important;
+  border:1px solid #FFFFFF !important;
+  border-radius:999px !important;
+  font-family:Manrope,Inter,sans-serif !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  padding:9px 20px !important;
+  line-height:1.25 !important;
+  box-shadow:0 6px 20px rgba(124,58,237,0.26) !important;
+  transition:transform .14s ease,box-shadow .16s ease,opacity .14s ease !important;
+}
+button.b:hover,.b:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 26px rgba(139,92,246,0.40) !important;
+  filter:none !important;
+}
+button.b:disabled,.b:disabled{opacity:.42;transform:none;box-shadow:none !important}
+:root[data-theme="light"] button.b,:root[data-theme="light"] .b{
+  background:#5B21B6 !important;
+  color:#FFFFFF !important;
+  border-color:#5B21B6 !important;
+}
+
+/* Secondary translucent glass pills */
+button.b.l,.b.l{
+  background:rgba(255,255,255,0.07) !important;
+  color:#F6F4FA !important;
+  border:1px solid rgba(255,255,255,0.16) !important;
+  box-shadow:none !important;
+  font-weight:600 !important;
+}
+button.b.l:hover,.b.l:hover{
+  background:rgba(167,139,250,0.20) !important;
+  border-color:rgba(196,181,253,0.46) !important;
+  box-shadow:none !important;
+}
+:root[data-theme="light"] button.b.l,:root[data-theme="light"] .b.l{
+  background:rgba(109,40,217,0.06) !important;
+  color:#2E1065 !important;
+  border-color:rgba(109,40,217,0.18) !important;
+}
+.feat button.b.l,.feat .b.l{
+  background:rgba(255,255,255,0.14) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,0.26) !important;
+}
+.feat button.b.l:hover,.feat .b.l:hover{background:rgba(255,255,255,0.24) !important}
+
+/* Day-section pills */
+.day-secs button{
+  border-radius:999px !important;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.14);
+  color:var(--mut);
+  padding:7px 14px;
+  font-size:13.5px;
+}
+.day-secs button.on{
+  background:#FFFFFF;
+  color:#0B0812;
+  border-color:#FFFFFF;
+  font-weight:700;
+}
+:root[data-theme="light"] .day-secs button.on{background:#5B21B6;color:#FFFFFF;border-color:#5B21B6}
+
+/* Tags & badges */
+.lib-tag,.badge,.ev-badge,.ta-badge{
+  background:rgba(167,139,250,0.16);
+  color:#EDE9FE;
+  border:1px solid rgba(196,181,253,0.22);
+  border-radius:999px;
+}
+:root[data-theme="light"] .lib-tag,:root[data-theme="light"] .badge{
+  background:rgba(109,40,217,0.10);
+  color:#5B21B6;
+  border-color:rgba(109,40,217,0.16);
+}
+
+/* Inputs & Textareas */
+input,textarea,select,.inp{
+  background:rgba(14,10,24,0.78);
+  color:var(--tx);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:12px;
+  padding:8px 12px;
+}
+input:focus,textarea:focus,select:focus,.inp:focus{
+  outline:none;
+  border-color:rgba(196,181,253,0.68);
+  box-shadow:0 0 0 3px rgba(139,92,246,0.22);
+}
+:root[data-theme="light"] input,:root[data-theme="light"] textarea,:root[data-theme="light"] select,:root[data-theme="light"] .inp{
+  background:#FFFFFF;
+  color:#18122B;
+  border-color:rgba(76,29,149,0.18);
+}
+
+/* Progress bars */
+.bar{background:rgba(255,255,255,0.09);border-radius:999px;overflow:hidden}
+.bar>i,.bar>div,.bar>span,.ev-prog>i{
+  background:linear-gradient(90deg,#7C3AED 0%,#C4B5FD 100%);
+  border-radius:999px;
+  box-shadow:0 0 10px rgba(167,139,250,0.40);
+}
+
+/* Floating AI Professeur orb button — crisp high-contrast */
+.fabb{
+  background:linear-gradient(135deg,#6D28D9 0%,#4C1D95 100%) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(221,214,254,0.38) !important;
+  box-shadow:0 12px 30px rgba(76,29,149,0.58),0 0 0 3px rgba(139,92,246,0.18) !important;
+  border-radius:999px !important;
+  font-weight:700 !important;
+  letter-spacing:0.03em;
+  padding:11px 18px !important;
+}
+.fabp{
+  background:rgba(14,10,26,0.94);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(196,181,253,0.24);
+  border-radius:22px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.62);
+}
+:root[data-theme="light"] .fabp{background:rgba(255,255,255,0.97);border-color:rgba(109,40,217,0.18)}
+
+.msg.m,.msg.u{border-radius:16px}
+.msg.u{background:linear-gradient(135deg,#6D28D9,#4C1D95);color:#FFFFFF}
+.msg.m{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09)}
+.st-done{color:#6EE7B7}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(167,139,250,0.26);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(167,139,250,0.48)}
+
+/* === v3 micro-polish === */
+.lib-filters{display:flex !important;flex-wrap:wrap !important;gap:8px !important;align-items:center !important}
+.lib-filters input,.lib-filters select{width:auto !important;flex:1 1 145px !important;max-width:240px !important}
+.lib-filters input[type="search"],.lib-filters input:first-child{flex:2 1 210px !important;max-width:none !important}
+.c.note,.note,p.note,div.note,details.note,.lib-bar,.lib-wrap .note{border-left:1px solid rgba(255,255,255,0.10) !important;border:1px solid rgba(255,255,255,0.10) !important;border-radius:18px !important}
+:root[data-theme="light"] .note,:root[data-theme="light"] .lib-bar{border-left:1px solid rgba(76,29,149,0.14) !important;border:1px solid rgba(76,29,149,0.14) !important}
+.lib-card .bar,.lib-card progress{height:6px !important;background:rgba(255,255,255,0.09) !important;border-radius:999px !important;border:0 !important}
+[id*="timer"],[class*="timer"],.clock,.tm,b.tm,span.tm{font-family:Manrope,Inter,sans-serif !important;font-variant-numeric:tabular-nums !important}
+@media(max-width:760px){
+  .fabb{bottom:86px !important;right:14px !important;padding:9px 14px !important;font-size:12.5px !important}
+}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#09070F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MON FRANÇAIS">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+</head><body><div class="app"><nav id="nav"></nav><main id="v"></main></div><div id="fab"></div>
 <script>
 const $=s=>document.querySelector(s);
 let S={start:"",done:{},dp:{},dt:{},diag:null,cards:{},notes:[],log:{},sc:{},theme:"",rate:.85};
@@ -331,12 +743,12 @@ q:[["Nous ___ étudiants.",["sommes","êtes","sont"],0,"nous → sommes."],["Ell
 {t:"Bài 3 · Giống & mạo từ",th:`<p>Mọi danh từ Pháp đều <b>giống đực (m)</b> hoặc <b>giống cái (f)</b>; tiếng Việt không có nên phải <b>học danh từ kèm mạo từ</b>.</p><div class="sc"><table><tr><th></th><th>m</th><th>f</th><th>số nhiều</th></tr><tr><td>Xác định</td><td>le</td><td>la</td><td>les</td></tr><tr><td>Không xác định</td><td>un</td><td>une</td><td>des</td></tr></table></div><p>Trước nguyên âm hoặc h câm: <b>l'</b> (l'eau, l'ami). Gợi ý: -tion, -té thường là f; -ment, -age thường là m (có ngoại lệ). Số nhiều thêm -s (câm): <i>les livres</i> /le livʁ/.</p><p class="bad"><b>Lỗi hay mắc:</b> bỏ mạo từ, nói “le maison”.</p>`,
 q:[["___ maison",["le","la","l'"],1,"maison là giống cái → la maison."],["___ ami (một người bạn nam)",["un","une","des"],0,"ami giống đực → un ami."],["___ eau (nước)",["le","la","l'"],2,"eau bắt đầu bằng nguyên âm → l'eau."],["___ livres (nhiều quyển sách)",["le","les","la"],1,"Số nhiều xác định: les."]]},
 {t:"Bài 4 · Động từ nhóm 1 (-er) & phủ định",th:`<p>Hơn 90% động từ tiếng Pháp tận cùng <b>-er</b>. Bỏ -er, thêm đuôi:</p><div class="sc"><table><tr><th>parler (nói)</th><th>Đuôi</th></tr><tr><td>je parle</td><td>-e</td></tr><tr><td>tu parles</td><td>-es</td></tr><tr><td>il/elle parle</td><td>-e</td></tr><tr><td>nous parlons</td><td>-ons</td></tr><tr><td>vous parlez</td><td>-ez</td></tr><tr><td>ils/elles parlent</td><td>-ent</td></tr></table></div><p><b>Phát âm:</b> parle, parles, parlent đều đọc /paʁl/ — đuôi -s, -ent câm. <b>Phủ định:</b> ne + động từ + pas: <i>Je ne parle pas chinois.</i> Trước nguyên âm: <b>n'</b>: <i>Je n'habite pas à Paris.</i></p><p class="bad"><b>Lỗi hay mắc:</b> đặt pas trước động từ (“Je pas parle”); đọc đuôi -ent của ils.</p>`,q:[["Nous ___ (parler) français.",["parlons","parlez","parlent"],0,"nous → -ons."],["Je ___ habite pas à Paris.",["ne","n'","pas"],1,"habite bắt đầu bằng nguyên âm/h câm → n'."],["Ils ___ (parler) vite.",["parle","parlons","parlent"],2,"ils → -ent (câm)."],["Tu ___ (aimer) le café.",["aimes","aime","aimez"],0,"tu → -es."]]},
-{t:"Bài 5 · Số đếm 0–20 & tuổi",th:`<p>0 <b>zéro</b> · 1 <b>un</b> · 2 <b>deux</b> · 3 <b>trois</b> · 4 <b>quatre</b> · 5 <b>cinq</b> · 6 <b>six</b> · 7 <b>sept</b> · 8 <b>huit</b> · 9 <b>neuf</b> · 10 <b>dix</b></p><p>11 <b>onze</b> · 12 <b>douze</b> · 13 <b>treize</b> · 14 <b>quatorze</b> · 15 <b>quinze</b> · 16 <b>seize</b> · 17 <b>dix-sept</b> · 18 <b>dix-huit</b> · 19 <b>dix-neuf</b> · 20 <b>vingt</b></p><p><button class="b l" onclick="say('zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt',.7)">▶ Nghe 0–20</button></p><p><b>Hỏi tuổi:</b> Tu as quel âge ? — <i>J'ai vingt ans.</i> Nhớ: dùng <b>avoir</b>, luôn có “ans”.</p><p class="bad"><b>Lỗi hay mắc:</b> nhầm six/dix/huit về âm cuối; nói “Je suis vingt ans”.</p>`,q:[["“huit” là số mấy?",["6","8","10"],1,"huit = 8."],["J'ai ___ ans. (15 tuổi)",["quinze","quatorze","seize"],0,"15 = quinze."],["“seize” là?",["16","6","60"],0,"seize = 16."],["Cách hỏi tuổi đúng:",["Tu es quel âge ?","Tu as quel âge ?","Tu fais quel âge ?"],1,"Tuổi dùng avoir."]]},
+{t:"Bài 5 · Số đếm 0–20 & tuổi",th:`<p>0 <b>zéro</b> · 1 <b>un</b> · 2 <b>deux</b> · 3 <b>trois</b> · 4 <b>quatre</b> · 5 <b>cinq</b> · 6 <b>six</b> · 7 <b>sept</b> · 8 <b>huit</b> · 9 <b>neuf</b> · 10 <b>dix</b></p><p>11 <b>onze</b> · 12 <b>douze</b> · 13 <b>treize</b> · 14 <b>quatorze</b> · 15 <b>quinze</b> · 16 <b>seize</b> · 17 <b>dix-sept</b> · 18 <b>dix-huit</b> · 19 <b>dix-neuf</b> · 20 <b>vingt</b></p><p><button class="b l" onclick="say('zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize, dix-sept, dix-huit, dix-neuf, vingt',.7)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe 0–20</button></p><p><b>Hỏi tuổi:</b> Tu as quel âge ? — <i>J'ai vingt ans.</i> Nhớ: dùng <b>avoir</b>, luôn có “ans”.</p><p class="bad"><b>Lỗi hay mắc:</b> nhầm six/dix/huit về âm cuối; nói “Je suis vingt ans”.</p>`,q:[["“huit” là số mấy?",["6","8","10"],1,"huit = 8."],["J'ai ___ ans. (15 tuổi)",["quinze","quatorze","seize"],0,"15 = quinze."],["“seize” là?",["16","6","60"],0,"seize = 16."],["Cách hỏi tuổi đúng:",["Tu es quel âge ?","Tu as quel âge ?","Tu fais quel âge ?"],1,"Tuổi dùng avoir."]]},
 {t:"Bài 6 · aller, faire & futur gần",th:`<div class="sc"><table><tr><th></th><th>aller (đi)</th><th>faire (làm)</th></tr><tr><td>je</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>vas</td><td>fais</td></tr><tr><td>il/elle</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>allez</td><td>faites</td></tr><tr><td>ils/elles</td><td>vont</td><td>font</td></tr></table></div><p><b>Futur proche:</b> aller (chia) + động từ nguyên mẫu: <i>Je vais manger.</i> (Tôi sắp ăn.) <b>faire</b> dùng với thể thao, việc nhà, thời tiết: <i>faire du sport, faire la cuisine, il fait beau.</i></p><p class="bad"><b>Lỗi hay mắc:</b> nói “vous faisez” (đúng: <b>vous faites</b>); chia cả hai động từ sau aller.</p>`,q:[["Nous ___ au marché.",["allons","allez","vont"],0,"nous → allons."],["Vous ___ du sport.",["faisez","faites","font"],1,"vous → faites (bất quy tắc)."],["Je ___ manger. (sắp ăn)",["vais","vas","va"],0,"je → vais."],["Ils ___ à Paris.",["vont","va","allons"],0,"ils → vont."]]},
 {t:"Bài 7 · Câu hỏi & tính từ sở hữu",th:`<p><b>3 cách hỏi:</b> lên giọng (<i>Tu parles français ?</i>), <b>Est-ce que</b> (<i>Est-ce que tu parles français ?</i>), đảo ngữ (<i>Parles-tu français ?</i>). <b>Từ hỏi:</b> où (đâu), quand (khi nào), comment (thế nào), pourquoi (tại sao), qui (ai), que/quoi (gì).</p><div class="sc"><table><tr><th>Của…</th><th>m</th><th>f</th><th>số nhiều</th></tr><tr><td>tôi</td><td>mon</td><td>ma</td><td>mes</td></tr><tr><td>bạn</td><td>ton</td><td>ta</td><td>tes</td></tr><tr><td>anh/cô ấy</td><td>son</td><td>sa</td><td>ses</td></tr><tr><td>chúng tôi</td><td colspan="2">notre</td><td>nos</td></tr><tr><td>các bạn</td><td colspan="2">votre</td><td>vos</td></tr><tr><td>họ</td><td colspan="2">leur</td><td>leurs</td></tr></table></div><p>Tính từ sở hữu hợp với <b>danh từ</b>, không hợp với người sở hữu. Trước nguyên âm dùng mon/ton/son: <i>mon amie</i>.</p>`,dl:[["— Où habites-tu ?","Bạn sống ở đâu?"],["— J'habite à Hanoï. Et toi ?","Tôi sống ở Hà Nội. Còn bạn?"],["— Moi, j'habite à Lyon. Tu parles français ?","Tôi sống ở Lyon. Bạn nói tiếng Pháp không?"]],q:[["___ famille (gia đình của tôi)",["mon","ma","mes"],1,"famille giống cái → ma."],["___ amie (bạn gái của tôi)",["ma","mon","mes"],1,"Trước nguyên âm dùng mon."],["Từ hỏi “ở đâu”:",["où","quand","pourquoi"],0,"où = ở đâu."],["___ livres (sách của họ)",["leur","leurs","son"],1,"Danh từ số nhiều → leurs."]]},
 {t:"Bài 8 · Giới từ nơi chốn: à, au, dans, sur…",th:`<p><b>à</b> + địa điểm/thành phố: <i>à Hanoï, à la maison</i>. <b>à + le = au</b> (<i>au café</i>), <b>à + les = aux</b> (<i>aux États-Unis</i>), <b>à l'</b> trước nguyên âm (<i>à l'école</i>). <b>en</b> + nước giống cái: <i>en France, en Chine</i>.</p><p><b>dans</b> (trong) · <b>sur</b> (trên) · <b>sous</b> (dưới) · <b>devant</b> (trước) · <b>derrière</b> (sau) · <b>à côté de</b> (cạnh) · <b>chez</b> (ở nhà ai): <i>chez moi</i>.</p><p class="bad"><b>Lỗi hay mắc:</b> nói “à le café”, “à la école” (đúng: <b>au café</b>, <b>à l'école</b>).</p>`,q:[["Je vais ___ café.",["au","à la","aux"],0,"à + le = au."],["Nous allons ___ école.",["au","à la","à l'"],2,"école bắt đầu bằng nguyên âm → à l'."],["Le chat est ___ la table. (trên bàn)",["sous","sur","dans"],1,"sur = trên."],["J'habite ___ France.",["à","en","au"],1,"Nước giống cái → en France."]]},
 {t:`Bài 9 · Đại từ nhân xưng & động từ nhóm 2`,th:`<p><b>tu</b> = thân mật (bạn bè, người nhỏ tuổi); <b>vous</b> = lịch sự (người lạ, người lớn tuổi, cấp trên) hoặc số nhiều. <b>on</b> = “người ta / chúng ta” (nói thường ngày), chia như il. <b>Nhóm 2</b> (-ir, thêm -iss- ở số nhiều):</p><div class='sc'><table><tr><th>finir (kết thúc)</th><th>choisir (chọn)</th></tr><tr><td>je finis</td><td>je choisis</td></tr><tr><td>tu finis</td><td>tu choisis</td></tr><tr><td>il finit</td><td>il choisit</td></tr><tr><td>nous finissons</td><td>nous choisissons</td></tr><tr><td>vous finissez</td><td>vous choisissez</td></tr><tr><td>ils finissent</td><td>ils choisissent</td></tr></table></div><p class='bad'><b>Lỗi hay mắc:</b> dùng tu với người lạ hoặc thầy cô; quên -iss- ở nous/vous/ils.</p>`,q:[[`Bạn nói chuyện với giáo viên, dùng:`,[`tu`,`vous`,`on`],1,`Người lớn tuổi/cấp trên → vous.`],[`Nous ___ (finir) à six heures.`,[`finissons`,`finons`,`finissent`],0,`nous → finissons.`],[`On ___ (parler) français ici.`,[`parlons`,`parle`,`parlent`],1,`on chia như il → parle.`],[`Tu ___ (choisir) un livre.`,[`choisis`,`choisit`,`choisisses`],0,`tu → choisis.`]]},
-{t:`Bài 10 · Giờ giấc, thứ & tháng`,th:`<p><b>Quelle heure est-il ?</b> → <i>Il est trois heures.</i> · <b>et quart</b> (+15) · <b>et demie</b> (+30) · <b>moins le quart</b> (−15) · <b>midi</b> (12h) · <b>minuit</b> (0h). Ví dụ: <i>Il est neuf heures moins le quart</i> = 8h45.</p><p><b>Thứ:</b> lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche (không viết hoa) <button class='b l' onclick="say('lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche',.7)">▶</button></p><p><b>Tháng:</b> janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre <button class='b l' onclick="say('janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre',.7)">▶</button></p><p><b>Ngày:</b> <i>Nous sommes le 17 décembre.</i> (ngày mùng 1 dùng <i>le premier</i>)</p><p class='bad'><b>Lỗi hay mắc:</b> viết hoa thứ/tháng như tiếng Anh; quên heures.</p>`,q:[[`3h30 nói là:`,[`trois heures et quart`,`trois heures et demie`,`trois heures moins le quart`],1,`et demie = rưỡi.`],[`Ngày sau lundi là:`,[`mercredi`,`mardi`,`dimanche`],1,`lundi → mardi.`],[`“août” là tháng mấy?`,[`6`,`8`,`10`],1,`août = tháng 8.`],[`“Il est neuf heures moins le quart” là mấy giờ?`,[`9h15`,`8h45`,`9h45`],1,`moins le quart = kém 15 phút → 8h45.`]]},
+{t:`Bài 10 · Giờ giấc, thứ & tháng`,th:`<p><b>Quelle heure est-il ?</b> → <i>Il est trois heures.</i> · <b>et quart</b> (+15) · <b>et demie</b> (+30) · <b>moins le quart</b> (−15) · <b>midi</b> (12h) · <b>minuit</b> (0h). Ví dụ: <i>Il est neuf heures moins le quart</i> = 8h45.</p><p><b>Thứ:</b> lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche (không viết hoa) <button class='b l' onclick="say('lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche',.7)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button></p><p><b>Tháng:</b> janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre <button class='b l' onclick="say('janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre',.7)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button></p><p><b>Ngày:</b> <i>Nous sommes le 17 décembre.</i> (ngày mùng 1 dùng <i>le premier</i>)</p><p class='bad'><b>Lỗi hay mắc:</b> viết hoa thứ/tháng như tiếng Anh; quên heures.</p>`,q:[[`3h30 nói là:`,[`trois heures et quart`,`trois heures et demie`,`trois heures moins le quart`],1,`et demie = rưỡi.`],[`Ngày sau lundi là:`,[`mercredi`,`mardi`,`dimanche`],1,`lundi → mardi.`],[`“août” là tháng mấy?`,[`6`,`8`,`10`],1,`août = tháng 8.`],[`“Il est neuf heures moins le quart” là mấy giờ?`,[`9h15`,`8h45`,`9h45`],1,`moins le quart = kém 15 phút → 8h45.`]]},
 {t:`Bài 11 · Gia đình, nghề nghiệp & quốc tịch`,th:`<p><b>Gia đình:</b> le père, la mère, le frère, la sœur, le fils, la fille, les parents. <b>Quốc tịch/nghề</b> đổi theo giống: thêm <b>-e</b> cho giống cái: <i>français → française, étudiant → étudiante, vietnamien → vietnamienne</i> (gấp đôi n).</p><p>Nói nghề, <b>không dùng mạo từ</b>: <i>Il est médecin.</i> · <i>Elle est professeure.</i> Còn <i>C'est un médecin.</i> thì có mạo từ.</p><p class='bad'><b>Lỗi hay mắc:</b> nói “Elle est étudiant” (thiếu -e); “Il est un médecin”.</p>`,q:[[`Elle est ___. (người Việt Nam)`,[`vietnamien`,`vietnamienne`,`vietnamiens`],1,`Giống cái thêm -e, gấp đôi n.`],[`Il est ___. (bác sĩ)`,[`médecin`,`un médecin`,`le médecin`],0,`Sau être, nghề không dùng mạo từ.`],[`Ma ___ (chị/em gái) habite à Lyon.`,[`frère`,`sœur`,`fils`],1,`sœur = chị/em gái.`],[`Elle est ___. (sinh viên)`,[`étudiant`,`étudiante`,`étudiants`],1,`Giống cái → étudiante.`]]},
 {t:`Bài 12 · Ăn uống & mua sắm`,th:`<p><b>Mạo từ bộ phận</b> (một phần/một lượng): <b>du</b> (m), <b>de la</b> (f), <b>de l'</b> (nguyên âm), <b>des</b> (nhiều): <i>Je mange du pain, de la viande. Je bois de l'eau.</i> Sau <b>phủ định</b> chuyển thành <b>de / d'</b>: <i>Je ne mange pas de pain.</i></p><p><b>Mua sắm:</b> Je voudrais… (Tôi muốn…) · C'est combien ? / Ça coûte combien ? · Ça fait deux euros. · Vous avez…?</p><p class='bad'><b>Lỗi hay mắc:</b> “Je ne mange pas du pain”; dùng le/la khi nói chung chung thay vì lượng.</p>`,dl:[[`— Bonjour, je voudrais du pain, s'il vous plaît.`,`Chào, tôi muốn mua bánh mì.`],[`— Voilà. Ça fait deux euros.`,`Của bạn đây. Hai euro.`],[`— Merci, au revoir !`,`Cảm ơn, tạm biệt!`]],q:[[`Je mange ___ pain.`,[`du`,`de la`,`des`],0,`pain giống đực → du.`],[`Je bois ___ eau.`,[`de l'`,`du`,`de la`],0,`eau bắt đầu bằng nguyên âm → de l'.`],[`Je ne mange pas ___ viande.`,[`de la`,`de`,`des`],1,`Sau phủ định: de.`],[`Hỏi giá:`,[`Ça coûte combien ?`,`Ça va combien ?`,`Où coûte ?`],0,`Ça coûte combien ? = bao nhiêu tiền?`]]},
 {t:`Bài 13 · prendre, venir, vouloir, pouvoir`,th:`<div class='sc'><table><tr><th></th><th>prendre</th><th>venir</th><th>vouloir</th><th>pouvoir</th></tr><tr><td>je</td><td>prends</td><td>viens</td><td>veux</td><td>peux</td></tr><tr><td>tu</td><td>prends</td><td>viens</td><td>veux</td><td>peux</td></tr><tr><td>il/elle</td><td>prend</td><td>vient</td><td>veut</td><td>peut</td></tr><tr><td>nous</td><td>prenons</td><td>venons</td><td>voulons</td><td>pouvons</td></tr><tr><td>vous</td><td>prenez</td><td>venez</td><td>voulez</td><td>pouvez</td></tr><tr><td>ils/elles</td><td>prennent</td><td>viennent</td><td>veulent</td><td>peuvent</td></tr></table></div><p><b>prendre</b> = lấy, đi (phương tiện), ăn/uống: <i>Je prends le train. Il prend un café.</i> <b>venir</b> = đến. <b>vouloir</b> = muốn, <b>pouvoir</b> = có thể, cả hai đi với động từ nguyên mẫu: <i>Je veux manger. Tu peux venir ?</i> Lịch sự: <b>Je voudrais</b>… (tôi muốn…).</p><p class='bad'><b>Lỗi hay mắc:</b> viết “il prends” (đúng: il prend); chia cả hai động từ (“je veux mange”).</p>`,q:[[`Nous ___ le train à neuf heures.`,[`prenons`,`prenez`,`prennent`],0,`nous → prenons.`],[`Vous ___ (pouvoir) venir demain ?`,[`pouvez`,`peux`,`peut`],0,`vous → pouvez.`],[`Je ___ un café. (muốn)`,[`veux`,`veut`,`voulons`],0,`je → veux.`],[`Ils ___ (venir) de Lyon.`,[`vient`,`viennent`,`venons`],1,`ils → viennent.`]]},
@@ -358,7 +770,7 @@ const NAV=[["dash","Tổng quan"],["prof","PROFESSEUR"],["plan","Lộ trình"],[
 let tab="dash",ps=0,li=0,dir=0,flip=0,pv="A1";
 let curDay=1,dsec="voc",DQ={};
 function go(t){tab=t;if(t!="day"&&/^#\/lesson\/day-/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}draw()}
-function openDay(d,sec){d=Math.max(1,Math.min(365,+d||1));curDay=d;if(sec)dsec=sec;tab="day";const h="#/lesson/day-"+d;if(location.hash!=h)location.hash=h;draw()}
+function openDay(d,sec){d=Math.max(1,Math.min(365,+d||1));curDay=d;if(sec)dsec=sec;tab="day";const h="#/lesson/day-"+d;try{if(location.hash!=h)history.replaceState(null,"",location.pathname+location.search+h)}catch(e){}draw()}
 
 function encodeSync(obj){
   const json=JSON.stringify(obj);
@@ -435,7 +847,7 @@ function applySyncHash(hashStr){
 }
 
 function parseRoute(){if(applySyncHash())return false;const m=location.hash.match(/^#\/lesson\/day-(\d+)$/);if(m){const d=+m[1];if(d>=1&&d<=365){curDay=d;tab="day";return true}}return false}
-addEventListener("hashchange",()=>{if(parseRoute())draw();else if(tab=="day"){tab="plan";draw()}});
+addEventListener("hashchange",()=>{if(parseRoute())draw()});
 function say(t,r){try{if(!("speechSynthesis"in window)||!window.SpeechSynthesisUtterance){msg("Trình duyệt này không hỗ trợ đọc giọng nói. Hãy dùng Chrome hoặc Edge.");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t||""));u.lang="fr-FR";u.rate=r||S.rate||1;const vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];const v=vs.find(x=>x.lang&&x.lang.replace("_","-").startsWith("fr"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){console.warn("TTS unavailable:",e);msg("Không phát được âm thanh tự động trong khung xem trước này. Hãy mở file index.html trên Chrome/Edge để nghe giọng Pháp.")}}
 function msg(t){let e=$('#tt');if(!e){e=document.createElement('div');e.id='tt';e.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--pri);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:9';document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(e.k);e.k=setTimeout(()=>e.hidden=true,4000)}
 const E=s=>s.replace(/'/g,"\\'");
@@ -443,7 +855,7 @@ const streak=()=>{let n=0,d=new Date(td());if(!S.log[td()])d.setDate(d.getDate()
 const nDone=()=>Object.keys(S.done).length;
 const mast=()=>Object.values(S.cards).filter(c=>c.i>=7).length;
 const due=()=>V.filter(w=>!S.cards[w.f]||S.cards[w.f].due<=Date.now());
-const IC={prof:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',dash:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',lib:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',plan:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',les:'<path d="M2 4h6a4 4 0 014 4v13a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v13a3 3 0 013-3h7z"/>',voc:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',gram:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',pr:'<path d="M3 14v-2a9 9 0 0118 0v2"/><path d="M21 15a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2zM3 15a2 2 0 002 2h1v-6H5a2 2 0 00-2 2z"/>',spk:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/>',note:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',out:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',set:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'};
+const IC={prof:'<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v4.5c2.2 1.8 9.8 1.8 12 0v-4.5"/>',dash:'<rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/>',lib:'<path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19"/><path d="M7.5 3H19v18H7.5A2.5 2.5 0 0 1 5 18.5v-13A2.5 2.5 0 0 1 7.5 3z"/>',plan:'<path d="M3.5 6.5l5.5-3 6 3 5.5-3v14l-5.5 3-6-3-5.5 3z"/><path d="M9 3.5v14M15 6.5v14"/>',les:'<path d="M2.5 4.5H8a4 4 0 0 1 4 4v11.5a3 3 0 0 0-3-2.5H2.5z"/><path d="M21.5 4.5H16a4 4 0 0 0-4 4v11.5a3 3 0 0 1 3-2.5h6.5z"/>',voc:'<path d="M4.5 7V4.5h15V7M9.5 19.5h5M12 4.5v15"/>',gram:'<path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h.01M4 12h.01M4 17.5h.01"/>',pr:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="17" y="13" width="3.5" height="5.5" rx="1.5"/><rect x="3.5" y="13" width="3.5" height="5.5" rx="1.5"/>',spk:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/>',note:'<path d="M12.5 19.5H20"/><path d="M16.5 4a2 2 0 0 1 2.8 2.8L7.5 18.6 3.5 19.5l.9-4z"/>',out:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',set:'<path d="M4.5 20.5v-6M4.5 9.5v-6M12 20.5v-8M12 7.5v-4M19.5 20.5v-4.5M19.5 11v-7.5M2 14.5h5M9.5 8h5M17 16h5"/>'};
 function wk(){const d=[...Array(7)].map((_,i)=>{const x=new Date(td());x.setDate(x.getDate()-6+i);const k=x.toISOString().slice(0,10);return[k.slice(8)+"/"+k.slice(5,7),Math.round((S.min&&S.min[k]||0)/60)]}),m=Math.max(10,...d.map(x=>x[1])),P=d.map((x,i)=>[22+i*39,82-x[1]/m*58]);
 return`<svg viewBox="0 0 280 112" width="100%" role="img" aria-label="Thời gian học 7 ngày gần nhất (phút)"><line x1="8" y1="82" x2="272" y2="82" stroke="var(--bd)"/><polyline points="${P.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--accb)" stroke-width="2.5" stroke-linejoin="round"/>`+P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--accb)" tabindex="0"><title>${d[i][0]}: ${d[i][1]} phút</title></circle><text x="${p[0]}" y="${p[1]-10}" font-size="10" text-anchor="middle" fill="var(--tx)">${d[i][1]||""}</text><text x="${p[0]}" y="100" font-size="9.5" text-anchor="middle" fill="var(--mut)">${d[i][0]}</text>`).join("")+`</svg><p class="m" style="font-size:13px">Số phút học mỗi ngày (tính khi trang đang mở và có thao tác). Rê chuột hoặc chạm vào điểm để xem.</p>`}
 function gram(){let h=`<span class="eb">Ngữ pháp</span><h2>Danh mục ngữ pháp</h2><p class="note">Mỗi mục mở bài học tương ứng. Phần trăm là điểm bài tập gần nhất của bạn.</p>`;
@@ -499,7 +911,7 @@ const PR=[["bon","bɔ̃","Nguyên âm mũi /ɔ̃/","Môi tròn vừa, lưỡi th
 const mode=async()=>{try{if(S.ai&&S.ai.ep)return"AI qua Cloudflare Worker ("+esc(S.ai.ep)+")";if(window.claude&&typeof claude.use=="function"){const sm=await claude.use("sample");if(sm)return"AI qua Claude (chế độ xem trước)"}return"Chế độ tự chạy trong trình duyệt (offline + bộ chấm rubric /25)"}catch(e){return"Chế độ tự chạy trong trình duyệt (offline + bộ chấm rubric /25)"}};
 const PMODES={
   super_prof:{
-    lb:"⚡ Siêu cấp 3-trong-1 · ULIS × Viện Pháp (IFV)",
+    lb:"Siêu cấp 3-trong-1 · ULIS × Viện Pháp (IFV)",
     desc:"Tích hợp đồng thời 3 trụ cột trong MỌI câu trả lời & bài chấm: (1) Approche actionnelle & sửa lỗi giao thoa Việt–Pháp, (2) Tư duy giám khảo DELF/DALF (rubric /25, chống liệt <5/25), (3) Phân tích học thuật & văn phong nâng cao kiểu ULIS.",
     sys:"CHẾ ĐỘ SIÊU CẤP 3-TRONG-1 (tổng hợp chuẩn công khai của Khoa NN&VH Pháp – ULIS/ĐHQGHN, Viện Pháp tại Việt Nam – IFV và France Éducation international; KHÔNG mạo danh giảng viên thật hay đại diện chính thức): luôn kết hợp đồng thời 3 góc nhìn trong mọi phản hồi:\n1) GIAO TIẾP HÀNH ĐỘNG & SỬA LỖI VIỆT–PHÁP (CECRL): bắt lỗi giao thoa điển hình (âm cuối, liaison, âm mũi, giống danh từ/mạo từ, dịch từng từ Việt–Pháp, PC vs imparfait).\n2) GIÁM KHẢO DELF/DALF (IFV): chiến lược thực chiến, chấm tham khảo thang /25 theo 4 tiêu chí (Respect de la consigne, Lexique, Morphosyntaxe, Cohérence/Prononciation), nhắc ngưỡng đạt ≥50/100 tổng và không kỹ năng nào dưới 5/25.\n3) HỌC THUẬT CHUYÊN SÂU (ULIS): phân tích bản chất ngữ pháp–ngữ nghĩa, đối chiếu Việt–Pháp, gợi ý diễn đạt nâng cấp (registre courant/soutenu) và mở rộng dẫn chứng xã hội/văn hóa Pháp ngữ.\nMọi lượt sửa bài đều trình bày gọn rõ: (a) Đánh giá giao tiếp & điểm ước lượng, (b) Lỗi cần sửa → Câu chuẩn, (c) Bản nâng cấp B1/B2/C1, (d) Gợi ý cho lượt tiếp theo."
   }
@@ -567,7 +979,7 @@ function smartChat(t,k,A){
   if(isEnd){
     const userMsgs=(A||[]).filter(m=>m.r==="u").map(m=>m.t);
     const allFixes=userMsgs.flatMap(profCheckFr);
-    return{t:`FR: Merci beaucoup pour cette conversation ! À très bientôt !\n\n📊 **Tổng kết nhanh buổi trò chuyện (${userMsgs.length} lượt nói):**\n`+(allFixes.length?`Các lỗi nên lưu lại để ôn:\n- ${[...new Set(allFixes)].join("\n- ")}`:`✓ Chưa phát hiện lỗi ngữ pháp cơ bản nào trong các câu vừa rồi — rất tốt!`)+`\n\nBạn muốn mở chủ đề mới hay qua luyện thi DELF ngay?`,m:"Trợ lý tương tác"};
+    return{t:`FR: Merci beaucoup pour cette conversation ! À très bientôt !\n\n**Tổng kết nhanh buổi trò chuyện (${userMsgs.length} lượt nói):**\n`+(allFixes.length?`Các lỗi nên lưu lại để ôn:\n- ${[...new Set(allFixes)].join("\n- ")}`:`✓ Chưa phát hiện lỗi ngữ pháp cơ bản nào trong các câu vừa rồi — rất tốt!`)+`\n\nBạn muốn mở chủ đề mới hay qua luyện thi DELF ngay?`,m:"Trợ lý tương tác"};
   }
 
   if(isGreet&&raw.length<45){
@@ -578,11 +990,11 @@ function smartChat(t,k,A){
     const words=raw.split(/\s+/).filter(Boolean).length;
     let rep=`FR: Merci pour votre texte ! Regardons ensemble ce qu'on peut améliorer.\n\n`;
     if(fixes.length){
-      rep+=`**🔧 Các lỗi phát hiện & cách sửa:**\n- ${fixes.join("\n- ")}\n\n`;
+      rep+=`**Các lỗi phát hiện & cách sửa:**\n- ${fixes.join("\n- ")}\n\n`;
     }else{
       rep+=`**✓ Nhận xét nhanh:** Chưa thấy lỗi ngữ pháp/chính tả kinh điển nào trong đoạn bạn gửi (${words} từ).\n\n`;
     }
-    rep+=`**💡 Gợi ý nâng cấp:** thử thêm từ nối (*parce que, mais, d'abord, ensuite, cependant*) và gửi lại câu đã sửa để mình xem cùng nhé! Bạn muốn mình hỏi tiếp câu tiếng Pháp liên quan không?`;
+    rep+=`**Gợi ý nâng cấp:** thử thêm từ nối (*parce que, mais, d'abord, ensuite, cependant*) và gửi lại câu đã sửa để mình xem cùng nhé! Bạn muốn mình hỏi tiếp câu tiếng Pháp liên quan không?`;
     return{t:rep,m:"Trợ lý tương tác"};
   }
 
@@ -590,7 +1002,7 @@ function smartChat(t,k,A){
     const myV=(S.myVoc||[]).find(x=>ql.includes(x.f.toLowerCase())||ql.includes((x.vi||"").toLowerCase()));
     const v=myV||V.find(x=>ql.includes(x.f.toLowerCase())||wArr.includes((x.vi||"").toLowerCase()));
     if(v){
-      return{t:`FR: Bien sûr ! Voici le mot « ${v.f} ».\n\n**${v.f}** ${v.ipa?`/${v.ipa}/`:""} — **${v.vi}**\nVí dụ: *${v.ex||""}* ${v.exv?`(${v.exv})`:""}\n\n👉 **Tương tác ngay:** bạn thử đặt **1 câu tiếng Pháp** có từ **${v.f}** rồi gửi lại mình xem nhé!`,m:"Trợ lý tương tác"};
+      return{t:`FR: Bien sûr ! Voici le mot « ${v.f} ».\n\n**${v.f}** ${v.ipa?`/${v.ipa}/`:""} — **${v.vi}**\nVí dụ: *${v.ex||""}* ${v.exv?`(${v.exv})`:""}\n\n**Tương tác ngay:** bạn thử đặt **1 câu tiếng Pháp** có từ **${v.f}** rồi gửi lại mình xem nhé!`,m:"Trợ lý tương tác"};
     }
   }
 
@@ -604,8 +1016,8 @@ function smartChat(t,k,A){
     const L_use=best?best.l:gObj;
     const L_t=best?`${best.lv} · ${best.l.t}`:(gObj.t||"Bài học hôm nay");
     const summary=(L_use.th||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,480);
-    const exQ=L_use.q&&L_use.q[0]?`\n\n🎯 **Thử sức nhanh:** ${L_use.q[0][0]}\nBạn chọn đáp án nào (${(L_use.q[0][1]||[]).join(" / ")})? Trả lời để mình chữa ngay!`:`\n\nBạn thử viết **1 câu ví dụ** áp dụng bài này rồi gửi lại mình nhé!`;
-    return{t:`FR: Voyons la règle de grammaire ensemble !\n\n📘 **${L_t}**\n${summary}…${exQ}`,m:"Trợ lý tương tác",o:best&&{lv:best.lv,i:best.i}};
+    const exQ=L_use.q&&L_use.q[0]?`\n\n**Thử sức nhanh:** ${L_use.q[0][0]}\nBạn chọn đáp án nào (${(L_use.q[0][1]||[]).join(" / ")})? Trả lời để mình chữa ngay!`:`\n\nBạn thử viết **1 câu ví dụ** áp dụng bài này rồi gửi lại mình nhé!`;
+    return{t:`FR: Voyons la règle de grammaire ensemble !\n\n**${L_t}**\n${summary}…${exQ}`,m:"Trợ lý tương tác",o:best&&{lv:best.lv,i:best.i}};
   }
 
   // Default: true interactive French/Vietnamese conversation turn!
@@ -613,7 +1025,7 @@ function smartChat(t,k,A){
   let reply=`FR: `;
   if(looksFr){
     reply+=`${fixes.length?"Très bon essai ! J'ai noté un petit point à corriger. ":"Bravo, c'est clair et naturel ! "}${nextQ.fr}\n\n`;
-    if(fixes.length)reply+=`**🔧 Góp ý sửa nhanh:**\n- ${fixes.join("\n- ")}\n\n`;
+    if(fixes.length)reply+=`**Góp ý sửa nhanh:**\n- ${fixes.join("\n- ")}\n\n`;
     reply+=`*(Dịch câu hỏi tiếp theo: ${nextQ.vi})*\nTrả lời bằng 1–2 câu tiếng Pháp để mình tiếp lời bạn nhé!`;
   }else{
     reply+=`${nextQ.fr}\n\nMình hiểu ý bạn rồi! Để luyện phản xạ tốt hơn, bạn thử nói/viết ý đó bằng tiếng Pháp nhé (chỉ cần 1 câu ngắn thôi — sai cũng không sao, mình sửa ngay cho).\n*Gợi ý câu hỏi:* ${nextQ.vi}`;
@@ -643,30 +1055,135 @@ async function ans(t,k){
   return smartChat(t,k,A);
 }
 const PQ={def:"Présentez-vous en trois phrases.","Se présenter":"Comment vous appelez-vous ? Où habitez-vous ?","La vie quotidienne":"Que faites-vous le matin ?","Les études":"Qu'est-ce que vous étudiez ?","Le travail":"Quel est votre métier ?","Les voyages":"Quel pays voulez-vous visiter ?","La culture":"Quel film ou quelle musique aimez-vous ?","La société":"Que pensez-vous des transports en ville ?","L'environnement":"Que faites-vous pour protéger l'environnement ?","Les débats":"Êtes-vous pour ou contre le télétravail ? Pourquoi ?","Les sujets académiques":"Quel sujet académique vous intéresse le plus ?"};
-const msgsH=k=>(S[k]||[]).map((m,i)=>`<div class="msg ${m.r}">${md(m.t)}${m.r=="a"?`<div class="ma"><button class="b l" onclick="sayFR(${i},'${k}')">🔊 Nghe</button><button class="b l" onclick="savN(${i},'${k}')">Lưu vào sổ tay</button>${m.o?`<button class="b l" onclick="lvl='${m.o.lv}';li=${m.o.i};go('les')">Mở bài</button>`:""}</div>`:""}</div>`).join("")+(cbusy?`<div class="msg a m">PROFESSEUR đang soạn câu trả lời…</div>`:"")+(cerr?`<div class="msg a bad">Lỗi: ${esc(cerr)} <button class="b l" onclick="cerr='';upd()">Đóng</button></div>`:"");
-const inpH=(id,k)=>`<div class="inp"><textarea id="${id}" rows="2" placeholder="Hỏi PROFESSEUR bằng tiếng Việt hoặc tiếng Pháp…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();send('${id}','${k}')}"></textarea><button class="b" onclick="send('${id}','${k}')">Gửi</button><button class="b l" title="Nói" aria-label="Nói tiếng Pháp" onclick="mic('${id}')">🎤</button></div>`;
+const msgsH=k=>(S[k]||[]).map((m,i)=>`<div class="msg ${m.r}">${md(m.t)}${m.r=="a"?`<div class="ma"><button class="b l" onclick="sayFR(${i},'${k}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Nghe</button><button class="b l" onclick="savN(${i},'${k}')">Lưu vào sổ tay</button>${m.o?`<button class="b l" onclick="lvl='${m.o.lv}';li=${m.o.i};go('les')">Mở bài</button>`:""}</div>`:""}</div>`).join("")+(cbusy?`<div class="msg a m">PROFESSEUR đang soạn câu trả lời…</div>`:"")+(cerr?`<div class="msg a bad">Lỗi: ${esc(cerr)} <button class="b l" onclick="cerr='';upd()">Đóng</button></div>`:"");
+const inpH=(id,k)=>`<div class="inp"><textarea id="${id}" rows="2" placeholder="Hỏi PROFESSEUR bằng tiếng Việt hoặc tiếng Pháp…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();send('${id}','${k}')}"></textarea><button class="b" onclick="send('${id}','${k}')">Gửi</button><button class="b l" title="Nói" aria-label="Nói tiếng Pháp" onclick="mic('${id}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg></button></div>`;
 function upd(){["msgs","fmsgs","spkmsgs"].forEach(i=>{const e=$("#"+i);if(e){e.innerHTML=msgsH(i=="spkmsgs"?"spkChat":(i=="msgs"&&pt=="h"?"pc":"chat"));e.scrollTop=e.scrollHeight}})}
 async function send(id,k0){const k=k0=="chat"?"chat":"pc";const el=$("#"+id),t=(el.value||"").trim();if(!t||cbusy)return;S[k]=S[k]||[];S[k].push({r:"u",t,d:td()});el.value="";cbusy=1;cerr="";upd();
 try{const a=await ans(t,k);S[k].push({r:"a",t:a.t,m:a.m,o:a.o});if(k=="pc"&&S.pcs&&S.pcs.au){const f=a.t.match(/^FR:\s*(.+)$/m);f&&say(f[1])}}catch(e){cerr=(e&&e.message)||"Không rõ"}cbusy=0;if(S[k].length>80)S[k]=S[k].slice(-80);save();act();upd()}
 function sayFR(i,k){const t=S[k][i].t,f=t.match(/^FR:\s*(.+)$/m);say(f?f[1]:t.replace(/\*\*/g,"").slice(0,300))}
 function savN(i,k){S.notes.unshift({t:"PROFESSEUR: "+S[k][i].t,d:td()});save();msg("Đã lưu vào Sổ tay.")}
-function mic(id){try{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){msg("Trình duyệt không hỗ trợ nhận diện giọng nói. Hãy gõ câu trả lời hoặc mở trên Chrome/Edge (HTTPS).");return}const r=new R();r.lang="fr-FR";r.onresult=e=>{const el=$("#"+id);if(el&&e.results&&e.results[0]&&e.results[0][0])el.value=e.results[0][0].transcript};r.onerror=e=>msg("Không bật được mic ("+(e.error||"blocked")+"). Bạn có thể gõ câu trả lời trực tiếp.");r.start();msg("Đang nghe… hãy nói tiếng Pháp.")}catch(e){msg("Trình duyệt chặn mic trong chế độ xem trước. Mở link HTTPS (Netlify/GitHub Pages) để nói trực tiếp!")}}
+let _micRg=null,_micId="";
+function mic(id){
+  try{
+    if(_micRg&&_micId===id){try{_micRg.stop()}catch(e){}_micRg=null;_micId="";msg("Đã dừng ghi âm giọng nói.");return}
+    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!R){msg("Trình duyệt này chưa hỗ trợ chuyển giọng nói thành chữ (hãy dùng Chrome/Edge bản HTTPS hoặc gõ câu trả lời trực tiếp).");return}
+    if(_micRg){try{_micRg.stop()}catch(e){}}
+    const r=new R();r.lang="fr-FR";r.interimResults=true;r.maxAlternatives=1;
+    let finalTxt="";
+    r.onresult=e=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const tr=e.results[i][0].transcript;
+        if(e.results[i].isFinal)finalTxt+=tr+" ";else interim+=tr;
+      }
+      const el=$("#"+id);if(el)el.value=(finalTxt+interim).trim();
+    };
+    r.onerror=e=>{
+      const err=(e&&e.error)||"blocked";
+      if(err==="not-allowed"||err==="permission-denied")msg("Trình duyệt đang chặn micro. Bấm biểu tượng ổ khóa cạnh thanh địa chỉ → Cho phép Micro rồi thử lại.");
+      else if(err==="no-speech")msg("Chưa nghe thấy giọng nói. Hãy nói gần micro hơn hoặc thử lại.");
+      else if(err==="network")msg("Lỗi mạng khi nhận diện giọng nói. Bạn có thể gõ câu trả lời hoặc thử lại.");
+      else msg("Không bật được mic ("+err+"). Bạn có thể gõ câu trả lời trực tiếp.");
+      _micRg=null;_micId="";
+    };
+    r.onend=()=>{_micRg=null;_micId=""};
+    _micRg=r;_micId=id;
+    r.start();
+    msg("Đang nghe tiếng Pháp… (bấm nút mic lần nữa để dừng).");
+  }catch(e){
+    _micRg=null;_micId="";
+    msg("Không truy cập được micro: "+((e&&e.message)||"bị chặn")+". Hãy mở trên HTTPS (Netlify) và cấp quyền Micro.");
+  }
+}
 const PN=`<p class="note">Khi bật AI, nội dung bạn gõ và ngữ cảnh bài học (không gồm âm thanh) được gửi tới dịch vụ AI. Chế độ cơ bản chạy hoàn toàn trong trình duyệt.</p>`;
 function rpt(){const k7=[...Array(7)].map((_,i)=>{const x=new Date(td());x.setDate(x.getDate()-i);return x.toISOString().slice(0,10)}),mn=k7.reduce((s,k)=>s+(S.min&&S.min[k]||0),0)/60,tk=Object.keys(S.tk||{}),tk7=tk.filter(k=>k7.includes(k.slice(0,10))).length,e7=(S.er||[]).filter(e=>k7.includes(e.d)),rp={};e7.forEach(e=>rp[e.s]=(rp[e.s]||0)+1);const c=cur(),nx=day(Math.min(Math.max(c+1,1),365)),E=ev(),sk=SK.map(([k,n])=>({n:n.split(" · ")[0],l:lvOf(E[k]),a:E[k]})),dn=TK.map((t,i)=>[t[0],S.tk&&S.tk[td()+"_"+i]]);
 const sg=[];if(due().length)sg.push(`Ôn ${due().length} từ vựng đến hạn.`);Object.entries(rp).filter(x=>x[1]>=2).forEach(x=>sg.push(`Làm lại "${x[0]}" (sai ${x[1]} lần trong 7 ngày).`));sk.filter(x=>!x.l).forEach(x=>sg.push(`Bổ sung minh chứng cho kỹ năng ${x.n} (Chuẩn đầu ra → Rubrics).`));
 return`<div class="dg"><div class="c"><span class="eb">Daily report</span><p>${dn.map(x=>(x[1]?"✓ ":"✗ ")+x[0]).join("<br>")}</p><p class="m">Lỗi hôm nay: ${(S.er||[]).filter(e=>e.d==td()).length} · Ngày kế tiếp: ${nx.t}, ${nx.g}</p></div><div class="c"><span class="eb">Weekly report</span><p>Thời gian học: <b>${fmt(mn)}</b><br>Nhiệm vụ đánh dấu xong: <b>${tk7}</b><br>Lỗi ghi nhận: <b>${e7.length}</b><br>Từ đã ghi nhớ: <b>${mast()}</b></p><p class="m">${Object.entries(rp).filter(x=>x[1]>=2).map(x=>x[0]+" ×"+x[1]).join("; ")||"Chưa có lỗi lặp lại."}</p></div></div><div class="c"><span class="eb">Monthly · năng lực theo CEFR (minh chứng hiện có)</span><p>${sk.map(x=>x.n+": <b>"+(x.l||"chưa đủ minh chứng")+"</b>").join(" · ")}</p></div><div class="c"><span class="eb">Gợi ý dựa trên dữ liệu (quy tắc, không phải AI)</span><ul>${(sg.length?sg:["Chưa có căn cứ để đổi lộ trình. Cứ học theo kế hoạch ngày."]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
 function wave(st){const c=$("#wv"),x=c.getContext("2d"),ac=new(window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(st).connect(an);an.fftSize=64;const d=new Uint8Array(32),col=getComputedStyle(document.documentElement).getPropertyValue("--accb");(function f(){an.getByteFrequencyData(d);x.clearRect(0,0,300,60);x.fillStyle=col;d.forEach((v,i)=>{const h=Math.max(2,v/255*56);x.fillRect(i*9+2,58-h,6,h)});raf=requestAnimationFrame(f)})()}
 const nrm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g," ").replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
-async function prec(){if(!S.cm){msg("Hãy đọc thông báo và bấm 'Tôi đồng ý' trước.");return}if(!navigator.mediaDevices||!window.MediaRecorder){msg("Thiết bị không hỗ trợ ghi âm.");return}
-try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());cancelAnimationFrame(raf);if(aud)URL.revokeObjectURL(aud);aud=URL.createObjectURL(new Blob(chunks))};rec.start();wave(st);pst={on:1};const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(R){rg=new R();rg.lang="fr-FR";rg.onresult=e=>{pst.txt=e.results[0][0].transcript};rg.onerror=()=>{};rg.start()}else pst.nr=1;$("#pst").textContent="Đang ghi âm…"}catch(e){msg("Không truy cập được micro: "+e.message)}}
-function pstop(){if(!pst.on)return;pst.on=0;rec&&rec.state=="recording"&&rec.stop();try{rg&&rg.stop()}catch(e){}$("#pst").textContent="Đang xử lý…";setTimeout(()=>{const p=PR[pk],T=nrm(p[0]),Rr=pst.txt?nrm(pst.txt):[],m=pst.txt?Math.round(T.filter(w=>Rr.includes(w)).length/T.length*100):null;pst.m=m;pst.d=1;(S.pr=S.pr||[]).push({d:td(),t:p[0],g:p[2],txt:pst.txt||"",m});if(S.pr.length>100)S.pr.shift();save();act();draw()},900)}
-function pdel(){if(aud)URL.revokeObjectURL(aud);aud=null;pst={};draw()}
-function pron(){const p=PR[pk];let h=`<div>${PR.map((x,i)=>`<button class="b ${i==pk?"":"l"}" onclick="pk=${i};pdel()">${x[0]}</button>`).join("")}</div><div class="c"><span class="eb">${p[2]}</span><div style="font:800 44px var(--dp)">${p[0]}</div><p class="m">/${p[1]}/</p><button class="b" onclick="say('${E(p[0])}')">▶ Nghe mẫu fr-FR</button><button class="b l" onclick="say('${E(p[0])}',.55)">▶ Chậm</button><p><b>Khẩu hình:</b> ${p[3]}</p></div>`;
+async function prec(){
+  if(!S.cm){
+    S.cm=1;save();
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    msg("Trình duyệt này chưa hỗ trợ ghi âm trực tiếp (hãy dùng Chrome/Edge trên HTTPS).");return;
+  }
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    const opts=MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?{mimeType:"audio/webm;codecs=opus"}:(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported("audio/mp4")?{mimeType:"audio/mp4"}:undefined);
+    rec=opts?new MediaRecorder(st,opts):new MediaRecorder(st);
+    const mime=(rec.mimeType||"audio/webm");
+    rec.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data)};
+    rec.onstop=()=>{
+      try{st.getTracks().forEach(t=>t.stop())}catch(e){}
+      try{cancelAnimationFrame(raf)}catch(e){}
+      if(aud)try{URL.revokeObjectURL(aud)}catch(e){}
+      if(chunks.length){
+        aud=URL.createObjectURL(new Blob(chunks,{type:mime}));
+      }
+      if(pst.waitStop){
+        pst.waitStop=0;
+        pFinalizeScore();
+      }else{
+        draw();
+      }
+    };
+    rec.start(200);
+    try{wave(st)}catch(e){}
+    pst={on:1,txt:"",nr:0};
+    const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(R){
+      try{
+        rg=new R();rg.lang="fr-FR";rg.continuous=true;rg.interimResults=true;
+        let full="";
+        rg.onresult=e=>{
+          let interim="";
+          for(let i=e.resultIndex;i<e.results.length;i++){
+            const tr=e.results[i][0].transcript;
+            if(e.results[i].isFinal)full+=tr+" ";else interim+=tr;
+          }
+          pst.txt=(full+interim).trim();
+          const stEl=$("#pst");if(stEl&&pst.on)stEl.textContent="Đang ghi âm… Nghe được: "+pst.txt;
+        };
+        rg.onerror=()=>{pst.nr=1};
+        rg.start();
+      }catch(e){pst.nr=1}
+    }else pst.nr=1;
+    const stEl=$("#pst");if(stEl)stEl.textContent="Đang ghi âm… hãy đọc to câu tiếng Pháp!";
+    draw();
+  }catch(e){
+    const m=(e&&e.name==="NotAllowedError")?"Trình duyệt đang chặn micro. Bấm biểu tượng ổ khóa cạnh địa chỉ web → Cho phép Micro rồi thử lại.":"Không truy cập được micro: "+((e&&e.message)||e);
+    msg(m);
+  }
+}
+function pFinalizeScore(){
+  const p=PR[pk],T=nrm(p[0]),Rr=pst.txt?nrm(pst.txt):[],m=pst.txt?Math.round(T.filter(w=>Rr.includes(w)).length/Math.max(1,T.length)*100):null;
+  pst.m=m;pst.d=1;
+  (S.pr=S.pr||[]).push({d:td(),t:p[0],g:p[2],txt:pst.txt||"",m});
+  if(S.pr.length>100)S.pr.shift();
+  save();act();draw();
+}
+function pstop(){
+  if(!pst.on)return;
+  pst.on=0;pst.waitStop=1;
+  try{rg&&rg.stop()}catch(e){}
+  const stEl=$("#pst");if(stEl)stEl.textContent="Đang xử lý bản ghi & chấm điểm…";
+  if(rec&&rec.state==="recording"){
+    try{rec.stop()}catch(e){pst.waitStop=0;pFinalizeScore()}
+    setTimeout(()=>{if(pst.waitStop){pst.waitStop=0;pFinalizeScore()}},1400);
+  }else{
+    pst.waitStop=0;pFinalizeScore();
+  }
+}
+function pdel(){if(aud)try{URL.revokeObjectURL(aud)}catch(e){}aud=null;pst={};draw()}
+function pron(){const p=PR[pk];let h=`<div>${PR.map((x,i)=>`<button class="b ${i==pk?"":"l"}" onclick="pk=${i};pdel()">${x[0]}</button>`).join("")}</div><div class="c"><span class="eb">${p[2]}</span><div style="font:800 44px var(--dp)">${p[0]}</div><p class="m">/${p[1]}/</p><button class="b" onclick="say('${E(p[0])}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe mẫu fr-FR</button><button class="b l" onclick="say('${E(p[0])}',.55)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Chậm</button><p><b>Khẩu hình:</b> ${p[3]}</p></div>`;
 if(!S.cm)h+=`<div class="c"><b>Quyền riêng tư</b><p class="m">Bản ghi được giữ trong bộ nhớ trình duyệt, không tải lên máy chủ của MON FRANÇAIS và mất khi bạn đóng trang hoặc bấm Xóa. Nếu trình duyệt hỗ trợ nhận diện giọng nói (ví dụ Chrome), âm thanh có thể được gửi tới dịch vụ của nhà cung cấp trình duyệt theo chính sách của họ. Bạn có thể từ chối và vẫn luyện bằng cách nghe mẫu.</p><button class="b" onclick="S.cm=1;save();draw()">Tôi đồng ý, bật ghi âm</button></div>`;
-else h+=`<div class="c"><canvas id="wv" width="300" height="60" aria-label="Sóng âm"></canvas><p id="pst" class="m">${pst.d?"Hoàn tất.":"Sẵn sàng."}</p><button class="b" onclick="prec()">● Ghi âm</button><button class="b l" onclick="pstop()">■ Dừng</button>${aud?`<br><audio controls src="${aud}"></audio><br><button class="b l" onclick="pdel()">Xóa bản ghi / luyện lại</button>`:""}</div>`;
+else h+=`<div class="c"><canvas id="wv" width="300" height="60" aria-label="Sóng âm"></canvas><p id="pst" class="m">${pst.d?"Hoàn tất.":"Sẵn sàng."}</p><button class="b" onclick="prec()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ghi âm</button><button class="b l" onclick="pstop()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Dừng</button>${aud?`<br><audio controls src="${aud}"></audio><br><button class="b l" onclick="pdel()">Xóa bản ghi / luyện lại</button>`:""}</div>`;
 if(pst.d)h+=`<div class="c"><span class="eb">Phản hồi</span>${pst.m==null?`<p>Không có kết quả nhận dạng (${pst.nr?"trình duyệt không hỗ trợ nhận diện giọng nói":"không nhận được lời nói"}). Hãy nghe lại bản ghi và so với mẫu.</p>`:`<p>Nhận dạng được: <b>“${esc(pst.txt)}”</b> · khớp từ mục tiêu: <b>${pst.m}%</b> (không phân biệt dấu).</p><p class="note">Đây là mức độ nhận dạng lời nói, không phải điểm phát âm và không đánh giá âm vị (phoneme). Đánh giá phát âm chuyên sâu cần dịch vụ chuyên dụng, hiện chưa tích hợp.</p>`}<p><b>Cần chú ý:</b> ${p[2]} — ${p[3]}</p><p><b>Nhiệm vụ tiếp theo:</b> nghe chậm, lặp lại 3 lần, rồi ghi âm lại; sau đó sang “${PR[(pk+1)%PR.length][0]}”.</p></div>`;return h}
 function partner(){const s=S.pcs;let h=`<div class="c"><p>Chủ đề <select onchange="S.pcs=Object.assign(S.pcs||{},{tp:this.value});save()">${Object.keys(PQ).filter(x=>x!="def").map(x=>`<option ${s&&s.tp==x?"selected":""}>${x}</option>`).join("")}</select> Mức <select onchange="S.pcs=Object.assign(S.pcs||{},{lv:this.value});save()">${["A1","A2","B1","B2","C1"].map(x=>`<option ${s&&s.lv==x?"selected":""}>${x}</option>`).join("")}</select> Sửa lỗi <select onchange="S.pcs=Object.assign(S.pcs||{},{cm:this.value});save()"><option value="t">sau mỗi lượt</option><option value="e" ${s&&s.cm=="e"?"selected":""}>cuối phiên</option></select> <label><input type="checkbox" ${s&&s.au?"checked":""} onchange="S.pcs=Object.assign(S.pcs||{},{au:this.checked});save()"> tự đọc câu hỏi</label></p><button class="b" onclick="pstart()">Bắt đầu phiên mới</button></div>`;
-return h+`<div class="msgs" id="msgs">${msgsH("pc")}</div>`+inpH("cp","pc")+`<p class="note">Trả lời bằng cách gõ hoặc bấm 🎤 (nhận diện giọng nói do trình duyệt xử lý). Gõ “kết thúc” để nhận tổng hợp lỗi nếu chọn sửa lỗi cuối phiên. Cần chế độ AI để hội thoại thật.</p>`}
+return h+`<div class="msgs" id="msgs">${msgsH("pc")}</div>`+inpH("cp","pc")+`<p class="note">Trả lời bằng cách gõ hoặc bấm <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg>(nhận diện giọng nói do trình duyệt xử lý). Gõ “kết thúc” để nhận tổng hợp lỗi nếu chọn sửa lỗi cuối phiên. Cần chế độ AI để hội thoại thật.</p>`}
 function pstart(){S.pcs=Object.assign({tp:"Se présenter",lv:"A1",cm:"t"},S.pcs||{});S.pc=[];S.pc.push({r:"u",t:"Bắt đầu hội thoại: hãy chào tôi và đặt câu hỏi đầu tiên.",d:td()});cbusy=1;upd();ans(S.pc[0].t,"pc").then(a=>{S.pc.push({r:"a",t:a.t,m:a.m});if(S.pcs.au){const f=a.t.match(/^FR:\s*(.+)$/m);f&&say(f[1])}}).catch(e=>{cerr=e.message}).finally(()=>{cbusy=0;save();draw()})}
 function memo(){const w=Object.entries(S.cards).filter(([k,c])=>c.ef<2||c.i==0).map(x=>x[0]),er={};(S.er||[]).forEach(e=>er[e.s]=(er[e.s]||0)+1);const ps={};(S.pr||[]).filter(x=>x.m!=null&&x.m<70).forEach(x=>ps[x.g]=(ps[x.g]||0)+1);
 return`<div class="c"><span class="eb">Chế độ AI</span><p id="md" class="m">Đang kiểm tra…</p><p>Endpoint Cloudflare Worker (https hoặc đường dẫn /api/…) <input id="ep" style="width:100%" value="${esc(S.ai&&S.ai.ep||"")}" placeholder="/api/professeur"> <button class="b" onclick="const v=$('#ep').value.trim();if(v&&!/^(https:\/\/|\/api\/)/.test(v)){msg('Chỉ chấp nhận https:// hoặc /api/…');return}S.ai={ep:v};save();draw()">Lưu</button></p><p class="note">Không bao giờ nhập API key ở đây. Khóa nằm trong Cloudflare Secrets của Worker (xem tệp professeur-worker.js).</p></div>
@@ -762,14 +1279,14 @@ function spkToggleTimer(){
 function spkResetTimer(){if(spkTm){clearInterval(spkTm);spkTm=null}spkSec=0;draw()}
 function spkStart(){
   const c=spkCfg(),tp=spkTopic();
-  S.spkChat=[{r:"a",t:`FR: ${tp.q1}\n\n🎯 **Đề bài (${c.lv} · ${c.part=="p1"?"Entretien dirigé":c.part=="p2"?"Interaction / Jeu de rôle":"Point de vue"}):** ${tp.t}\n${tp.prompt}\n\n💡 *Gợi ý mở đầu:* ${tp.hints[0]}`,m:"EXAMINATEUR"}];
+  S.spkChat=[{r:"a",t:`FR: ${tp.q1}\n\n**Đề bài (${c.lv} · ${c.part=="p1"?"Entretien dirigé":c.part=="p2"?"Interaction / Jeu de rôle":"Point de vue"}):** ${tp.t}\n${tp.prompt}\n\n*Gợi ý mở đầu:* ${tp.hints[0]}`,m:"EXAMINATEUR"}];
   save();draw();if(c.au)setTimeout(()=>say(tp.q1),60);
 }
 function spkHint(){
   const tp=spkTopic(),uTurns=(S.spkChat||[]).filter(x=>x.r=="u").length;
   const h=tp.hints[uTurns%tp.hints.length];
   S.spkChat=S.spkChat||[];
-  S.spkChat.push({r:"a",t:`💡 **Gợi ý câu nối cho lượt này:**\nFR: ${h}\n\n*Mẹo:* Hãy mở rộng thêm **1 lý do** (\`parce que / car / puisque\`) và **1 ví dụ cụ thể** (\`par exemple / notamment\`).`,m:"COACH"});
+  S.spkChat.push({r:"a",t:`**Gợi ý câu nối cho lượt này:**\nFR: ${h}\n\n*Mẹo:* Hãy mở rộng thêm **1 lý do** (\`parce que / car / puisque\`) và **1 ví dụ cụ thể** (\`par exemple / notamment\`).`,m:"COACH"});
   save();upd();if(spkCfg().au)setTimeout(()=>say(h),60);
 }
 function spkAnalyze(uText,lv){
@@ -795,17 +1312,17 @@ function spkOffline(uText){
   const nextQ=tp.follow[(uTurns-1)%tp.follow.length]||"Pouvez-vous développer un peu plus votre point de vue avec un exemple ?";
   let fb=`FR: ${nextQ}\n\n`;
   if(c.cm=="t"){
-    fb+=`**🔍 Sửa nhanh & Phản hồi (${an.words} từ):**\n`;
+    fb+=`**Sửa nhanh & Phản hồi (${an.words} từ):**\n`;
     if(an.errs.length){
-      fb+=an.errs.map(e=>`- ❌ \`${e[0]}\` → ✅ **${e[1]}**`).join("\n")+"\n";
+      fb+=an.errs.map(e=>`- \`${e[0]}\` → **${e[1]}**`).join("\n")+"\n";
     }else{
-      fb+=`- ✅ Chưa phát hiện lỗi hình thái điển hình trong câu này.\n`;
+      fb+=`- Chưa phát hiện lỗi hình thái điển hình trong câu này.\n`;
     }
-    if(an.words<8)fb+=`- ⚠️ Câu hơi ngắn (${an.words} từ). Ở mức **${c.lv}**, hãy cố gắng nói tối thiểu 12–25 từ mỗi lượt bằng cách thêm lý do & ví dụ.\n`;
-    if(!an.hasConn)fb+=`- 💡 **Nâng cấp liên kết:** thêm từ nối như \`en effet\`, \`par conséquent\`, \`en revanche\`, hoặc \`bien que + subjonctif\`.\n`;
-    if(!an.hasEx)fb+=`- 💡 **Gợi ý chiều sâu:** gắn thêm \`par exemple…\` hoặc liên hệ thực tế tại Việt Nam/Pháp.\n`;
+    if(an.words<8)fb+=`- Câu hơi ngắn (${an.words} từ). Ở mức **${c.lv}**, hãy cố gắng nói tối thiểu 12–25 từ mỗi lượt bằng cách thêm lý do & ví dụ.\n`;
+    if(!an.hasConn)fb+=`- **Nâng cấp liên kết:** thêm từ nối như \`en effet\`, \`par conséquent\`, \`en revanche\`, hoặc \`bien que + subjonctif\`.\n`;
+    if(!an.hasEx)fb+=`- **Gợi ý chiều sâu:** gắn thêm \`par exemple…\` hoặc liên hệ thực tế tại Việt Nam/Pháp.\n`;
   }else{
-    fb+=`*_(Đã ghi nhận lượt nói ${uTurns} · Bấm “📊 Chấm điểm (/25)” cuối phiên để xem tổng hợp lỗi và điểm chi tiết.)_*\n`;
+    fb+=`*_(Đã ghi nhận lượt nói ${uTurns} · Bấm “Chấm điểm (/25)” cuối phiên để xem tổng hợp lỗi và điểm chi tiết.)_*\n`;
   }
   fb+=`\n*Gợi ý cho lượt tiếp theo:* \`${tp.hints[uTurns%tp.hints.length]}\``;
   return{t:fb,m:"OFFLINE-EXAMINATEUR"};
@@ -823,11 +1340,11 @@ function spkScoreNow(){
   S.spkLog=S.spkLog||[];
   S.spkLog.unshift({d:td(),lv:c.lv,part:c.part,topic:tp.t,total,words:an.words,turns:uMsgs.length});
   if(S.spkLog.length>20)S.spkLog=S.spkLog.slice(0,20);
-  const rep=`📊 **BẢNG ĐIỂM MÔ PHỎNG DELF ${c.lv} – PRODUCTION ORALE** *(tham khảo nội bộ, chuẩn đỗ ≥ 5/25 để không bị điểm liệt)*\n`+
+  const rep=`**BẢNG ĐIỂM MÔ PHỎNG DELF ${c.lv} – PRODUCTION ORALE** *(tham khảo nội bộ, chuẩn đỗ ≥ 5/25 để không bị điểm liệt)*\n`+
   `- **Hoàn thành nhiệm vụ & Tương tác:** **${task}/10**\n`+
   `- **Từ vựng & Ngữ pháp:** **${lex}/8**\n`+
   `- **Mạch lạc & Phản xạ giao tiếp:** **${coh}/7**\n`+
-  `- **TỔNG ĐIỂM ƯỚC LƯỢNG:** **${total}/25** ${pass?"✅ (Đạt ngưỡng tránh điểm liệt)":"⚠️ (Dưới 5/25 — cần luyện thêm)"}\n\n`+
+  `- **TỔNG ĐIỂM ƯỚC LƯỢNG:** **${total}/25** ${pass?"(Đạt ngưỡng tránh điểm liệt)":"(Dưới 5/25 — cần luyện thêm)"}\n\n`+
   `**Thống kê phiên:** ${uMsgs.length} lượt nói · ${an.words} từ · ${an.errs.length} lỗi phát hiện tự động.\n`+
   (an.errs.length?`**Cần sửa ngay:**\n`+an.errs.map(e=>`- \`${e[0]}\` → **${e[1]}**`).join("\n")+"\n\n":"")+
   `**Nhận xét Siêu cấp 3-trong-1 (Giao tiếp · Giám khảo · Học thuật):** ${an.words<30?"Tăng độ dài mỗi câu trả lời lên 2–3 câu hoàn chỉnh kèm ví dụ.":"Phản xạ tốt! Hãy tập trung đa dạng hóa từ nối và tự thu âm kiểm tra liaison / âm cuối."}`;
@@ -872,7 +1389,7 @@ function spkStudio(){
   const lastLogs=(S.spkLog||[]).slice(0,3);
   return `<div class="c" style="border-left:4px solid var(--pri,#3b6ef5);padding:14px 16px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-      <b style="font-size:15px">🎤 Phòng thi nói mô phỏng (DELF/DALF Production Orale)</b>
+      <b style="font-size:15px"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg>Phòng thi nói mô phỏng (DELF/DALF Production Orale)</b>
       <span class="m" style="font-size:12px">Thời lượng chuẩn ${c.lv}: <b>${dur}</b> · Chuẩn bị: ${prep}</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
@@ -894,21 +1411,21 @@ function spkStudio(){
       <div style="font-size:13.5px;line-height:1.5">${esc(tp.prompt)}</div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-      <button class="b" onclick="spkStart()">▶ Bắt đầu đối thoại</button>
-      <button class="b l" onclick="spkPick()">🎲 Ra đề mới</button>
-      <button class="b l" onclick="spkHint()">💡 Gợi ý câu nói</button>
-      <button class="b l" onclick="spkScoreNow()">📊 Chấm điểm (/25)</button>
-      <button class="b l" onclick="spkToggleTimer()">${spkTm?"⏸ Dừng":"⏱ Bấm giờ"} <span id="spktm">${tm}</span></button>
-      <button class="b l" onclick="spkResetTimer()">↺</button>
+      <button class="b" onclick="spkStart()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Bắt đầu đối thoại</button>
+      <button class="b l" onclick="spkPick()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>Ra đề mới</button>
+      <button class="b l" onclick="spkHint()">Gợi ý câu nói</button>
+      <button class="b l" onclick="spkScoreNow()">Chấm điểm (/25)</button>
+      <button class="b l" onclick="spkToggleTimer()">${spkTm?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/></svg>Bấm giờ`} <span id="spktm">${tm}</span></button>
+      <button class="b l" onclick="spkResetTimer()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
     </div>
   </div>
-  <div class="msgs" id="spkmsgs">${msgsH("spkChat")||'<p class="m">Bấm <b>“▶ Bắt đầu đối thoại”</b> để giám khảo chào và đặt câu hỏi đầu tiên. Bạn có thể bấm <b>🎤</b> để nói trực tiếp bằng tiếng Pháp hoặc gõ câu trả lời.</p>'}</div>
-  <div class="inp"><textarea id="spkin" rows="2" placeholder="Nói (bấm 🎤) hoặc gõ câu trả lời bằng tiếng Pháp…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();spkSend()}"></textarea><button class="b" onclick="spkSend()">Gửi</button><button class="b l" title="Nói tiếng Pháp" aria-label="Nói tiếng Pháp" onclick="mic('spkin')">🎤</button></div>
+  <div class="msgs" id="spkmsgs">${msgsH("spkChat")||'<p class="m">Bấm <b>“<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Bắt đầu đối thoại”</b> để giám khảo chào và đặt câu hỏi đầu tiên. Bạn có thể bấm <b><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg></b> để nói trực tiếp bằng tiếng Pháp hoặc gõ câu trả lời.</p>'}</div>
+  <div class="inp"><textarea id="spkin" rows="2" placeholder="Nói (bấm nút mic) hoặc gõ câu trả lời bằng tiếng Pháp…" onkeydown="if(event.key=='Enter'&&!event.shiftKey){event.preventDefault();spkSend()}"></textarea><button class="b" onclick="spkSend()">Gửi</button><button class="b l" title="Nói tiếng Pháp" aria-label="Nói tiếng Pháp" onclick="mic('spkin')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg></button></div>
   <p class="note"><b>Mẹo:</b> Hoạt động ngay cả khi offline (đối thoại theo kịch bản + bắt lỗi giao thoa Việt–Pháp + chấm rubric /25). Khi cấu hình AI Endpoint trong tab <i>Bộ nhớ</i>, giám khảo sẽ đối thoại tự do không giới hạn!</p>`+
   (lastLogs.length?`<div class="c" style="margin-top:8px"><div class="m" style="font-size:12px;margin-bottom:4px">LỊCH SỬ CHẤM ĐIỂM NÓI GẦN ĐÂY</div>`+lastLogs.map(g=>`<div style="font-size:13px;padding:3px 0;border-bottom:1px solid var(--bd,rgba(128,128,128,.15))">${g.d} · <b>DELF ${g.lv} (${g.part.toUpperCase()})</b> · ${esc(g.topic)} — <b>${g.total}/25</b> (${g.turns} lượt, ${g.words} từ)</div>`).join("")+`</div>`:"");
 }
 
-function prof(){const P=[["s","🎤 Luyện nói & Thi"],["c","Chat"],["p","Phát âm"],["h","Hội thoại"],["o","Tổng quan"],["m","Bộ nhớ"]],c=cur(),dd=day(Math.min(Math.max(c,1),365));
+function prof(){const P=[["s",`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></svg>Luyện nói & Thi`],["c","Chat"],["p","Phát âm"],["h","Hội thoại"],["o","Tổng quan"],["m","Bộ nhớ"]],c=cur(),dd=day(Math.min(Math.max(c,1),365));
 let h=`<span class="eb">PROFESSEUR</span><h2>Votre professeur de français</h2><p class="note">Trợ lý giáo dục AI mô phỏng phương pháp giảng dạy công bố công khai theo định hướng <b>Khoa NN&amp;VH Pháp (ULIS – ĐHQGHN)</b> và chuẩn khảo thí <b>Viện Pháp tại Việt Nam (IFV)</b>. Không mạo danh giảng viên thật và không thay thế chứng chỉ DELF/DALF chính thức.</p>
 <div class="c" style="margin:10px 0;padding:12px 14px;border-left:4px solid var(--pri,#3b6ef5)"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13.5px">${PMODES.super_prof.lb}</b><span class="eb" style="margin:0">ĐANG BẬT SẴN</span></div><p class="m" style="margin:6px 0 0;font-size:12.5px;line-height:1.5">${PMODES.super_prof.desc}</p></div>
 <div>`+P.map(x=>`<button class="b ${pt==x[0]?"":"l"}" onclick="pt='${x[0]}';draw()">${x[1]}</button>`).join("")+`</div>`;
@@ -917,8 +1434,8 @@ if(pt=="o")h+=`<div class="c"><h3 style="margin-top:0">Bonjour !</h3><p>Trình �
 if(pt=="c")h+=PN+`<div class="msgs" id="msgs">${msgsH("chat")||'<p class="m">Hãy hỏi về ngữ pháp, từ vựng, phát âm, văn hóa Pháp, DELF/DALF hoặc CEFR. Ví dụ: “Giải thích passé composé”.</p>'}</div><div>${["Giải thích bài đang xem","Tạo 5 bài tập cho bài đang xem","Phân biệt imparfait và passé composé"].map(x=>`<button class="b l" onclick="$('#ci').value='${x}'">${x}</button>`).join("")}</div>`+inpH("ci","chat");
 if(pt=="p")h+=pron();if(pt=="h")h+=partner();if(pt=="m")h+=memo();return h}
 function fabDraw(){const f=$("#fab");if(tab=="prof"){f.innerHTML="";return}f.innerHTML=`<button class="fabb" onclick="fo=!fo;fabDraw()" aria-label="Hỏi PROFESSEUR"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC.prof}</svg>PROFESSEUR</button>`+(fo?`<div class="fabp" role="dialog" aria-label="PROFESSEUR"><div class="fh"><b>PROFESSEUR</b><button class="b l" onclick="fo=0;fabDraw()">✕</button></div><div class="msgs" id="fmsgs">${msgsH("chat")||'<p class="m">Hỏi về bài đang học.</p>'}</div>${inpH("cf","chat")}</div>`:"")}
-function draw(){$("#nav").className=S.col?"col":"";$("#nav").innerHTML=`<div class="br"><b>MON FRANÇAIS</b><small>Apprendre le français, chaque jour.</small></div>`+NAV.map(n=>`<button title="${n[1]}" class="${(tab==n[0]||(tab=="day"&&n[0]=="plan"))?"on":""}" ${(tab==n[0]||(tab=="day"&&n[0]=="plan"))?'aria-current="page"':""} onclick="go('${n[0]}')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span class="lb">${n[1]}</span></button>`).join("")+`<button class="cb" title="Thu gọn hoặc mở rộng menu" aria-label="Thu gọn hoặc mở rộng menu" onclick="S.col=!S.col;save();draw()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Thu gọn</span></button>`;
-const V_=$("#v");V_.className="";V_.innerHTML=({dash,diag:diagView,plan,lib:libView,day:dayView,les,voc,gram,pr,spk,out,prof,note,set})[tab]();void V_.offsetWidth;V_.className="fd";window.scrollTo(0,0);fabDraw();if(tab=="prof"){const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight;mode().then(x=>{const e=$("#md");if(e)e.textContent=x}).catch(()=>{})}}
+function draw(){const _nav=$("#nav"),_nsl=_nav.scrollLeft||0;_nav.className=S.col?"col":"";if(!_nav.querySelector("button[data-nav]")){_nav.innerHTML=`<div class="br"><b>MON FRANÇAIS</b><small>Apprendre le français, chaque jour.</small></div>`+NAV.map(n=>`<button data-nav="${n[0]}" title="${n[1]}" onclick="go('${n[0]}')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n[0]]}</svg><span class="lb">${n[1]}</span></button>`).join("")+`<button class="cb" title="Thu gọn hoặc mở rộng menu" aria-label="Thu gọn hoặc mở rộng menu" onclick="S.col=!S.col;save();draw()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Thu gọn</span></button>`;}_nav.querySelectorAll("button[data-nav]").forEach(b=>{const on=(tab==b.dataset.nav||(tab=="day"&&b.dataset.nav=="plan"));b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});if(_nsl>0)_nav.scrollLeft=_nsl;
+const _sy=(window._lastTab===tab&&(tab!="day"||window._lastDay===curDay))?window.scrollY:0;const V_=$("#v");V_.className="";V_.innerHTML=({dash,diag:diagView,plan,lib:libView,day:dayView,les,voc,gram,pr,spk,out,prof,note,set})[tab]();void V_.offsetWidth;V_.className="fd";if(window._lastTab!==tab||(tab=="day"&&window._lastDay!==curDay)){window.scrollTo(0,0);window._lastTab=tab;window._lastDay=curDay;}else if(_sy>0){try{window.scrollTo(0,_sy)}catch(e){}}fabDraw();if(tab=="prof"){const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight;mode().then(x=>{const e=$("#md");if(e)e.textContent=x}).catch(()=>{})}}
 const fmt=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+"h "+(m%60)+"p":m+" phút"};
 const totMin=()=>Object.values(S.min||{}).reduce((a,b)=>a+b,0)/60;
 const TK=[["Vocabulaire","Từ vựng và ôn lặp lại",30,"voc"],["Grammaire","Ngữ pháp",30,"les"],["Compréhension orale","Luyện nghe",40,"prl"],["Compréhension écrite","Luyện đọc",40,"prr"],["Production orale","Luyện nói",40,"spk"],["Production écrite","Luyện viết",30,"prw"]];
@@ -964,7 +1481,7 @@ function dash(){
   if(S.start&&c>=1&&c<=365&&rest(c))h+=`<p class="m">Hôm nay là ngày 7 của tuần — dành cho <b>ôn tập tổng hợp, kiểm tra tuần và sửa lỗi</b>.</p>`;
   h+=TK.map((t,i)=>{const d=S.tk&&S.tk[td()+"_"+i];return`<div class="tsk ${d?"dn":""}"><span class="n">0${i+1}</span><div><b>${t[0]}</b><small>${t[1]} · ${t[2]} phút</small></div><span class="stt">${d?"✓ Đã xong":"Chưa làm"}</span><button class="b l" onclick="st('${t[3]}')">Bắt đầu</button><button class="b l" onclick="tk(${i})">${d?"Bỏ đánh dấu":"Đánh dấu xong"}</button></div>`}).join("");
   h+=`<p class="m" style="margin-top:10px">Bài giáo trình A1/A2 tiếp theo chưa làm: ${nl?`<b>${nl.lv} — ${esc(nl.t)}</b> (${dn}/${tot} bài đã có điểm)`:"Đã hoàn thành toàn bộ bài hiện có."}</p>`;
-  h+=`</div><div><div class="wd"><span class="eb">Le mot du jour</span><div class="f">${W.f}</div><p class="m" style="margin:4px 0">/${W.ipa}/ · ${W.t}${W.g?" ("+W.g+")":""}</p><p style="margin:6px 0"><b>${W.vi}</b></p><p class="m" style="margin:0 0 8px"><i>${W.ex}</i><br>${W.exv}</p><button class="b" onclick="say('${E(W.f)}')">🔊 Nghe</button><button class="b l" onclick="say('${E(W.ex)}')">🔊 Câu ví dụ</button></div>
+  h+=`</div><div><div class="wd"><span class="eb">Le mot du jour</span><div class="f">${W.f}</div><p class="m" style="margin:4px 0">/${W.ipa}/ · ${W.t}${W.g?" ("+W.g+")":""}</p><p style="margin:6px 0"><b>${W.vi}</b></p><p class="m" style="margin:0 0 8px"><i>${W.ex}</i><br>${W.exv}</p><button class="b" onclick="say('${E(W.f)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Nghe</button><button class="b l" onclick="say('${E(W.ex)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Câu ví dụ</button></div>
 <h3>Weekly activity</h3>${wk()}<button class="b l" onclick="go('voc')">Ôn từ vựng (${due().length} đến hạn)</button></div></div>`;
   return h;
 }
@@ -1294,7 +1811,7 @@ const DAY_VIDS={
   303:{id:"1gnKQ5x3Pso",title:"DALF C1 · Synthèse: kỹ thuật & bài mẫu",src:"French School TV",dur:"52 phút",lv:"C1"},
   304:{id:"IydBohPcD1w",title:"DALF C1 · Bí quyết viết Synthèse chuẩn",src:"Aliança Francesa Brasil",dur:"3 phút",lv:"C1"},
   305:{id:"u8Ngbu_xisM",title:"DALF C1 · 7 bước chinh phục Synthèse",src:"français avec Marine",dur:"15 phút",lv:"C1"},
-  306:{id:"P8NmIBszAcI",title:"Synthèse C1: Nên làm ✅ & Cấm kỵ ❌",src:"French School TV",dur:"3 phút",lv:"C1"},
+  306:{id:"P8NmIBszAcI",title:"Synthèse C1: Nên làm & Cấm kỵ",src:"French School TV",dur:"3 phút",lv:"C1"},
   307:{id:"zwdMcnaMjZ4",title:"3 mẹo vàng viết Synthèse DALF C1",src:"Le French Club",dur:"1 phút",lv:"C1"},
   308:{id:"v1i72sVm9jI",title:"9 quy tắc vàng của bài Synthèse C1",src:"Le French Club",dur:"7 phút",lv:"C1"},
   309:{id:"rKdzCfW0KJ8",title:"Synthèse C1: Tránh các bẫy mất điểm oan",src:"Oh My French Class",dur:"4 phút",lv:"C1"},
@@ -1588,7 +2105,7 @@ function renderDriveEx(d,lv){
   let out="";
   if(showB1PE){
     const x=DRIVE_EX.B1_PE;
-    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">📄 Bài tập trích từ Drive · Viết B1</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
+    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Bài tập trích từ Drive · Viết B1</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
     <h4 style="margin:8px 0 6px">${esc(x.title)}</h4>
     <p style="margin:0 0 8px;font-size:13.5px"><b>Đề bài:</b> ${esc(x.prompt)}</p>
     <details style="margin:6px 0"><summary style="cursor:pointer;font-weight:600;color:var(--acc,#6d8cff)">Xem bài mẫu chữa chi tiết (Thomas → Pierre)</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.55;background:rgba(128,128,128,.08);padding:10px 12px;border-radius:8px;margin-top:8px">${esc(x.model)}</pre></details>
@@ -1596,21 +2113,21 @@ function renderDriveEx(d,lv){
   }
   if(showLia){
     const x=DRIVE_EX.LIAISON;
-    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">📄 Bài tập trích từ Drive · Phát âm / Liaison</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
+    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Bài tập trích từ Drive · Phát âm / Liaison</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
     <h4 style="margin:8px 0 4px">${esc(x.title)}</h4>
     <p class="m" style="margin:0 0 8px;font-size:12.5px">${esc(x.note)}</p>
     <div style="display:grid;gap:8px">`+x.items.map((it,i)=>{const sel=LX["l_"+i],ok=sel&&sel==it.a;return`<div style="padding:8px 10px;border-radius:8px;background:rgba(128,128,128,.07)"><div style="font-size:13px;margin-bottom:6px"><b>${i+1}.</b> ${esc(it.p)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">`+[["obligatoire","Bắt buộc"],["facultative","Tùy chọn"],["interdite","Cấm nối"]].map(([k,lb])=>`<button class="b ${sel==k?"":"l"}" style="padding:4px 9px;font-size:12px" onclick="pickLx('l',${i},'${k}')">${lb}</button>`).join("")+`</div>`+(sel?`<div style="margin-top:6px;font-size:12px;color:${ok?"#2ec27e":"#e05d5d"}"><b>${ok?"✓ Chính xác!":"✗ Chưa đúng."}</b> ${esc(it.exp)}</div>`:"")+`</div>`}).join("")+`</div></div>`;
   }
   if(showB2PO){
     const x=DRIVE_EX.B2_PO;
-    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">📄 Khung mẫu trích từ Drive · Nói B2</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
+    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Khung mẫu trích từ Drive · Nói B2</span><a href="${x.url}" target="_blank" rel="noopener" style="font-size:12px">${esc(x.src)} ↗</a></div>
     <h4 style="margin:8px 0 6px">${esc(x.title)}</h4>
     <details style="margin:4px 0"><summary style="cursor:pointer;font-weight:600;color:var(--acc,#6d8cff)">Xem 13 bước trình bày &amp; câu mẫu học thuộc</summary><ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5">`+x.steps.map(s=>`<li>${esc(s)}</li>`).join("")+`</ul></details>
     <details style="margin:4px 0"><summary style="cursor:pointer;font-weight:600;color:var(--acc,#6d8cff)">Xem 5 dạng dàn ý (Plan) phổ biến DELF B2</summary><ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.5">`+x.plans.map(s=>`<li>${esc(s)}</li>`).join("")+`</ul></details></div>`;
   }
   const bx=B1_BOOK_EX[d];
   if(bx){
-    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">📘 Trích sách Réussir le DELF B1 · ${esc(bx.tag)}</span><a href="${SACH_B1_URL}" target="_blank" rel="noopener" style="font-size:12px">Mở Sách DELF B1 (PDF) ↗</a></div>
+    out+=`<div class="res-card" style="margin-top:10px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">Trích sách Réussir le DELF B1 · ${esc(bx.tag)}</span><a href="${SACH_B1_URL}" target="_blank" rel="noopener" style="font-size:12px">Mở Sách DELF B1 (PDF) ↗</a></div>
     <h4 style="margin:8px 0 6px">${esc(bx.title)}</h4>
     <pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.55;background:rgba(128,128,128,.08);padding:10px 12px;border-radius:8px;margin:0 0 8px">${esc(bx.text)}</pre>
     <ul style="margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.5">`+bx.qs.map(q=>`<li>${esc(q)}</li>`).join("")+`</ul>
@@ -2118,7 +2635,7 @@ function plan(){
     const cBadge=rec.content_status=="complete"?`<span class="badge dn">Chi tiết</span>`:(rec.content_status=="linked"?`<span class="badge ip">Liên kết</span>`:`<span class="badge warn">Khung 90p</span>`);
     h+=`<div class="plan-row" role="button" tabindex="0" onclick="openDay(${d})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();openDay(${d})}">
       <div class="plan-main">
-        <div class="plan-meta"><b>DAY ${String(d).padStart(3,"0")}</b><span class="m">T${rec.week} · ${rec.main_skill}</span>${cBadge}<span class="badge ${pr.st}">${pr.lbl}${pr.st=="ip"?" · "+pr.pct+"%":""}</span>${cur()==d?`<span class="ok" style="font-size:12px;font-weight:700">HÔM NAY</span>`:""}${rec.ms?`<span style="font-size:12px">🏁 <b>${rec.ms}</b></span>`:""}</div>
+        <div class="plan-meta"><b>DAY ${String(d).padStart(3,"0")}</b><span class="m">T${rec.week} · ${rec.main_skill}</span>${cBadge}<span class="badge ${pr.st}">${pr.lbl}${pr.st=="ip"?" · "+pr.pct+"%":""}</span>${cur()==d?`<span class="ok" style="font-size:12px;font-weight:700">HÔM NAY</span>`:""}${rec.ms?`<span style="font-size:12px"><svg class="i" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.2 4L16 12H5"/></svg><b>${rec.ms}</b></span>`:""}</div>
         <span class="m" style="font-size:13.5px">${esc(rec.title)} — ${esc(rec.grammar_focus)}</span>
       </div>
       <div class="plan-bar" title="${pr.pct}%"><i style="width:${pr.pct}%"></i></div>
@@ -2145,7 +2662,7 @@ function evBuildBasis(ctx){
     const parsed=typeof taParseTheory=="function"?taParseTheory(ctx.gObj.th||""):{paras:[],tables:[],bads:[]};
     const rule=parsed.paras.map(p=>typeof taStripHtml=="function"?taStripHtml(p):p).join(" ").slice(0,360);
     const bad=parsed.bads.length?(typeof taStripHtml=="function"?taStripHtml(parsed.bads[0]):parsed.bads[0]):"";
-    return{label:`Căn cứ lý thuyết · ${ctx.gObj.t||ctx.srcTitle||"Bài học"}`,body:evHighlight(rule||ctx.why||"",ctx.ans)+(bad?`<div style="margin-top:8px;opacity:.92"><b>⚠ Bẫy thường gặp:</b> ${esc(bad)}</div>`:"")};
+    return{label:`Căn cứ lý thuyết · ${ctx.gObj.t||ctx.srcTitle||"Bài học"}`,body:evHighlight(rule||ctx.why||"",ctx.ans)+(bad?`<div style="margin-top:8px;opacity:.92"><b>Bẫy thường gặp:</b> ${esc(bad)}</div>`:"")};
   }
   if(ctx.passage){
     const p=String(ctx.passage);
@@ -2185,7 +2702,7 @@ function evSteps(ctx){
           <span class="ev-wrong" style="font-size:14.5px;padding:4px 10px">${esc(ctx.chosen)}</span>
           <span style="font-size:18px;font-weight:700">→</span>
           <span class="ev-right">✓ ${esc(ctx.ans)}</span>
-          <button class="ta-spk" onclick="taSpeak('${safeFr}','fr-FR')">🔊 Nghe câu đúng</button>
+          <button class="ta-spk" onclick="taSpeak('${safeFr}','fr-FR')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Nghe câu đúng</button>
         </div>
         <div class="ev-sent ta-step" style="animation-delay:.22s">${fixedSent}</div>`,
       voice:`Bước 2, sửa lại cho đúng. Thay ${ctx.chosen} bằng đáp án đúng là ${ctx.ans}. Câu hoàn chỉnh: ${fixedPlain}.`},
@@ -2197,7 +2714,7 @@ function evSteps(ctx){
       voice:`Bước 3, giải thích vì sao sai. ${ctx.why||"Đáp án đúng khớp với cấu trúc ngữ pháp và nội dung bài học."}`},
     {badge:"Bước 4/4 · Dựa vào đâu?",bcls:"y",title:basis.label,
       html:`<div class="ev-src ta-step">${basis.body}</div>
-        <p class="ta-text ta-step" style="animation-delay:.24s;font-size:13px;opacity:.85">💡 Lỗi này đã tự động lưu vào <b>Nhật ký lỗi sai</b> để bạn ôn lại sau.</p>`,
+        <p class="ta-text ta-step" style="animation-delay:.24s;font-size:13px;opacity:.85">Lỗi này đã tự động lưu vào <b>Nhật ký lỗi sai</b> để bạn ôn lại sau.</p>`,
       voice:`Bước 4, căn cứ lý thuyết hoặc văn bản gốc. Dựa vào ${basis.label}.`}
   ];
 }
@@ -2207,7 +2724,7 @@ function evRenderDOM(){
   const st=document.getElementById("ev-stage"),pb=document.getElementById("ev-pb"),bt=document.getElementById("ev-playbtn"),dots=document.getElementById("ev-dots");
   if(st)st.innerHTML=`<span class="ev-badge ${s.bcls}">${esc(s.badge)}</span><h3 class="ev-title">${esc(s.title)}</h3>${s.html}`;
   if(pb)pb.style.width=Math.min(100,evPct)+"%";
-  if(bt)bt.textContent=evPlay?"⏸ Tạm dừng":"▶ Phát video";
+  if(bt)bt.innerHTML=evPlay?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Phát video`;
   if(dots)dots.innerHTML=steps.map((_,i)=>`<button class="ta-dot ${i==evIdx?"on":""}" aria-label="Bước ${i+1}" onclick="evGo(${i})"></button>`).join("");
   if(evVoice&&evPlay&&typeof taSpeak=="function")taSpeak(s.voice,"vi-VN");
 }
@@ -2237,16 +2754,16 @@ function evOpen(ctx){
   ov.onclick=e=>{if(e.target===ov)evClose()};
   ov.innerHTML=`<div class="ev-box" role="dialog" aria-label="Video chữa lỗi sai">
     <div class="ev-hd">
-      <b style="font-size:14px">🎬 Video chữa lỗi sai chi tiết</b>
+      <b style="font-size:14px"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9.5h19M7.5 4.5l-2 5M13.5 4.5l-2 5"/></svg>Video chữa lỗi sai chi tiết</b>
       <button class="b l" style="margin:0;padding:4px 10px;font-size:12.5px" onclick="evClose()">✕ Đóng</button>
     </div>
     <div id="ev-stage" class="ev-stage"></div>
     <div class="ev-prog"><i id="ev-pb" style="width:0%"></i></div>
     <div class="ev-ctrl">
-      <button id="ev-playbtn" class="b" style="margin:0" onclick="evToggle()">⏸ Tạm dừng</button>
+      <button id="ev-playbtn" class="b" style="margin:0" onclick="evToggle()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng</button>
       <button class="b l" style="margin:0" onclick="evGo(evIdx-1)">←</button>
       <button class="b l" style="margin:0" onclick="evGo(evIdx+1)">→</button>
-      <button class="b l" style="margin:0" onclick="evReplay()">↺ Phát lại</button>
+      <button class="b l" style="margin:0" onclick="evReplay()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Phát lại</button>
       <select aria-label="Tốc độ" onchange="evSetSpd(this.value)" style="margin:0;padding:5px 6px;border-radius:6px;background:rgba(128,128,128,.2);color:inherit;border:1px solid rgba(128,128,128,.3)">
         <option value="0.75" ${evSpd==0.75?"selected":""}>0.75x</option>
         <option value="1" ${evSpd==1?"selected":""}>1x</option>
@@ -2405,21 +2922,21 @@ function renderHwBox(d,rec,y){
   const hwTxt=(rec.homework&&rec.homework[0])||"";
   return`<div style="margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid rgba(79,130,255,.32);background:rgba(79,130,255,.06)">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-      <b style="font-size:15px">📤 Nộp bài tự làm (Homework) &amp; AI đánh giá</b>
+      <b style="font-size:15px"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Nộp bài tự làm (Homework) &amp; AI đánh giá</b>
       ${sub.date?`<span class="m" style="font-size:12px">Đã lưu ngày ${esc(sub.date)}</span>`:""}
     </div>
     <p style="margin:0 0 6px"><b>Nhiệm vụ:</b> ${esc(hwTxt)}</p>
     <p class="m" style="margin:0 0 10px;font-size:13px"><b>Tự đánh giá:</b> ${esc(rec.self_assessment||"")}</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
-      <label class="b l" style="margin:0;cursor:pointer;font-size:13px">📎 Chọn file nộp (txt, md, ảnh, ghi âm, pdf, docx)<input type="file" style="display:none" accept=".txt,.md,.csv,.pdf,.doc,.docx,image/*,audio/*" onchange="hwFilePick(${d},this)"></label>
+      <label class="b l" style="margin:0;cursor:pointer;font-size:13px"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Chọn file nộp (txt, md, ảnh, ghi âm, pdf, docx)<input type="file" style="display:none" accept=".txt,.md,.csv,.pdf,.doc,.docx,image/*,audio/*" onchange="hwFilePick(${d},this)"></label>
       ${sub.name?`<span class="lib-tag st-done">✓ ${esc(sub.name)} (${Math.max(1,Math.round((sub.size||0)/1024))} KB)</span>`:""}
     </div>
     ${md&&md.kind==="img"?`<div style="margin:6px 0"><img src="${md.url}" alt="Ảnh bài làm" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid rgba(128,128,128,.3)"></div>`:""}
     ${md&&md.kind==="aud"?`<div style="margin:6px 0"><audio controls src="${md.url}" style="width:100%;max-width:420px"></audio></div>`:""}
     <textarea id="hwtxt_${d}" placeholder="Hoặc gõ / dán trực tiếp bài viết tiếng Pháp (hoặc lời thoại bài nói) vào đây để AI chấm chi tiết…" style="min-height:95px;width:100%;margin-top:4px" oninput="hwSaveText(${d})">${esc(sub.text||"")}</textarea>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
-      <button class="b" style="margin:0" ${hwBusy?"disabled":""} onclick="hwEval(${d})">${hwBusy?"Đang chấm bài…":"🤖 Nộp &amp; AI đánh giá ngay"}</button>
-      <button class="b l" style="margin:0" onclick="hwSendProf(${d})">💬 Gửi sang AI PROFESSEUR chữa sâu</button>
+      <button class="b" style="margin:0" ${hwBusy?"disabled":""} onclick="hwEval(${d})">${hwBusy?"Đang chấm bài…":`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>Nộp &amp; AI đánh giá ngay`}</button>
+      <button class="b l" style="margin:0" onclick="hwSendProf(${d})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Gửi sang AI PROFESSEUR chữa sâu</button>
       ${(sub.name||sub.text||ev)?`<button class="b l" style="margin:0" onclick="hwClear(${d})">Xóa bài nộp</button>`:""}
     </div>
     ${ev?`<div style="margin-top:12px;padding:12px 14px;border-radius:10px;border-left:4px solid #10b981;background:rgba(16,185,129,.08)">
@@ -2525,7 +3042,7 @@ function taScenes(d,rec,y){
   const deep=MF_DEEP[d]||{};
 
   const s1Html=`<div class="ta-board ta-step" style="animation-delay:.05s"><p>${corePara}</p></div>`
-    +(info.loText?`<div class="ta-pills ta-step" style="animation-delay:.28s"><span class="ta-pill">🎯 ${esc(info.loText)}</span></div>`:"");
+    +(info.loText?`<div class="ta-pills ta-step" style="animation-delay:.28s"><span class="ta-pill">${esc(info.loText)}</span></div>`:"");
   const s1Voice=`Lý thuyết cốt lõi bài ${gTitle}. ${taStripHtml(corePara)}`;
 
   let s2Title,s2Html,s2Voice;
@@ -2554,7 +3071,7 @@ function taScenes(d,rec,y){
       const safeFr=esc(fr).replace(/'/g,"&#39;");
       return`<div class="ta-ex ta-step" style="animation-delay:${0.06+i*0.16}s">
         <div><div class="ta-ex-fr">${esc(fr)}</div><div class="ta-ex-vi">${esc(vi)}</div></div>
-        <button class="ta-spk" title="Nghe phát âm tiếng Pháp" onclick="taSpeak('${safeFr}','fr-FR')">🔊</button>
+        <button class="ta-spk" title="Nghe phát âm tiếng Pháp" onclick="taSpeak('${safeFr}','fr-FR')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
       </div>`;
     }).join("");
   }
@@ -2569,7 +3086,7 @@ function taScenes(d,rec,y){
           <div class="ta-ex-fr">${esc(v.f)} <span class="ta-ex-ipa">/${esc(v.ipa||"")}/</span> — <span style="font-weight:500">${esc(v.vi||"")}</span></div>
           <div class="ta-ex-vi"><i>${esc(frEx)}</i> → ${esc(viEx)}</div>
         </div>
-        <button class="ta-spk" title="Nghe ví dụ tiếng Pháp" onclick="taSpeak('${safeEx}','fr-FR')">🔊</button>
+        <button class="ta-spk" title="Nghe ví dụ tiếng Pháp" onclick="taSpeak('${safeEx}','fr-FR')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
       </div>`;
     }).join("");
   }
@@ -2596,7 +3113,7 @@ function taScenes(d,rec,y){
   return[
     {k:0,cls:"",tag:`Phần 1/5 · Lý thuyết cốt lõi (${lv})`,title:gTitle,html:s1Html,voice:s1Voice},
     {k:1,cls:"",tag:"Phần 2/5 · Bảng công thức & Quy tắc",title:s2Title,html:s2Html,voice:s2Voice},
-    {k:2,cls:"",tag:"Phần 3/5 · Ví dụ minh họa (bấm 🔊 nghe)",title:dl.length?"Hội thoại & Câu ví dụ thực tế":"Từ vựng & Câu ví dụ áp dụng",html:`<div class="ta-ex-list">${exItemsHtml}</div>`,voice:s3Voice},
+    {k:2,cls:"",tag:`Phần 3/5 · Ví dụ minh họa (bấm <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>nghe)`,title:dl.length?"Hội thoại & Câu ví dụ thực tế":"Từ vựng & Câu ví dụ áp dụng",html:`<div class="ta-ex-list">${exItemsHtml}</div>`,voice:s3Voice},
     {k:3,cls:"warn",tag:"Phần 4/5 · Lỗi sai thường gặp",title:"Người Việt hay mắc lỗi gì?",html:badHtml,voice:s4Voice},
     {k:4,cls:"ok",tag:"Phần 5/5 · Ví dụ có giải thích",title:"Chữa mẫu nhanh để hiểu sâu",html:`<div class="ta-ex-list">${qHtml}</div>`,voice:s5Voice}
   ];
@@ -2610,7 +3127,7 @@ function taUpdateDOM(){
     st.innerHTML=`<div class="ta-illus">${taSVG(s.k)}</div><div class="ta-body"><span class="ta-badge ${s.cls||""}">${esc(s.tag)}</span><h3 class="ta-title">${esc(s.title)}</h3>${s.html}</div>`;
   }
   if(pb)pb.style.width=Math.min(100,taPct)+"%";
-  if(bt)bt.textContent=taPlay?"⏸ Tạm dừng":"▶ Phát bài giảng";
+  if(bt)bt.innerHTML=taPlay?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Phát bài giảng`;
   if(dots)dots.innerHTML=sc.map((_,i)=>`<button class="ta-dot ${i==taIdx?"on":""}" aria-label="Phần ${i+1}" onclick="taGo(${i})"></button>`).join("");
   if(taVoice&&taPlay)taSpeak(s.voice||s.title,"vi-VN");
 }
@@ -2691,10 +3208,10 @@ function renderTheoryAnim(d,rec,y){
     </div>
     <div class="ta-prog"><i id="ta-pb" style="width:${Math.min(100,taPct)}%"></i></div>
     <div class="ta-ctrl">
-      <button id="ta-playbtn" class="b" style="margin:0" onclick="taToggle()">${taPlay?"⏸ Tạm dừng":"▶ Phát bài giảng"}</button>
+      <button id="ta-playbtn" class="b" style="margin:0" onclick="taToggle()">${taPlay?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Phát bài giảng`}</button>
       <button class="b l" style="margin:0" onclick="taGo(taIdx-1)">←</button>
       <button class="b l" style="margin:0" onclick="taGo(taIdx+1)">→</button>
-      <button class="b l" style="margin:0" onclick="taReplay()">↺ Phát lại</button>
+      <button class="b l" style="margin:0" onclick="taReplay()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Phát lại</button>
       <select aria-label="Tốc độ" onchange="taSetSpd(this.value)" style="margin:0;padding:5px 6px;border-radius:6px;background:rgba(128,128,128,.2);color:inherit;border:1px solid rgba(128,128,128,.3)">
         <option value="0.75" ${taSpd==0.75?"selected":""}>0.75x</option>
         <option value="1" ${taSpd==1?"selected":""}>1x</option>
@@ -2706,10 +3223,10 @@ function renderTheoryAnim(d,rec,y){
   </div>
   <div class="ta-notes">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-      <b style="font-size:14.5px">📓 Ghi chú lý thuyết &amp; ví dụ (để chép vào vở)</b>
+      <b style="font-size:14.5px"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Ghi chú lý thuyết &amp; ví dụ (để chép vào vở)</b>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="b l" style="margin:0;padding:6px 10px;font-size:12.5px" onclick="taCopyNotes(${d})">📋 Copy ghi chú</button>
-        <button class="b" style="margin:0;padding:6px 10px;font-size:12.5px" onclick="taSaveNotes(${d})">➕ Lưu vào Sổ tay</button>
+        <button class="b l" style="margin:0;padding:6px 10px;font-size:12.5px" onclick="taCopyNotes(${d})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy ghi chú</button>
+        <button class="b" style="margin:0;padding:6px 10px;font-size:12.5px" onclick="taSaveNotes(${d})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Lưu vào Sổ tay</button>
       </div>
     </div>
     <div class="ta-nsec"><h4>1. Lý thuyết &amp; Công thức — ${esc(g.t||rec.title)}</h4>
@@ -2742,7 +3259,7 @@ function dayView(){
   </div>`;
   h+=`<span class="eb">DAY ${String(d).padStart(3,"0")} / WEEK ${String(rec.week).padStart(2,"0")} / PHASE ${String(rec.phase_num).padStart(2,"0")} · ${rec.lesson_id}</span><h2>${esc(rec.title)}</h2>`;
   if(rec.content_status=="mapped")h+=`<p class="note">Trạng thái: <b>Khung giáo án 90 phút</b>. Nội dung chuyên sâu cấp ${y.lv} cho ngày này đang chờ biên soạn thêm; hệ thống hiển thị mục tiêu CEFR, tài liệu tham khảo chính thức và bài ôn tập nền tảng từ kho hiện có.</p>`;
-  else if(rec.ms)h+=`<p class="note">🏁 <b>Mốc đánh giá:</b> ${rec.ms}. Hoàn thành phần Kiểm tra và đánh giá bên dưới.</p>`;
+  else if(rec.ms)h+=`<p class="note"><svg class="i" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.2 4L16 12H5"/></svg><b>Mốc đánh giá:</b> ${rec.ms}. Hoàn thành phần Kiểm tra và đánh giá bên dưới.</p>`;
   h+=`<div class="c">
     <div class="day-meta">
       <div class="s"><small>CẤP ĐỘ / KỸ NĂNG</small><b>${y.lv} · ${rec.main_skill}</b></div>
@@ -2756,30 +3273,30 @@ function dayView(){
     <div class="tm-box">
       <span class="m">Đồng hồ 90 phút:</span>
       <span class="tm-time" id="tm-val">${tmFmt(5400-elapsed)}</span>
-      <button class="b" style="margin:0" onclick="tmToggle(${d})">${running?"⏸ Tạm dừng":"▶ Bắt đầu / Tiếp tục"}</button>
+      <button class="b" style="margin:0" onclick="tmToggle(${d})">${running?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Bắt đầu / Tiếp tục`}</button>
       <button class="b l" style="margin:0" onclick="tmReset(${d})">Đặt lại</button>
       <span class="m" style="margin-left:auto">Đã học phiên này: ${tmFmt(elapsed)}</span>
     </div>
     <details style="margin:8px 0"><summary class="m" style="cursor:pointer"><b>Xem giáo án phân bổ đúng 90 phút (6 hoạt động)</b></summary><div style="margin-top:6px">`+rec.schedule.map(s=>`<div class="sch-row"><span><b>${s.name}</b> — <span class="m">${s.goal}</span></span><b>${s.min} phút</b></div>`).join("")+`<div class="sch-row"><b>Tổng cộng</b><b>${rec.schedule.reduce((a,b)=>a+b.min,0)} phút</b></div></div></details>
-    <div class="res-card"><span class="eb" style="margin:0">${res.vidId?"Video bài giảng của buổi học":"Tài liệu & Nguồn học chính thức"}</span><p style="margin:4px 0"><b><a href="${res.url}" target="_blank" rel="noopener">${esc(res.name)} ↗</a></b> · <span class="m">${esc(res.src)} · ${esc(res.type)} · ${res.lv}${res.dur?" · "+res.dur:""}</span></p>${res.vidId?`<div id="vid-slot"><button class="vid-thumb" type="button" onclick="playVid('${res.vidId}','${E(res.name)}')" aria-label="Phát video ${esc(res.name)}"><img src="https://i.ytimg.com/vi/${res.vidId}/hqdefault.jpg" alt="${esc(res.name)}" loading="lazy"><span class="vid-play">▶</span><span class="vid-dur">${res.dur}</span></button></div><p class="m" style="margin:4px 0 0;font-size:12.5px">Bấm ▶ để phát ngay khi mở web đã publish (tự động mở tab YouTube nếu đang xem trước ở môi trường chặn nhúng để tránh lỗi 153). <a href="${res.url}" target="_blank" rel="noopener">Mở trực tiếp trên YouTube ↗</a></p>`:`<p class="m" style="margin:0;font-size:12.5px">Ghi chú xác minh: ${esc(res.note)}.</p>`}</div>
+    <div class="res-card"><span class="eb" style="margin:0">${res.vidId?"Video bài giảng của buổi học":"Tài liệu & Nguồn học chính thức"}</span><p style="margin:4px 0"><b><a href="${res.url}" target="_blank" rel="noopener">${esc(res.name)} ↗</a></b> · <span class="m">${esc(res.src)} · ${esc(res.type)} · ${res.lv}${res.dur?" · "+res.dur:""}</span></p>${res.vidId?`<div id="vid-slot"><button class="vid-thumb" type="button" onclick="playVid('${res.vidId}','${E(res.name)}')" aria-label="Phát video ${esc(res.name)}"><img src="https://i.ytimg.com/vi/${res.vidId}/hqdefault.jpg" alt="${esc(res.name)}" loading="lazy"><span class="vid-play"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></span><span class="vid-dur">${res.dur}</span></button></div><p class="m" style="margin:4px 0 0;font-size:12.5px">Bấm <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>để phát ngay khi mở web đã publish (tự động mở tab YouTube nếu đang xem trước ở môi trường chặn nhúng để tránh lỗi 153). <a href="${res.url}" target="_blank" rel="noopener">Mở trực tiếp trên YouTube ↗</a></p>`:`<p class="m" style="margin:0;font-size:12.5px">Ghi chú xác minh: ${esc(res.note)}.</p>`}</div>
     <div class="res-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">Kho tài liệu tham khảo Drive · Cấp ${y.lv}</span><a href="${DRIVE_ROOT}" target="_blank" rel="noopener" style="font-size:12.5px">Mở toàn bộ thư mục ↗</a></div><div class="drv-list">`+[...(DRIVE_REFS[y.lv]||[]),...DRIVE_REFS.GEN].map(x=>`<div class="drv-item"><a href="${x.url}" target="_blank" rel="noopener">${esc(x.name)} ↗</a><span class="badge">${esc(x.tag)}</span></div>`).join("")+`</div></div>
   </div>`+renderDayLibLinks(d,y)+renderTheoryAnim(d,rec,y)+renderDriveEx(d,y.lv)+`<div class="day-secs">`+DAY_SECS.map(s=>`<button class="b ${dsec==s[0]?"":"l"}" onclick="dsec='${s[0]}';draw()">${dm[s[0]]?"✓ ":""}${s[1]} <span class="m" style="color:${dsec==s[0]?"#dfe6ff":"var(--mut)"};font-size:12px">(${s[2]}p)</span></button>`).join("")+`</div>`;
   h+=`<div class="c"><div class="sec-head"><div><span class="eb" style="margin:0">${secMeta[2]} phút</span><h3 style="margin:2px 0 0">${secMeta[1]}</h3></div><button class="b ${isDone?"l":""}" onclick="toggleDaySec(${d},'${dsec}')">${isDone?"✓ Đã hoàn thành chuyên mục":"Đánh dấu hoàn thành"}</button></div>`;
   if(dsec=="voc"){
-    h+=`<p class="m">${info.hasAuth?"Từ vựng trọng tâm của ngày":"Từ vựng ôn tập nền tảng (A1)"} — nhấn 🔊 nghe fr-FR hoặc lưu vào Sổ tay.</p><div class="voc-grid">`;
+    h+=`<p class="m">${info.hasAuth?"Từ vựng trọng tâm của ngày":"Từ vựng ôn tập nền tảng (A1)"} — nhấn <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>nghe fr-FR hoặc lưu vào Sổ tay.</p><div class="voc-grid">`;
     info.vItems.forEach(w=>{
-      h+=`<div class="voc-card"><div class="vf">${esc(w.f)}${w.g?` <small class="m" style="font-size:13px">(${w.g})</small>`:""}</div><div class="m" style="font-size:13px">/${esc(w.ipa)}/ · ${esc(w.t)}</div><p style="margin:6px 0"><b>${esc(w.vi)}</b></p><p class="m" style="font-size:13px;margin:0 0 8px"><i>${esc(w.ex)}</i><br>${esc(w.exv)}</p><button class="b l" onclick="say('${E(w.f)}')">🔊 Từ</button><button class="b l" onclick="say('${E(w.ex)}')">🔊 Ví dụ</button><button class="b l" onclick="saveVocNote('${E(w.f)}','${E(w.ipa)}','${E(w.vi)}','${E(w.ex)}')">+ Sổ tay</button></div>`;
+      h+=`<div class="voc-card"><div class="vf">${esc(w.f)}${w.g?` <small class="m" style="font-size:13px">(${w.g})</small>`:""}</div><div class="m" style="font-size:13px">/${esc(w.ipa)}/ · ${esc(w.t)}</div><p style="margin:6px 0"><b>${esc(w.vi)}</b></p><p class="m" style="font-size:13px;margin:0 0 8px"><i>${esc(w.ex)}</i><br>${esc(w.exv)}</p><button class="b l" onclick="say('${E(w.f)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Từ</button><button class="b l" onclick="say('${E(w.ex)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Ví dụ</button><button class="b l" onclick="saveVocNote('${E(w.f)}','${E(w.ipa)}','${E(w.vi)}','${E(w.ex)}')">+ Sổ tay</button></div>`;
     });
     h+=`</div><p style="margin-top:14px"><button class="b" onclick="go('voc')">Mở Từ vựng · Flashcards SRS →</button></p>`;
   }else if(dsec=="gram"){
     h+=`<p class="m">Nguồn liên kết: <b>${info.glv} · ${esc(info.gObj.t)}</b>${info.isReview?" (ôn tập nền tảng)":""}</p>`;
     h+=info.gObj.th;
-    if(info.gObj.dl)h+=`<h3>Hội thoại mẫu <button class="b l" onclick="say('${E(info.gObj.dl.map(x=>x[0].replace("— ","")).join(" "))}')">▶ Nghe cả đoạn</button></h3>`+info.gObj.dl.map(x=>`<p><button class="b l" onclick="say('${E(x[0].replace("— ",""))}')">▶</button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
+    if(info.gObj.dl)h+=`<h3>Hội thoại mẫu <button class="b l" onclick="say('${E(info.gObj.dl.map(x=>x[0].replace("— ","")).join(" "))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe cả đoạn</button></h3>`+info.gObj.dl.map(x=>`<p><button class="b l" onclick="say('${E(x[0].replace("— ",""))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
     h+=`<p style="margin-top:14px"><button class="b" onclick="lvl='${info.glv}';li=${info.gi};go('les')">Mở trong Bài học →</button><button class="b l" onclick="go('gram')">Danh mục Ngữ pháp →</button></p>`;
   }else if(dsec=="listen"){
     const it=LS[info.lsIdx],qk=`d${d}_listen`,qa=DQ[qk]||(DQ[qk]={});
-    h+=`<p class="m">Bài nghe: <b>${esc(it.t)}</b>${!info.hasAuth?" (ôn tập nền tảng)":""}</p><button class="b" onclick="say('${E(it.x)}')">▶ Nghe</button><button class="b l" onclick="say('${E(it.x)}',.6)">▶ Nghe chậm</button><p class="m">Nghe nhiều lần rồi trả lời câu hỏi bên dưới.</p>`;
-    h+=it.q.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'listen',${i},${j},LS[${info.lsIdx}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'listen',${i})">🎬 Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
+    h+=`<p class="m">Bài nghe: <b>${esc(it.t)}</b>${!info.hasAuth?" (ôn tập nền tảng)":""}</p><button class="b" onclick="say('${E(it.x)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(it.x)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button><p class="m">Nghe nhiều lần rồi trả lời câu hỏi bên dưới.</p>`;
+    h+=it.q.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'listen',${i},${j},LS[${info.lsIdx}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'listen',${i})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9.5h19M7.5 4.5l-2 5M13.5 4.5l-2 5"/></svg>Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
     const lDone=it.q.every((_,i)=>qa[i]!=null);
     if(lDone)h+=`<p><b>Điểm: ${S.sc[qk]}%</b> <button class="b l" onclick="delete DQ['${qk}'];draw()">Làm lại</button></p>`;
     if(lDone||qa._sh)h+=`<div class="c" style="background:var(--pas)"><b>Bản chép lời</b><p>${it.x}<br><span class="m">${it.v}</span></p></div>`;
@@ -2788,13 +3305,13 @@ function dayView(){
   }else if(dsec=="speak"){
     const sp=SP[info.spIdx],prItem=PR[info.prIdx];
     h+=`<p class="m">Chủ đề nói: <b>${esc(sp.n)}</b> · Điểm phát âm: <b>${esc(prItem[2])}</b></p>`;
-    h+=`<div class="s" style="margin-bottom:12px"><b>Bài nói mẫu</b><p style="margin:6px 0"><i>${esc(sp.t)}</i></p><p class="m" style="margin:0 0 8px">${esc(sp.h)}</p><button class="b" onclick="say('${E(sp.t)}')">▶ Nghe</button><button class="b l" onclick="say('${E(sp.t)}',.6)">▶ Chậm</button></div>`;
-    h+=`<div class="s"><b>Luyện phát âm trọng tâm: ${esc(prItem[0])}</b> <span class="m">/${esc(prItem[1])}/</span><p class="m" style="margin:6px 0">${esc(prItem[3])}</p><button class="b l" onclick="say('${E(prItem[0])}')">▶ Nghe âm mẫu</button></div>`;
+    h+=`<div class="s" style="margin-bottom:12px"><b>Bài nói mẫu</b><p style="margin:6px 0"><i>${esc(sp.t)}</i></p><p class="m" style="margin:0 0 8px">${esc(sp.h)}</p><button class="b" onclick="say('${E(sp.t)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(sp.t)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Chậm</button></div>`;
+    h+=`<div class="s"><b>Luyện phát âm trọng tâm: ${esc(prItem[0])}</b> <span class="m">/${esc(prItem[1])}/</span><p class="m" style="margin:6px 0">${esc(prItem[3])}</p><button class="b l" onclick="say('${E(prItem[0])}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe âm mẫu</button></div>`;
     h+=`<p style="margin-top:14px"><button class="b" onclick="si=${info.spIdx};go('spk')">Ghi âm & tự đánh giá ở Luyện nói →</button><button class="b l" onclick="pt='p';pk=${info.prIdx};go('prof')">Luyện phát âm sâu →</button></p>`;
   }else if(dsec=="read"){
     const it=RD[info.rdIdx],qk=`d${d}_read`,qa=DQ[qk]||(DQ[qk]={});
-    h+=`<p class="m">Bài đọc: <b>${esc(it.t)}</b>${!info.hasAuth?" (ôn tập nền tảng)":""}</p><div class="s" style="margin-bottom:12px"><p style="margin:0 0 8px">${it.x}</p><button class="b l" onclick="say('${E(it.x)}')">▶ Nghe văn bản</button><p class="m" style="margin:8px 0 0">Từ cần biết: ${it.n}</p></div>`;
-    h+=it.q.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'read',${i},${j},RD[${info.rdIdx}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'read',${i})">🎬 Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
+    h+=`<p class="m">Bài đọc: <b>${esc(it.t)}</b>${!info.hasAuth?" (ôn tập nền tảng)":""}</p><div class="s" style="margin-bottom:12px"><p style="margin:0 0 8px">${it.x}</p><button class="b l" onclick="say('${E(it.x)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe văn bản</button><p class="m" style="margin:8px 0 0">Từ cần biết: ${it.n}</p></div>`;
+    h+=it.q.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'read',${i},${j},RD[${info.rdIdx}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'read',${i})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9.5h19M7.5 4.5l-2 5M13.5 4.5l-2 5"/></svg>Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
     const rDone=it.q.every((_,i)=>qa[i]!=null);
     if(rDone)h+=`<p><b>Điểm: ${S.sc[qk]}%</b> <button class="b l" onclick="delete DQ['${qk}'];draw()">Làm lại</button></p>`;
     if(rDone||qa._sh)h+=`<div class="c" style="background:var(--pas)"><b>Bản dịch tiếng Việt</b><p class="m">${it.v}</p></div>`;
@@ -2806,15 +3323,15 @@ function dayView(){
     h+=`<p class="m">Đề viết: <b>${esc(it.t)}</b>${!info.hasAuth?" (ôn tập nền tảng)":""}</p><p>${it.d}</p><ul>${it.o.map(x=>`<li>${x}</li>`).join("")}</ul>`;
     h+=`<textarea placeholder="Viết bằng tiếng Pháp tại đây…" oninput="S.w['${wk}'].t=this.value;save()">${txt.replace(/</g,"&lt;")}</textarea><p><button class="b" onclick="S.w['${wk}'].ck=1;act();draw()">Kiểm tra cơ bản</button><button class="b l" onclick="S.w['${wk}'].sh=!S.w['${wk}'].sh;draw()">${W.sh?"Ẩn bài mẫu":"Xem bài mẫu"}</button></p>`;
     if(W.ck)h+=`<p class="m">Số câu: <b>${sn}</b> · Số từ: <b>${wc}</b> · Mẫu gợi ý đã dùng: <b>${us.length}/${it.k.length}</b></p>`;
-    if(W.sh)h+=`<div class="s"><b>Bài mẫu</b><p style="margin:6px 0">${it.m}</p><button class="b l" onclick="say('${E(it.m)}')">▶ Nghe</button></div>`;
+    if(W.sh)h+=`<div class="s"><b>Bài mẫu</b><p style="margin:6px 0">${it.m}</p><button class="b l" onclick="say('${E(it.m)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button></div>`;
     h+=`<p style="margin-top:12px"><button class="b l" onclick="pm='w';pi=${info.wrIdx};go('pr')">Mở đầy đủ trong Luyện tập → Luyện viết</button></p>`;
   }else if(dsec=="test"){
     if(info.msType>=0){
-      h+=`<p>🏁 <b>Hôm nay là mốc kiểm tra: ${y.ms}.</b></p><p>Bài kiểm tra gồm đủ 5 kỹ năng: Nghe, Đọc, Ngữ pháp & từ vựng, Nói (tự chấm), Viết (tự chấm). Kết quả sẽ tự động cập nhật vào Hồ sơ CEFR.</p><button class="b" onclick="pm='t';pi=0;tv=${info.msType};TA={};go('pr')">Bắt đầu đề kiểm tra mốc →</button>`;
+      h+=`<p><svg class="i" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h11l-2.2 4L16 12H5"/></svg><b>Hôm nay là mốc kiểm tra: ${y.ms}.</b></p><p>Bài kiểm tra gồm đủ 5 kỹ năng: Nghe, Đọc, Ngữ pháp & từ vựng, Nói (tự chấm), Viết (tự chấm). Kết quả sẽ tự động cập nhật vào Hồ sơ CEFR.</p><button class="b" onclick="pm='t';pi=0;tv=${info.msType};TA={};go('pr')">Bắt đầu đề kiểm tra mốc →</button>`;
     }else{
       const qList=info.gObj.q,qk=`d${d}_test`,qa=DQ[qk]||(DQ[qk]={});
       h+=`<p class="m">Bài tập kiểm tra theo chủ điểm <b>${info.glv} · ${esc(info.gObj.t)}</b>${info.isReview?" (ôn tập)":""}</p>`;
-      h+=qList.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'test',${i},${j},${info.glv=="A1"?"L":"LA2"}[${info.gi}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'test',${i})">🎬 Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
+      h+=qList.map((q,i)=>`<div style="margin:10px 0"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${qa[i]==j?"":"l"} op" onclick="dayQuizPick(${d},'test',${i},${j},${info.glv=="A1"?"L":"LA2"}[${info.gi}].q)">${o}</button>`).join("")+(qa[i]!=null?`<div class="${qa[i]==q[2]?"ok":"bad"}">${qa[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${qa[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenDay(${d},'test',${i})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9.5h19M7.5 4.5l-2 5M13.5 4.5l-2 5"/></svg>Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
       if(qList.every((_,i)=>qa[i]!=null)){
         h+=`<p><b>Điểm: ${S.sc[qk]}%</b> <button class="b l" onclick="delete DQ['${qk}'];draw()">Làm lại</button> <button class="b l" onclick="go('out')">Xem Hồ sơ CEFR →</button></p>`;
       }
@@ -2829,14 +3346,14 @@ function dayView(){
   return h;
 }
 function les(){const l=LV()[li];let h=`<span class="eb">Lessons</span><h2>Bài học</h2><div><button class="b ${lvl=="A1"?"":"l"}" onclick="lvl='A1';li=0;draw()">A1</button><button class="b ${lvl=="A2"?"":"l"}" onclick="lvl='A2';li=0;draw()">A2</button></div><div>${LV().map((x,i)=>`<button class="b ${i==li?"":"l"}" onclick="li=${i};draw()">Bài ${i+1}${S.sc[K(i)]!=null?" ("+S.sc[K(i)]+"%)":""}</button>`).join("")}</div><div class="c"><h3>${l.t}</h3>${lof()}${l.th}`;
-if(l.dl)h+=`<h3>Hội thoại <button class="b l" onclick="say('${E(l.dl.map(x=>x[0].replace("— ","")).join(" "))}')">▶ Nghe cả đoạn</button></h3>`+l.dl.map(x=>`<p><button class="b l" onclick="say('${E(x[0].replace("— ",""))}')">▶</button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
+if(l.dl)h+=`<h3>Hội thoại <button class="b l" onclick="say('${E(l.dl.map(x=>x[0].replace("— ","")).join(" "))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe cả đoạn</button></h3>`+l.dl.map(x=>`<p><button class="b l" onclick="say('${E(x[0].replace("— ",""))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
 const a=Q[K(li)]||(Q[K(li)]={});h+=`<h3>Bài tập</h3>`+l.q.map((q,i)=>`<div><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="pick(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}">${a[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}</div>`:"")+`</div>`).join("");
 const n=Object.keys(a).length;if(n==l.q.length)h+=`<p><b>Điểm: ${S.sc[K(li)]}%</b> <button class="b" onclick="delete Q['${K(li)}'];draw()">Làm lại</button></p>`;return h+`</div>`}
 function pick(i,j){const a=Q[K(li)]||(Q[K(li)]={});if(a[i]!=null)return;a[i]=j;const q=LV()[li].q;if(j!=q[i][2])logErr(q[i][0],lvl+" · "+LV()[li].t);if(Object.keys(a).length==q.length){S.sc[K(li)]=Math.round(q.filter((x,k)=>a[k]==x[2]).length/q.length*100)}act();draw()}
 function voc(){const d=due();let h=`<span class="eb">Vocabulary</span><h2>Từ vựng · lặp lại ngắt quãng</h2><div class="c"><button class="b ${dir?"l":""}" onclick="dir=0;flip=0;draw()">Pháp → Việt</button><button class="b ${dir?"":"l"}" onclick="dir=1;flip=0;draw()">Việt → Pháp</button> <span class="m">Đến hạn: ${d.length}/${V.length} · đã ghi nhớ: ${mast()}</span></div>`;
-if(!d.length)return h+`<div class="c">🎉 Không còn từ nào đến hạn. Hãy quay lại sau.</div>`+list();
+if(!d.length)return h+`<div class="c"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Không còn từ nào đến hạn. Hãy quay lại sau.</div>`+list();
 const w=d[0],front=dir?w.vi:w.f+(w.g?` <small class="m">(${w.g})</small>`:"");
-h+=`<div class="c fc">${front}${dir?"":` <button class="b l" onclick="say('${E(w.f)}')">🔊</button>`}${flip?`<hr><div>${dir?w.f:w.vi}</div><div class="m" style="font-size:16px">/${w.ipa}/ · ${w.t}<br>${w.ex} <button class="b l" onclick="say('${E(w.ex)}')">🔊</button><br>${w.exv}</div>`:""}</div>`;
+h+=`<div class="c fc">${front}${dir?"":` <button class="b l" onclick="say('${E(w.f)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>`}${flip?`<hr><div>${dir?w.f:w.vi}</div><div class="m" style="font-size:16px">/${w.ipa}/ · ${w.t}<br>${w.ex} <button class="b l" onclick="say('${E(w.ex)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><br>${w.exv}</div>`:""}</div>`;
 h+=flip?`<div class="c">${["Quên","Khó","Tốt","Dễ"].map((x,i)=>`<button class="b" onclick="rate(${i})">${x}</button>`).join("")}</div>`:`<div class="c"><button class="b" onclick="flip=1;draw()">Xem đáp án</button></div>`;return h+list()}
 function list(){return`<div class="c"><h3>Tất cả từ</h3><div class="sc"><table>`+V.map(w=>`<tr><td>${w.f}${w.g?" ("+w.g+")":""}</td><td>/${w.ipa}/</td><td>${w.vi}</td></tr>`).join("")+`</table></div></div>`}
 function rate(g){const w=due()[0],c=S.cards[w.f]||{i:0,ef:2.3};
@@ -2849,8 +3366,8 @@ let si=0;const SP=[{n:"Giới thiệu bản thân",t:"Bonjour ! Je m'appelle Lin
 {n:"Ở quán cà phê",t:"Bonjour ! Je voudrais un café, s'il vous plaît. Ça coûte combien ? Merci, au revoir !",h:"Đóng vai khách: gọi món, hỏi giá, cảm ơn. Thử thay bằng món khác."},
 {n:"Hỏi đường",t:"Excusez-moi, où est la gare, s'il vous plaît ? Tout droit, puis à gauche. Merci beaucoup !",h:"Hỏi và chỉ đường đến một nơi quen thuộc với bạn."}];
 function spk(){const t=SP[si].t;
-return`<span class="eb">Speaking</span><h2>Luyện nói</h2><div>${SP.map((x,i)=>`<button class="b ${i==si?"":"l"}" onclick="si=${i};draw()">${x.n}</button>`).join("")}</div><div class="c"><p>Bài nói mẫu (A1):</p><p><i>${t}</i></p><button class="b l" onclick="say('${E(t)}')">▶ Nghe</button><button class="b l" onclick="say('${E(t)}',.6)">▶ Nghe chậm</button><p class="m">${SP[si].h}</p></div>
-<div class="c"><button class="b" onclick="rc()">⏺ Ghi âm</button><button class="b l" onclick="rec&&rec.state=='recording'&&rec.stop()">⏹ Dừng</button><div id="ra"></div><p id="rt" class="m"></p><h3>Tự đánh giá</h3>${["Phụ âm cuối câm đúng","Âm r từ cuống họng","Có đủ động từ être/avoir/habiter","Nói liền mạch, không dừng quá 3 giây"].map(x=>`<label><input type="checkbox"> ${x}</label><br>`).join("")}</div>`}
+return`<span class="eb">Speaking</span><h2>Luyện nói</h2><div>${SP.map((x,i)=>`<button class="b ${i==si?"":"l"}" onclick="si=${i};draw()">${x.n}</button>`).join("")}</div><div class="c"><p>Bài nói mẫu (A1):</p><p><i>${t}</i></p><button class="b l" onclick="say('${E(t)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(t)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button><p class="m">${SP[si].h}</p></div>
+<div class="c"><button class="b" onclick="rc()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ghi âm</button><button class="b l" onclick="rec&&rec.state=='recording'&&rec.stop()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Dừng</button><div id="ra"></div><p id="rt" class="m"></p><h3>Tự đánh giá</h3>${["Phụ âm cuối câm đúng","Âm r từ cuống họng","Có đủ động từ être/avoir/habiter","Nói liền mạch, không dừng quá 3 giây"].map(x=>`<label><input type="checkbox"> ${x}</label><br>`).join("")}</div>`}
 async function rc(){if(!navigator.mediaDevices||!window.MediaRecorder){$("#rt").textContent="Trình duyệt hoặc ngữ cảnh này không hỗ trợ ghi âm. Hãy thử Chrome/Edge và cho phép micro.";return}
 try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());$("#ra").innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(chunks))}"></audio>`;act()};rec.start();$("#rt").textContent="Đang ghi âm…"}catch(e){$("#rt").textContent="Không truy cập được micro: "+e.message}}
 let pm="l",pi=0,PA={};
@@ -2894,9 +3411,9 @@ n:"infirmière = y tá · commencer = bắt đầu · aider = giúp · les gens 
 q:[["Sophie làm nghề gì?",["y tá","bác sĩ","giáo viên"],0,"Sophie est infirmière."],["Cô làm việc ở đâu?",["ngân hàng","bệnh viện ở Lille","trường học"],1,"à l'hôpital de Lille."],["Cô bắt đầu mấy giờ?",["7h","9h","5h"],0,"sept heures du matin."],["Vì sao cô yêu công việc?",["lương cao","giúp mọi người","làm ở nhà"],1,"parce qu'elle aide les gens."]]}];
 function pr(){if(pm=="w")return prw();if(pm=="t")return prt();const A=pm=="l"?LS:RD,it=A[pi],k=pm+pi,a=PA[k]||(PA[k]={}),fs=it.f||[],mc=it.q.every((_,i)=>a[i]!=null),done=mc&&(!fs.length||a.ck);
 let h=`<h2>Luyện tập · A1</h2><div>`+PM.map(x=>`<button class="b ${pm==x[0]?"":"l"}" onclick="pm='${x[0]}';pi=0;draw()">${x[1]}</button>`).join("")+`</div><div>`+A.map((x,i)=>`<button class="b ${i==pi?"":"l"}" onclick="pi=${i};draw()">${i+1}. ${x.t}</button>`).join("")+`</div><div class="c"><h3>${it.t}</h3>`;
-if(pm=="l")h+=`<button class="b" onclick="say('${E(it.x)}')">▶ Nghe</button><button class="b l" onclick="say('${E(it.x)}',.6)">▶ Nghe chậm</button><p class="m">Nghe nhiều lần rồi trả lời. Bản chép lời chỉ hiện khi bạn hoàn thành hoặc bấm xem.</p>`;
-else h+=`<p>${it.x}</p><button class="b l" onclick="say('${E(it.x)}')">▶ Nghe văn bản</button><p class="m">Từ cần biết: ${it.n}</p>`;
-h+=it.q.map((q,i)=>`<div><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="prq(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}">${a[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${a[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenPr(${i})">🎬 Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
+if(pm=="l")h+=`<button class="b" onclick="say('${E(it.x)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(it.x)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button><p class="m">Nghe nhiều lần rồi trả lời. Bản chép lời chỉ hiện khi bạn hoàn thành hoặc bấm xem.</p>`;
+else h+=`<p>${it.x}</p><button class="b l" onclick="say('${E(it.x)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe văn bản</button><p class="m">Từ cần biết: ${it.n}</p>`;
+h+=it.q.map((q,i)=>`<div><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="prq(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}">${a[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}${a[i]!=q[2]?` <button class="ev-btn-mini" onclick="evOpenPr(${i})"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 9.5h19M7.5 4.5l-2 5M13.5 4.5l-2 5"/></svg>Video chữa lỗi</button>`:""}</div>`:"")+`</div>`).join("");
 let fc=0;
 if(fs.length){h+=`<h3>Điền từ</h3>`+fs.map((f,i)=>{const t=(a["t"+i]||"").trim().toLowerCase(),ok=t==f[1];if(a.ck&&ok)fc++;return`<p>${f[0]}<input size="10" value="${(a["t"+i]||"").replace(/"/g,"&quot;")}" oninput="PA['${k}']['t${i}']=this.value">${f[2]}${a.ck?` <span class="${ok?"ok":"bad"}">${ok?"✓":"✗ "+f[1]}</span>`:""}</p>`}).join("");
 if(!a.ck)h+=`<button class="b" onclick="PA['${k}'].ck=1;act();draw()">Kiểm tra điền từ</button>`}
@@ -2915,7 +3432,7 @@ function prw(){const it=WR[pi],k="w"+pi,W=(S.w=S.w||{})[k]||(S.w[k]={t:"",c:{}})
 let h=hdr()+`<div>`+WR.map((x,i)=>`<button class="b ${i==pi?"":"l"}" onclick="pi=${i};draw()">${i+1}. ${x.t}</button>`).join("")+`</div><div class="c"><h3>${it.t}</h3><p>${it.d}</p><p class="m">Dàn ý gợi ý:</p><ul>${it.o.map(x=>`<li>${x}</li>`).join("")}</ul><textarea placeholder="Viết bằng tiếng Pháp tại đây…" oninput="S.w['${k}'].t=this.value;save()">${t.replace(/</g,"&lt;")}</textarea><br><button class="b" onclick="S.w['${k}'].ck=1;act();draw()">Kiểm tra cơ bản</button>`;
 if(W.ck){const cap=/(^|[.!?]\s+)[a-zàâçéèêëîïôûù]/.test(t.trim());h+=`<p>Số câu: <b>${sn}</b> · Số từ: <b>${wc}</b> · Mẫu gợi ý đã dùng: <b>${us.length}/${it.k.length}</b>${cap?`<br><span class="bad">Có câu chưa viết hoa chữ đầu.</span>`:""}</p><p class="m">Đây chỉ là kiểm tra cơ bản (đếm câu/từ, mẫu gợi ý, chữ hoa). Trang chưa chấm ngữ pháp bằng AI; hãy tự đối chiếu với bài mẫu và bảng tiêu chí.</p>`}
 h+=`<h3>Bảng tiêu chí tự chấm</h3>`+WC.map((x,i)=>`<label><input type="checkbox" ${W.c[i]?"checked":""} onchange="S.w['${k}'].c[${i}]=this.checked;save()"> ${x}</label><br>`).join("");
-h+=W.sh?`<div class="c" style="background:var(--pas)"><b>Bài mẫu</b><p>${it.m}</p><button class="b l" onclick="say('${E(it.m)}')">▶ Nghe</button></div>`:`<p><button class="b l" onclick="S.w['${k}'].sh=1;draw()">Xem bài mẫu</button></p>`;
+h+=W.sh?`<div class="c" style="background:var(--pas)"><b>Bài mẫu</b><p>${it.m}</p><button class="b l" onclick="say('${E(it.m)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button></div>`:`<p><button class="b l" onclick="S.w['${k}'].sh=1;draw()">Xem bài mẫu</button></p>`;
 return h+`</div>`}
 const TS={l:{x:"Bonjour, je m'appelle Paul. J'ai dix-huit ans et j'habite à Marseille. Je suis étudiant. Je n'aime pas le fromage mais j'aime le pain.",q:[["Paul bao nhiêu tuổi?",["8","18","80"],1,"dix-huit = 18.",5],["Paul không thích gì?",["bánh mì","phô mai","cà phê"],1,"Je n'aime pas le fromage.",12]]},
 r:{x:"Samedi, nous allons chez ma grand-mère. Elle habite à la campagne. Nous prenons le train à neuf heures. Ma grand-mère fait du pain et nous mangeons ensemble.",n:"grand-mère = bà · la campagne = nông thôn · prendre le train = đi tàu",q:[["Cả nhà đi thăm ai?",["bà","bạn","thầy giáo"],0,"chez ma grand-mère = đến nhà bà.",8],["Họ đi bằng gì, lúc mấy giờ?",["tàu, 9h","ô tô, 6h","tàu, 8h"],0,"le train à neuf heures.",10]]},
@@ -2930,7 +3447,7 @@ const TQ=()=>[...T().l.q.map(q=>["Nghe",q]),...T().r.q.map(q=>["Đọc",q]),...T
 const rub=(p,A)=>A.map((x,i)=>`<p>${x} <select onchange="TA['${p}${i}']=this.value">${[0,1,2,3,4].map(n=>`<option value="${n}" ${(TA[p+i]||0)==n?"selected":""}>${n}${n==0?" – chưa đạt":n==4?" – tốt":""}</option>`).join("")}</select></p>`).join("");
 function prt(){const Q=TQ(),r=TA.done;let last="";
 let h=hdr()+`<div class="c"><h3>Kiểm tra mốc A1</h3><p class="note">Chuẩn đầu ra: CLO1–CLO5 ở mức A1 (nghe, đọc, ngôn ngữ chấm tự động; nói, viết tự chấm). Kết quả được đưa vào Hồ sơ CEFR.</p><button class="b ${tv?"l":""}" onclick="tv=0;TA={};draw()">Đề ngày 30</button><button class="b ${tv?"":"l"}" onclick="tv=1;TA={};draw()">Đề ngày 60</button><p class="m">Nghe, đọc, ngữ pháp được chấm tự động. Nói và viết do bạn tự chấm theo tiêu chí (chưa có AI chấm). Đây là đánh giá học tập, không tương đương DELF.</p>`;
-Q.forEach((x,i)=>{if(x[0]!=last){last=x[0];h+=`<h3>${last}</h3>`;if(last=="Nghe")h+=`<button class="b" onclick="say('${E(T().l.x)}')">▶ Nghe</button><button class="b l" onclick="say('${E(T().l.x)}',.6)">▶ Nghe chậm</button>`;if(last=="Đọc")h+=`<p>${T().r.x}</p><p class="m">${T().r.n}</p>`}
+Q.forEach((x,i)=>{if(x[0]!=last){last=x[0];h+=`<h3>${last}</h3>`;if(last=="Nghe")h+=`<button class="b" onclick="say('${E(T().l.x)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(T().l.x)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button>`;if(last=="Đọc")h+=`<p>${T().r.x}</p><p class="m">${T().r.n}</p>`}
 const q=x[1];h+=`<div><b>${q[0]}</b>`+q[1].map((o,j)=>`<button class="b ${TA[i]==j?"":"l"} op" onclick="if(!TA.done){TA[${i}]=${j};draw()}">${o}</button>`).join("")+(r?`<div class="${TA[i]==q[2]?"ok":"bad"}">${TA[i]==q[2]?"✓ ":"✗ Đáp án: "+q[1][q[2]]+". "}${q[3]}</div>`:"")+`</div>`});
 if(r)return h+res(r)+`</div>`;
 h+=`<h3>Nói (tự chấm, 0–4)</h3><p class="m">Hãy ghi âm bài giới thiệu bản thân ở mục Luyện nói, nghe lại rồi chấm.</p>`+rub("n",NR)+`<h3>Viết (tự chấm, 0–4)</h3><p class="m">Chấm bài viết gần nhất của bạn ở mục Luyện viết.</p>`+rub("v",VR)+`<button class="b" onclick="tsub()">Nộp bài</button></div>`;return h}
@@ -2994,7 +3511,7 @@ function booksForDay(d,y){
 }
 function renderDayLibLinks(d,y){
   const bks=booksForDay(d,y);
-  return`<div class="lib-link"><b>📚 Tài liệu liên kết:</b> ${bks.map(b=>`<button class="b l" style="margin:0;padding:4px 9px;font-size:12px" onclick="openBook('${b.id}')">${esc(b.title)}</button>`).join("")}</div>`;
+  return`<div class="lib-link"><b><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg>Tài liệu liên kết:</b> ${bks.map(b=>`<button class="b l" style="margin:0;padding:4px 9px;font-size:12px" onclick="openBook('${b.id}')">${esc(b.title)}</button>`).join("")}</div>`;
 }
 function libDetail(b){
   const st=libState(b.id),nt=(S.libNotes&&S.libNotes[b.id])||"";
@@ -3016,8 +3533,8 @@ function libDetail(b){
         <option ${st.st==="Hoàn thành"?"selected":""}>Hoàn thành</option>
       </select>
       <label class="m" style="font-size:13px;display:flex;align-items:center;gap:6px">Tiến độ: <input type="range" min="0" max="100" step="5" value="${st.pct}" oninput="libSetPct('${b.id}',this.value)"> <b>${st.pct}%</b></label>
-      <a class="b" style="margin:0;text-decoration:none" href="${b.url}" target="_blank" rel="noopener">🔗 Trang NXB / Nguồn chính thức</a>
-      ${b.audio?`<a class="b l" style="margin:0;text-decoration:none" href="${b.audio}" target="_blank" rel="noopener">🎧 Audio / Video chính thức</a>`:""}
+      <a class="b" style="margin:0;text-decoration:none" href="${b.url}" target="_blank" rel="noopener"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Trang NXB / Nguồn chính thức</a>
+      ${b.audio?`<a class="b l" style="margin:0;text-decoration:none" href="${b.audio}" target="_blank" rel="noopener"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="17" y="13" width="3.5" height="5.5" rx="1.5"/><rect x="3.5" y="13" width="3.5" height="5.5" rx="1.5"/></svg>Audio / Video chính thức</a>`:""}
     </div>
     <div class="lib-bar"><i style="width:${st.pct}%"></i></div>
   </div>
@@ -3033,7 +3550,7 @@ function libDetail(b){
   </div>
   <div class="c"><h3>4. Ghi chú cá nhân cho cuốn này</h3>
     <textarea id="libnt" placeholder="Ghi chương đang đọc, từ mới, bài tập cần làm lại…" style="min-height:110px">${esc(nt)}</textarea>
-    <button class="b" onclick="libSaveNote('${b.id}')">💾 Lưu ghi chú sách</button>
+    <button class="b" onclick="libSaveNote('${b.id}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Lưu ghi chú sách</button>
   </div>`;
 }
 function libView(){
@@ -3055,7 +3572,7 @@ function libView(){
   <div class="c" style="border-left:4px solid var(--pri,#3b6ef5)">
     <p style="margin:0"><b>Giáo trình chính:</b> Édito A1–C1 (Didier FLE, 2022–2024) · <b>Đang học:</b> ${runC} · <b>Hoàn thành:</b> ${doneC}/${MF_LIB.length} tài liệu.</p>
     <div class="lib-filters">
-      <input placeholder="🔍 Tìm tên sách, tác giả, chủ đề…" value="${esc(libQ)}" oninput="libQ=this.value;draw()">
+      <input placeholder="Tìm tên sách, tác giả, chủ đề…" value="${esc(libQ)}" oninput="libQ=this.value;draw()">
       <select onchange="libCat=this.value;draw()"><option value="">Tất cả danh mục (A–F)</option>${MF_LIB_CATS.map(c=>`<option value="${c[0]}" ${libCat===c[0]?"selected":""}>${c[0]}. ${c[1]}</option>`).join("")}</select>
       <select onchange="libLv=this.value;draw()"><option value="">Mọi cấp CEFR</option>${["A1","A2","B1","B2","C1"].map(l=>`<option ${libLv===l?"selected":""}>${l}</option>`).join("")}</select>
       <select onchange="libSk=this.value;draw()"><option value="">Mọi kỹ năng</option>${["CO","CE","PE","PO","Ngữ pháp","Từ vựng","Phát âm"].map(s=>`<option ${libSk===s?"selected":""}>${s}</option>`).join("")}</select>
@@ -3121,9 +3638,9 @@ function note(){
   const ef=S.erFull||[],erA=(S.er||[]).slice(-15).reverse();
   const vocList=S.myVoc||[];
   return`<span class="eb">Notes &amp; Error Notebook</span><h2>Sổ tay, Sổ lỗi sai &amp; Sổ từ vựng</h2>
-  <div class="c"><h3>📝 Ghi chú học tập</h3><textarea id="nt" placeholder="Ghi ngữ pháp, cấu trúc câu, từ khó…"></textarea><button class="b" onclick="const v=$('#nt').value.trim();if(v){S.notes.unshift({t:v,d:td()});save();draw()}">Thêm ghi chú</button></div>
+  <div class="c"><h3><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 19.5H20"/><path d="M16.5 4a2 2 0 0 1 2.8 2.8L7.5 18.6 3.5 19.5l.9-4z"/></svg>Ghi chú học tập</h3><textarea id="nt" placeholder="Ghi ngữ pháp, cấu trúc câu, từ khó…"></textarea><button class="b" onclick="const v=$('#nt').value.trim();if(v){S.notes.unshift({t:v,d:td()});save();draw()}">Thêm ghi chú</button></div>
   ${S.notes.length?S.notes.map((n,i)=>`<div class="c"><span class="m">${n.d}</span><br><span style="white-space:pre-wrap">${esc(n.t)}</span><br><button class="b l" onclick="S.notes.splice(${i},1);save();draw()">Xóa</button></div>`).join(""):`<p class="m">Chưa có ghi chú nào.</p>`}
-  <div class="c" style="border-left:4px solid #ef4444"><h3>⚠ French Error Notebook · Sổ lỗi sai cá nhân (${ef.filter(x=>!x.done).length} cần ôn)</h3>
+  <div class="c" style="border-left:4px solid #ef4444"><h3>French Error Notebook · Sổ lỗi sai cá nhân (${ef.filter(x=>!x.done).length} cần ôn)</h3>
     <div class="lib-filters">
       <select id="ercat"><option>Ngữ pháp</option><option>Chia động từ</option><option>Từ vựng</option><option>Phát âm</option><option>Viết</option><option>Nghe / Đọc</option></select>
       <input id="ertop" placeholder="Chủ đề liên quan (vd: Futur simple)">
@@ -3132,17 +3649,17 @@ function note(){
       <input id="erwhy" placeholder="Giải thích vì sao sai">
       <input id="erex" placeholder="Bài tập khắc phục / tự đặt lại">
     </div>
-    <button class="b" style="margin-top:8px" onclick="addMyErr()">➕ Lưu lỗi vào danh sách ôn tập</button>
+    <button class="b" style="margin-top:8px" onclick="addMyErr()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Lưu lỗi vào danh sách ôn tập</button>
     ${ef.map((x,i)=>`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(128,128,128,.07);border-left:3px solid ${x.done?"#10b981":"#ef4444"}">
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>[${esc(x.cat)}] ${esc(x.topic||"—")}</b><span class="m">${x.d}</span></div>
       <div><span style="text-decoration:line-through;color:#f87171">${esc(x.orig)}</span> → <b style="color:#6ee7b7">${esc(x.fix)}</b></div>
       ${x.why?`<div class="m">Giải thích: ${esc(x.why)}</div>`:""}
       ${x.ex?`<div class="m">Khắc phục: ${esc(x.ex)}</div>`:""}
-      <div style="margin-top:4px;display:flex;gap:6px"><button class="b l" style="margin:0;padding:3px 8px;font-size:12px" onclick="S.erFull[${i}].done=!S.erFull[${i}].done;save();draw()">${x.done?"↺ Ôn lại":"✓ Đã khắc phục"}</button><button class="b l" style="margin:0;padding:3px 8px;font-size:12px" onclick="S.erFull.splice(${i},1);save();draw()">Xóa</button></div>
+      <div style="margin-top:4px;display:flex;gap:6px"><button class="b l" style="margin:0;padding:3px 8px;font-size:12px" onclick="S.erFull[${i}].done=!S.erFull[${i}].done;save();draw()">${x.done?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ôn lại`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Đã khắc phục`}</button><button class="b l" style="margin:0;padding:3px 8px;font-size:12px" onclick="S.erFull.splice(${i},1);save();draw()">Xóa</button></div>
     </div>`).join("")}
     ${erA.length?`<h4 style="margin:12px 0 4px">Lỗi tự động ghi từ bài kiểm tra gần đây (${erA.length})</h4><ul>${erA.map(e=>`<li><span class="m">${e.d} · ${esc(e.s||"")}</span> — ${esc(e.q)}</li>`).join("")}</ul>`:""}
   </div>
-  <div class="c" style="border-left:4px solid #3b6ef5"><h3>📘 Sổ từ vựng cá nhân (${vocList.length} từ)</h3>
+  <div class="c" style="border-left:4px solid #3b6ef5"><h3>Sổ từ vựng cá nhân (${vocList.length} từ)</h3>
     <div class="lib-filters">
       <input id="mvf" placeholder="Từ tiếng Pháp">
       <select id="mvg"><option value="">Giống</option><option>le</option><option>la</option><option>les</option><option>l'</option></select>
@@ -3156,7 +3673,7 @@ function note(){
       <select id="mvlv"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
       <input id="mvsrc" placeholder="Nguồn từ (vd: Édito A2)">
     </div>
-    <button class="b" style="margin-top:8px" onclick="addMyVoc()">➕ Lưu từ vào Sổ từ vựng</button>
+    <button class="b" style="margin-top:8px" onclick="addMyVoc()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Lưu từ vào Sổ từ vựng</button>
     ${vocList.map((v,i)=>`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(128,128,128,.07)">
       <b>${v.g?esc(v.g)+" ":""}${esc(v.f)}</b> <span class="m">/${esc(v.ipa||"")}/ · ${esc(v.lv)} · ${esc(v.src||"")}</span> — <b>${esc(v.vi)}</b>
       ${v.def?`<div class="m">Định nghĩa: ${esc(v.def)}</div>`:""}
@@ -3165,120 +3682,115 @@ function note(){
       <button class="b l" style="margin:4px 0 0;padding:3px 8px;font-size:12px" onclick="S.myVoc.splice(${i},1);save();draw()">Xóa</button>
     </div>`).join("")}
   </div>`}
-let niUser=null,niSyncTm=null,niSyncSt="",niApplying=false;
-function niSetSt(t){niSyncSt=t;const el=document.getElementById("nistat");if(el)el.textContent=t}
-async function niToken(){
+let cfKey = localStorage.getItem("mf_cf_key") || "";
+let cfEmail = localStorage.getItem("mf_cf_email") || "";
+let cfTimer = null;
+let cfStatus = cfKey ? "Đã kết nối đồng bộ đám mây" : "Chưa bật đồng bộ đám mây";
+
+function mfExportProgress(){
   try{
-    const u=niUser||(window.netlifyIdentity&&window.netlifyIdentity.currentUser?window.netlifyIdentity.currentUser():null);
-    if(!u)return"";
-    if(typeof u.jwt==="function")return await u.jwt();
-    return(u.token&&u.token.access_token)||"";
-  }catch(e){return""}
+    const data = JSON.stringify({app:"MON FRANÇAIS",exportedAt:new Date().toISOString(),state:S},null,2);
+    const blob = new Blob([data],{type:"application/json;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mon-francais-progress-" + td() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  }catch(e){ alert("Không xuất được file: " + e.message); }
 }
-async function niPushNow(){
-  if(niApplying)return;
-  const tok=await niToken();
-  if(!tok)return;
-  niSetSt("Đang tự lưu tiến độ lên Netlify…");
-  try{
-    const r=await fetch("/.netlify/functions/progress",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},
-      body:JSON.stringify({data:Object.assign({},S,{_updated:Date.now()})})
-    });
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const nowT=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
-    niSetSt("✓ Đã tự đồng bộ lên Netlify lúc "+nowT);
-  }catch(e){
-    niSetSt("⚠ Chưa đồng bộ được lên Netlify ("+e.message+") — cần triển khai kèm thư mục netlify/functions.");
-  }
+function mfImportProgress(inp){
+  const f = inp && inp.files && inp.files[0]; if(!f) return;
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    try{
+      const parsed = JSON.parse(String(fr.result||"{}"));
+      const next = parsed && parsed.state ? parsed.state : parsed;
+      if(!next || typeof next !== "object") throw new Error("Dữ liệu không hợp lệ");
+      Object.assign(S, next); save(); niSchedulePush();
+      alert("Đã nhập tiến độ thành công!"); draw();
+    }catch(e){ alert("File không hợp lệ: " + e.message); }
+  };
+  fr.readAsText(f, "utf-8"); inp.value = "";
 }
-async function niPullNow(isLogin){
-  const tok=await niToken();
-  if(!tok)return;
-  niSetSt("Đang tải tiến độ từ Netlify…");
+async function cfConnect(){
+  const em = (document.getElementById("cf_em")?.value||"").trim().toLowerCase();
+  const pw = (document.getElementById("cf_pw")?.value||"").trim();
+  if(!em || pw.length < 4){ alert("Nhập email và mật khẩu (tối thiểu 4 ký tự)."); return; }
+  cfKey = em + "::" + pw;
+  cfEmail = em;
+  localStorage.setItem("mf_cf_key", cfKey);
+  localStorage.setItem("mf_cf_email", cfEmail);
+  cfStatus = "Đang đồng bộ..."; draw();
+  await cfPull();
+}
+function cfDisconnect(){
+  cfKey = ""; cfEmail = "";
+  localStorage.removeItem("mf_cf_key"); localStorage.removeItem("mf_cf_email");
+  cfStatus = "Đã đăng xuất đồng bộ"; draw();
+}
+async function cfPull(){
+  if(!cfKey) return;
   try{
-    const r=await fetch("/.netlify/functions/progress",{
-      headers:{"Authorization":"Bearer "+tok}
-    });
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const j=await r.json();
-    if(j&&j.data&&typeof j.data==="object"){
-      const rTs=+j.data._updated||0,lTs=+S._updated||0;
-      if(isLogin||rTs>lTs){
-        niApplying=true;
-        Object.keys(j.data).forEach(k=>{S[k]=j.data[k]});
-        if(S.theme)document.documentElement.dataset.theme=S.theme;
-        try{localStorage.setItem("mf",JSON.stringify(S))}catch(e){}
-        niApplying=false;
-        const nowT=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
-        niSetSt("✓ Đã tải tiến độ mới nhất từ Netlify lúc "+nowT);
-        draw();
-      }else{
-        niSetSt("✓ Đang ở bản mới nhất trên Netlify");
-      }
-    }else{
-      await niPushNow();
+    const r = await fetch("/api/progress",{headers:{Authorization:"Bearer "+cfKey}});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d = await r.json();
+    if(d && d.state && typeof d.state === "object"){
+      Object.assign(S, d.state);
+      localStorage.setItem("mf", JSON.stringify(S));
+      cfStatus = "Đã tải tiến độ lúc " + new Date().toLocaleTimeString("vi-VN");
+    } else {
+      await cfPushNow();
     }
-  }catch(e){
-    niSetSt("⚠ Chưa kết nối được bộ lưu đám mây Netlify ("+e.message+").");
-  }
+  }catch(e){ cfStatus = "Chưa kết nối được Cloudflare KV (" + e.message + ")"; }
+  if(tab==="set") draw();
+}
+async function cfPushNow(){
+  if(!cfKey) return;
+  try{
+    const r = await fetch("/api/progress",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Authorization:"Bearer "+cfKey},
+      body:JSON.stringify({state:S})
+    });
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    cfStatus = "Đã lưu đám mây lúc " + new Date().toLocaleTimeString("vi-VN");
+  }catch(e){ cfStatus = "Lưu cục bộ (chưa đồng bộ: " + e.message + ")"; }
 }
 function niSchedulePush(){
-  if(niApplying)return;
-  const u=niUser||(window.netlifyIdentity&&window.netlifyIdentity.currentUser?window.netlifyIdentity.currentUser():null);
-  if(!u)return;
-  S._updated=Date.now();
-  try{localStorage.setItem("mf",JSON.stringify(S))}catch(e){}
-  clearTimeout(niSyncTm);
-  niSetSt("Đang chờ đồng bộ…");
-  niSyncTm=setTimeout(()=>niPushNow(),1400);
+  if(!cfKey) return;
+  clearTimeout(cfTimer);
+  cfTimer = setTimeout(cfPushNow, 1200);
 }
-function niInit(){
-  try{
-    if(window.netlifyIdentity){
-      niUser=window.netlifyIdentity.currentUser()||null;
-      if(niUser)niPullNow(false);
-      window.netlifyIdentity.on("init",u=>{niUser=u||null;if(niUser)niPullNow(false);if(tab=="set")draw()});
-      window.netlifyIdentity.on("login",u=>{niUser=u||null;try{window.netlifyIdentity.close()}catch(e){}msg("✓ Đã đăng nhập Netlify: "+(u&&u.email||""));niPullNow(true);if(tab=="set")draw()});
-      window.netlifyIdentity.on("logout",()=>{niUser=null;niSetSt("");msg("Đã đăng xuất Netlify.");if(tab=="set")draw()});
-    }
-  }catch(e){}
-}
-function niOpen(mode){
-  try{
-    if(window.netlifyIdentity){window.netlifyIdentity.open(mode||"login")}
-    else{msg("Hãy mở web trên Netlify (và bật Identity trong cài đặt site Netlify) để đăng nhập.")}
-  }catch(e){msg("Chưa tải được Netlify Identity.")}
-}
-function niLogout(){
-  try{
-    if(window.netlifyIdentity)window.netlifyIdentity.logout();
-    else{niUser=null;draw()}
-  }catch(e){niUser=null;draw()}
-}
+function niInit(){ if(cfKey && location.protocol.startsWith("http")) cfPull(); }
+function niOpen(){}
+function niLogout(){ cfDisconnect(); }
 function netlifyCard(){
-  const u=niUser||(window.netlifyIdentity&&window.netlifyIdentity.currentUser?window.netlifyIdentity.currentUser():null);
-  let h=`<div class="c" style="border-left:4px solid var(--pri,#3b6ef5)"><h3>▲ Tài khoản Netlify &amp; Tự động đồng bộ</h3>`;
-  if(!u){
-    h+=`<p class="m" style="margin-top:0">Đăng nhập bằng <b>Netlify Identity</b> — chỉ dùng Netlify, tự lưu &amp; tự tải toàn bộ tiến độ giữa máy tính và điện thoại qua <b>Netlify Blobs</b>.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-      <button class="b" style="margin:0" onclick="niOpen('login')">Đăng nhập Netlify</button>
-      <button class="b l" style="margin:0" onclick="niOpen('signup')">Tạo tài khoản</button>
+  return `<div class="c" style="border-color:rgba(196,181,253,0.28);margin-bottom:16px">
+    <h3 style="margin-top:0">Đồng bộ đám mây (Cloudflare Pages + KV)</h3>
+    <p style="font-size:13px;color:var(--mut);margin:4px 0 12px">Trạng thái: <b style="color:var(--accs)">${esc(cfStatus)}</b>${cfEmail?" · "+esc(cfEmail):""}</p>
+    ${cfKey ? `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <button class="b" onclick="cfPushNow().then(()=>draw())">Đồng bộ lên ngay</button>
+        <button class="b l" onclick="cfPull()">Tải từ đám mây</button>
+        <button class="b l" onclick="cfDisconnect()">Đăng xuất</button>
+      </div>
+    ` : `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <input id="cf_em" type="email" placeholder="Email của bạn" style="flex:1 1 180px">
+        <input id="cf_pw" type="password" placeholder="Mật khẩu đồng bộ (≥4 ký tự)" style="flex:1 1 180px">
+        <button class="b" onclick="cfConnect()">Kết nối &amp; Đồng bộ</button>
+      </div>
+    `}
+    <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd)">
+      <button class="b l" onclick="mfExportProgress()">Xuất file tiến độ (.json)</button>
+      <label class="b l" style="display:inline-flex;align-items:center;cursor:pointer;margin:0">
+        Nhập file tiến độ (.json)
+        <input type="file" accept=".json,application/json" style="display:none" onchange="mfImportProgress(this)">
+      </label>
     </div>
-    <p class="m" style="font-size:12.5px;margin:6px 0 0">Bật <b>Identity</b> 1 lần trên Netlify Dashboard (<i>Project configuration → Identity → Enable Identity</i>).</p>`;
-  }else{
-    const name=(u.user_metadata&&u.user_metadata.full_name)||u.email||"";
-    h+=`<p style="margin:6px 0">Đang đăng nhập Netlify: <b>${esc(name)}</b> ${u.email&&name!==u.email?`<span class="m">(${esc(u.email)})</span>`:""}</p>
-    <p id="nistat" class="ok" style="font-size:13px;margin:4px 0 10px">${esc(niSyncSt||"✓ Đã kết nối tài khoản Netlify")}</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="b" style="margin:0" onclick="niPushNow()">⬆ Đồng bộ ngay</button>
-      <button class="b l" style="margin:0" onclick="niPullNow(true)">⬇ Tải từ Netlify</button>
-      <button class="b l" style="margin:0" onclick="niLogout()">Đăng xuất</button>
-    </div>`;
-  }
-  return h+`</div>`;
+  </div>`;
 }
+
 function set(){const ok="speechSynthesis"in window,fr=ok&&speechSynthesis.getVoices().some(v=>v.lang.replace("_","-").startsWith("fr"));
 return`<span class="eb">Settings</span><h2>Cài đặt</h2>
 ${netlifyCard()}
@@ -3287,4 +3799,20 @@ if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{if(tab=="set"
 parseRoute();
 draw();
 niInit();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+window.mfInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.mfInstallPrompt = e; });
+window.mfInstallApp = async () => {
+  if (window.mfInstallPrompt) {
+    window.mfInstallPrompt.prompt();
+    await window.mfInstallPrompt.userChoice;
+    window.mfInstallPrompt = null;
+  } else {
+    alert('Trên iPhone/iPad (Safari): bấm nút Chia sẻ → Thêm vào Màn hình chính.\nTrên Android/Windows (Chrome/Edge): mở menu trình duyệt → Cài đặt ứng dụng.');
+  }
+};
+</script>
+</body></html>
