@@ -17,7 +17,7 @@ nav .cb{margin-top:auto}nav.col .lb,nav.col .br small{display:none}nav.col .br b
 .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{padding:30px clamp(16px,3.5vw,52px) 60px;max-width:1180px;width:100%;overflow-x:hidden}
 .fd{animation:fl .3s ease}@keyframes fl{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ta-step{opacity:1!important;transform:none!important}}
 @media(max-width:760px){.app,.app:has(nav.col){grid-template-columns:1fr}nav,nav.col{position:fixed;z-index:5;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--bd)}.br,nav .cb{display:none}nav button{flex-direction:column;gap:2px;font-size:11px;padding:7px 10px;min-width:64px;align-items:center}nav.col .lb{display:inline}main{padding:18px 14px 96px}}
 .eb{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accs);margin-bottom:6px}
 h2{font:800 clamp(28px,4vw,44px)/1.08 var(--dp);letter-spacing:-.025em;margin:0 0 16px}h3{margin:18px 0 8px;font:700 19px var(--dp)}
@@ -89,7 +89,7 @@ canvas{max-width:100%;background:var(--bg);border-radius:6px}
 .ta-board tr:nth-child(even) td{background:rgba(255,255,255,.03)}
 [data-theme="light"] .ta-board tr:nth-child(even) td{background:rgba(59,110,245,.04)}
 .ta-sc{overflow-x:auto}
-.ta-step{opacity:0;transform:translateY(8px);animation:taStepIn .42s cubic-bezier(.22,.61,.36,1) forwards}
+.ta-step{opacity:1;transform:none;animation:taStepIn .35s cubic-bezier(.22,.61,.36,1)}
 .ta-ex-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .ta-ex{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 [data-theme="light"] .ta-ex{background:rgba(255,255,255,.88);border-color:rgba(59,110,245,.18)}
@@ -2967,13 +2967,28 @@ function taStripHtml(s){
 }
 function taSpeak(txt,lang){
   try{
-    if("speechSynthesis"in window){
+    if(!("speechSynthesis"in window)){msg("Thiết bị chưa hỗ trợ đọc giọng nói.");return;}
+    const clean=String(txt||"").replace(/^—\s*/,"").trim();
+    if(!clean)return;
+    const goSpeak=()=>{
+      try{
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang=lang||"fr-FR";
+        u.rate=lang==="fr-FR"?0.92:Math.min(1.25,taSpd);
+        const vs=speechSynthesis.getVoices()||[];
+        const pref=(lang||"fr-FR").slice(0,2).toLowerCase();
+        const match=vs.find(v=>(v.lang||"").toLowerCase().startsWith(pref));
+        if(match)u.voice=match;
+        if(speechSynthesis.paused)speechSynthesis.resume();
+        speechSynthesis.speak(u);
+      }catch(e){}
+    };
+    if(speechSynthesis.speaking||speechSynthesis.pending){
       speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(String(txt||"").replace(/^—\s*/,""));
-      u.lang=lang||"fr-FR";
-      u.rate=lang==="fr-FR"?0.92:Math.min(1.25,taSpd);
-      speechSynthesis.speak(u);
-    }else{msg("Thiết bị chưa hỗ trợ đọc giọng nói.")}
+      setTimeout(goSpeak,60);
+    }else{
+      goSpeak();
+    }
   }catch(e){}
 }
 function taParseTheory(th){
