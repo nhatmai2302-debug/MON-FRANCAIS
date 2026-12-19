@@ -232,6 +232,22 @@ svg.i.mi{
 button svg.i.mi{vertical-align:-2.5px}
 label svg.i.mi{vertical-align:-2.5px}
 
+
+/* === VOCAB QUIZ & CONTEXT === */
+.vq-word{font:800 clamp(24px,4vw,32px)/1.2 var(--dp);margin:6px 0 4px}
+.vq-ctx{font-size:17px;font-weight:600;line-height:1.5;margin:8px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(139,92,246,0.10);border:1px solid rgba(196,181,253,0.22)}
+.vq-hint{margin-top:10px;padding:8px 12px;border-radius:12px;font-size:14px;color:var(--mut);background:rgba(255,255,255,0.05);border:1px dashed rgba(196,181,253,0.28)}
+.vq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:14px}
+.vq-opt{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,0.05);color:var(--tx);font:600 14.5px/1.35 Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.vq-opt:hover:not(:disabled){background:rgba(139,92,246,0.14);border-color:rgba(196,181,253,0.4)}
+.vq-opt.vq-ok{background:rgba(16,185,129,0.18)!important;border-color:#6ee7b7!important;color:#a7f3d0!important}
+.vq-opt.vq-bad{background:rgba(239,68,68,0.18)!important;border-color:#fca5a5!important;color:#fecaca!important}
+:root[data-theme="light"] .vq-opt.vq-ok{background:#d1fae5!important;color:#065f46!important}
+:root[data-theme="light"] .vq-opt.vq-bad{background:#fee2e2!important;color:#991b1b!important}
+.vq-fb{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);font-size:14px;line-height:1.5}
+.vq-fb.ok{background:rgba(16,185,129,0.10);border-color:rgba(110,231,183,0.35)}
+.vq-fb.bad{background:rgba(239,68,68,0.10);border-color:rgba(252,165,165,0.35)}
+
 </style><style id="mf-violet-theme">
 /* === NOCTURNAL VIOLET GLASS THEME — REFINED v2 === */
 :root{
@@ -3128,7 +3144,7 @@ function taScenes(d,rec,y){
   return[
     {k:0,cls:"",tag:`Phần 1/5 · Lý thuyết cốt lõi (${lv})`,title:gTitle,html:s1Html,voice:s1Voice},
     {k:1,cls:"",tag:"Phần 2/5 · Bảng công thức & Quy tắc",title:s2Title,html:s2Html,voice:s2Voice},
-    {k:2,cls:"",tag:`Phần 3/5 · Ví dụ minh họa (bấm <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>nghe)`,title:dl.length?"Hội thoại & Câu ví dụ thực tế":"Từ vựng & Câu ví dụ áp dụng",html:`<div class="ta-ex-list">${exItemsHtml}</div>`,voice:s3Voice},
+    {k:2,cls:"",tag:`Phần 3/5 · Ví dụ minh họa (bấm loa nghe)`,title:dl.length?"Hội thoại & Câu ví dụ thực tế":"Từ vựng & Câu ví dụ áp dụng",html:`<div class="ta-ex-list">${exItemsHtml}</div>`,voice:s3Voice},
     {k:3,cls:"warn",tag:"Phần 4/5 · Lỗi sai thường gặp",title:"Người Việt hay mắc lỗi gì?",html:badHtml,voice:s4Voice},
     {k:4,cls:"ok",tag:"Phần 5/5 · Ví dụ có giải thích",title:"Chữa mẫu nhanh để hiểu sâu",html:`<div class="ta-ex-list">${qHtml}</div>`,voice:s5Voice}
   ];
@@ -3139,7 +3155,7 @@ function taUpdateDOM(){
   const info=getDayData(taDay),rec=getDayRecord(taDay),sc=taScenes(taDay,rec,info.y),s=sc[taIdx]||sc[0];
   const st=$("#ta-stage"),pb=$("#ta-pb"),bt=$("#ta-playbtn"),dots=$("#ta-dots");
   if(st){
-    st.innerHTML=`<div class="ta-illus">${taSVG(s.k)}</div><div class="ta-body"><span class="ta-badge ${s.cls||""}">${esc(s.tag)}</span><h3 class="ta-title">${esc(s.title)}</h3>${s.html}</div>`;
+    st.innerHTML=`<div class="ta-illus">${taSVG(s.k)}</div><div class="ta-body"><span class="ta-badge ${s.cls||""}">${s.tag}</span><h3 class="ta-title">${esc(s.title)}</h3>${s.html}</div>`;
   }
   if(pb)pb.style.width=Math.min(100,taPct)+"%";
   if(bt)bt.innerHTML=taPlay?`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>Tạm dừng`:`<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Phát bài giảng`;
@@ -3216,7 +3232,7 @@ function renderTheoryAnim(d,rec,y){
     <div id="ta-stage" class="ta-stage">
       <div class="ta-illus">${taSVG(s.k)}</div>
       <div class="ta-body">
-        <span class="ta-badge ${s.cls||""}">${esc(s.tag)}</span>
+        <span class="ta-badge ${s.cls||""}">${s.tag}</span>
         <h3 class="ta-title">${esc(s.title)}</h3>
         ${s.html}
       </div>
@@ -3365,12 +3381,142 @@ if(l.dl)h+=`<h3>Hội thoại <button class="b l" onclick="say('${E(l.dl.map(x=>
 const a=Q[K(li)]||(Q[K(li)]={});h+=`<h3>Bài tập</h3>`+l.q.map((q,i)=>`<div><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="pick(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}">${a[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}</div>`:"")+`</div>`).join("");
 const n=Object.keys(a).length;if(n==l.q.length)h+=`<p><b>Điểm: ${S.sc[K(li)]}%</b> <button class="b" onclick="delete Q['${K(li)}'];draw()">Làm lại</button></p>`;return h+`</div>`}
 function pick(i,j){const a=Q[K(li)]||(Q[K(li)]={});if(a[i]!=null)return;a[i]=j;const q=LV()[li].q;if(j!=q[i][2])logErr(q[i][0],lvl+" · "+LV()[li].t);if(Object.keys(a).length==q.length){S.sc[K(li)]=Math.round(q.filter((x,k)=>a[k]==x[2]).length/q.length*100)}act();draw()}
-function voc(){const d=due();let h=`<span class="eb">Vocabulary</span><h2>Từ vựng · lặp lại ngắt quãng</h2><div class="c"><button class="b ${dir?"l":""}" onclick="dir=0;flip=0;draw()">Pháp → Việt</button><button class="b ${dir?"":"l"}" onclick="dir=1;flip=0;draw()">Việt → Pháp</button> <span class="m">Đến hạn: ${d.length}/${V.length} · đã ghi nhớ: ${mast()}</span></div>`;
-if(!d.length)return h+`<div class="c"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Không còn từ nào đến hạn. Hãy quay lại sau.</div>`+list();
-const w=d[0],front=dir?w.vi:w.f+(w.g?` <small class="m">(${w.g})</small>`:"");
-h+=`<div class="c fc">${front}${dir?"":` <button class="b l" onclick="say('${E(w.f)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>`}${flip?`<hr><div>${dir?w.f:w.vi}</div><div class="m" style="font-size:16px">/${w.ipa}/ · ${w.t}<br>${w.ex} <button class="b l" onclick="say('${E(w.ex)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button><br>${w.exv}</div>`:""}</div>`;
-h+=flip?`<div class="c">${["Quên","Khó","Tốt","Dễ"].map((x,i)=>`<button class="b" onclick="rate(${i})">${x}</button>`).join("")}</div>`:`<div class="c"><button class="b" onclick="flip=1;draw()">Xem đáp án</button></div>`;return h+list()}
-function list(){return`<div class="c"><h3>Tất cả từ</h3><div class="sc"><table>`+V.map(w=>`<tr><td>${w.f}${w.g?" ("+w.g+")":""}</td><td>/${w.ipa}/</td><td>${w.vi}</td></tr>`).join("")+`</table></div></div>`}
+let vMode="card",vHint=0,vqList=[],vqIdx=0,vqAns=null,vqOk=0,vqWrong=[],vqType="mix",vqOnlyDue=0,vQ="";
+const _vSnd='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const _vChk='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const _vRst='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+const _vEye='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+const _vShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+function vBlank(ex,f){
+  const raw=(f||"").trim(),base=raw.replace(/^(le |la |l'|les |un |une |des )/i,"").trim();
+  const tries=[raw,base].filter(x=>x.length>=2);
+  for(const t of tries){
+    const escRe=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    const re=new RegExp("(^|[^\\p{L}])("+escRe+")(?=[^\\p{L}]|$)","iu");
+    if(re.test(ex))return{ok:true,txt:ex.replace(re,"$1_____")};
+  }
+  return{ok:false,txt:ex};
+}
+function vqBuild(poolOverride){
+  let pool=poolOverride&&poolOverride.length?poolOverride:(vqOnlyDue?V.filter(w=>S.cards&&S.cards[w.f]):V);
+  if(!pool||pool.length<4)pool=V;
+  const picks=_vShuf(pool).slice(0,Math.min(10,pool.length));
+  vqList=picks.map((w,idx)=>{
+    let kind=vqType;
+    if(kind=="mix")kind=(idx%3==1?"cloze":(idx%3==2?"vi":"fr"));
+    if(kind=="cloze"&&!vBlank(w.ex,w.f).ok)kind="fr";
+    const others=_vShuf(V.filter(x=>x.f!==w.f)).slice(0,3);
+    const opts=_vShuf([w,...others]).map(x=>({f:x.f,vi:x.vi,ok:x.f===w.f}));
+    return{w,kind,opts};
+  });
+  vqIdx=0;vqAns=null;vqOk=0;vqWrong=[];
+}
+function vqStart(kind){if(kind)vqType=kind;vMode="quiz";vqBuild();draw();}
+function vqRetryWrong(){if(!vqWrong.length){vqStart();return;}vqBuild(vqWrong.map(x=>x.w));draw();}
+function vqPick(i){
+  if(vqAns!==null)return;
+  const q=vqList[vqIdx];if(!q)return;
+  vqAns=i;
+  const good=!!q.opts[i].ok;
+  if(good)vqOk++;else vqWrong.push(q);
+  // nhẹ nhàng cập nhật trạng thái SRS cho từ vừa ôn
+  const c=S.cards[q.w.f]||{i:0,ef:2.3};
+  if(good){c.i=c.i==0?1:c.i==1?3:Math.round(c.i*c.ef);c.due=Date.now()+c.i*864e5;}
+  else{c.i=0;c.ef=Math.max(1.3,c.ef-.15);c.due=Date.now()+6e5;}
+  S.cards[q.w.f]=c;save();draw();
+}
+function vqNext(){vqIdx++;vqAns=null;draw();}
+function vocQuizView(){
+  if(!vqList.length)vqBuild();
+  const modeBar=`<div class="c" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+    <button class="b ${vqType=="mix"?"":"l"}" style="margin:0;padding:6px 12px;font-size:13px" onclick="vqStart('mix')">Trộn 3 dạng</button>
+    <button class="b ${vqType=="cloze"?"":"l"}" style="margin:0;padding:6px 12px;font-size:13px" onclick="vqStart('cloze')">Điền ngữ cảnh</button>
+    <button class="b ${vqType=="fr"?"":"l"}" style="margin:0;padding:6px 12px;font-size:13px" onclick="vqStart('fr')">Pháp → Việt</button>
+    <button class="b ${vqType=="vi"?"":"l"}" style="margin:0;padding:6px 12px;font-size:13px" onclick="vqStart('vi')">Việt → Pháp</button>
+    <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-left:auto;cursor:pointer"><input type="checkbox" ${vqOnlyDue?"checked":""} onchange="vqOnlyDue=this.checked?1:0;vqStart()">Chỉ từ đã học</label>
+  </div>`;
+  if(vqIdx>=vqList.length){
+    const pct=Math.round((vqOk/Math.max(1,vqList.length))*100);
+    return modeBar+`<div class="c" style="text-align:center;padding:24px 18px">
+      <span class="eb">KẾT QUẢ ÔN TẬP</span>
+      <h3 style="font-size:32px;margin:6px 0">${vqOk} / ${vqList.length} (${pct}%)</h3>
+      <p class="m">${pct>=80?"Nắm rất vững! Tiếp tục duy trì nhịp ôn lặp lại.":"Ôn lại những câu sai để ghi nhớ sâu theo ngữ cảnh."}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">
+        ${vqWrong.length?`<button class="b" onclick="vqRetryWrong()">${_vRst}Ôn lại ${vqWrong.length} từ sai</button>`:""}
+        <button class="b ${vqWrong.length?"l":""}" onclick="vqStart()">Bộ 10 câu mới</button>
+      </div>
+    </div>`;
+  }
+  const q=vqList[vqIdx],w=q.w,bl=vBlank(w.ex,w.f);
+  const typeLbl=q.kind=="cloze"?"ĐIỀN TỪ VÀO NGỮ CẢNH":(q.kind=="vi"?"CHỌN TỪ TIẾNG PHÁP":"CHỌN NGHĨA TIẾNG VIỆT");
+  let promptHtml="";
+  if(q.kind=="cloze"){
+    promptHtml=`<div class="vq-ctx">${esc(vqAns!==null?w.ex:bl.txt)} <button class="b l" style="padding:4px 8px;margin:0 0 0 4px" onclick="say('${E(w.ex)}')">${_vSnd}</button></div>
+    <p class="m" style="margin:6px 0 0">Gợi ý ngữ cảnh: <b>${esc(w.exv)}</b></p>`;
+  }else if(q.kind=="vi"){
+    promptHtml=`<div class="vq-word">${esc(w.vi)}</div>
+    <p class="m" style="margin:6px 0 0">Ngữ cảnh: <i>${esc(w.exv)}</i></p>`;
+  }else{
+    promptHtml=`<div class="vq-word">${esc(w.f)}${w.g?` <small class="m">(${w.g})</small>`:""} <button class="b l" style="padding:4px 8px;margin:0 0 0 4px" onclick="say('${E(w.f)}')">${_vSnd}</button></div>
+    <p class="m" style="margin:4px 0 0">/${esc(w.ipa)}/ · ${esc(w.t)}</p>`;
+  }
+  const optsHtml=q.opts.map((o,i)=>{
+    let cls="vq-opt";
+    if(vqAns!==null){
+      if(o.ok)cls+=" vq-ok";
+      else if(i===vqAns)cls+=" vq-bad";
+    }
+    const label=q.kind=="fr"?o.vi:`${o.f}`;
+    return`<button class="${cls}" ${vqAns!==null?"disabled":""} onclick="vqPick(${i})">${esc(label)}</button>`;
+  }).join("");
+  let fbHtml="";
+  if(vqAns!==null){
+    const good=!!q.opts[vqAns].ok;
+    fbHtml=`<div class="vq-fb ${good?"ok":"bad"}">
+      <b>${good?"Chính xác!":"Chưa đúng"} — ${esc(w.f)}</b> <span class="m">/${esc(w.ipa)}/ · ${esc(w.vi)}</span>
+      <div style="margin-top:6px">${esc(w.ex)} <button class="b l" style="padding:3px 7px;margin:0 0 0 4px" onclick="say('${E(w.ex)}')">${_vSnd}</button><br><span class="m">${esc(w.exv)}</span></div>
+      <div style="margin-top:10px"><button class="b" style="margin:0" onclick="vqNext()">${vqIdx+1>=vqList.length?"Xem tổng kết →":"Câu tiếp theo →"}</button></div>
+    </div>`;
+  }
+  return modeBar+`<div class="c">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <span class="eb" style="margin:0">${typeLbl}</span>
+      <span class="m" style="font-size:12.5px">Câu ${vqIdx+1}/${vqList.length} · Đúng ${vqOk}</span>
+    </div>
+    <div class="bar" style="margin-bottom:14px"><i style="width:${Math.round(((vqIdx+(vqAns!==null?1:0))/vqList.length)*100)}%"></i></div>
+    ${promptHtml}
+    <div class="vq-grid">${optsHtml}</div>
+    ${fbHtml}
+  </div>`;
+}
+function voc(){
+  const d=due();
+  let h=`<span class="eb">Vocabulary</span><h2>Từ vựng · Ôn tập &amp; Ngữ cảnh</h2>
+  <div class="c" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+    <button class="b ${vMode=="card"?"":"l"}" style="margin:0" onclick="vMode='card';draw()">Flashcards SRS</button>
+    <button class="b ${vMode=="quiz"?"":"l"}" style="margin:0" onclick="vMode='quiz';if(!vqList.length)vqBuild();draw()">Quiz ôn tập</button>
+    <span class="m" style="font-size:13px;margin-left:auto">Đến hạn: ${d.length}/${V.length} · Đã nhớ: ${mast()}</span>
+  </div>`;
+  if(vMode=="quiz")return h+vocQuizView()+list();
+  h+=`<div class="c" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="b ${dir?"l":""}" style="margin:0" onclick="dir=0;flip=0;vHint=0;draw()">Pháp → Việt</button><button class="b ${dir?"":"l"}" style="margin:0" onclick="dir=1;flip=0;vHint=0;draw()">Việt → Pháp</button></div>`;
+  if(!d.length)return h+`<div class="c">${_vChk}Không còn từ nào đến hạn. Hãy chuyển sang <b>Quiz ôn tập</b> để luyện thêm theo ngữ cảnh! <div style="margin-top:10px"><button class="b" style="margin:0" onclick="vqStart('mix')">Bắt đầu Quiz ôn tập →</button></div></div>`+list();
+  const w=d[0],front=dir?w.vi:w.f+(w.g?` <small class="m">(${w.g})</small>`:"");
+  const bl=vBlank(w.ex,w.f);
+  const hintBox=vHint?`<div class="vq-hint">${dir?esc(w.exv):esc(bl.ok?bl.txt:w.ex)}</div>`:`<button class="b l" style="margin-top:10px;padding:5px 11px;font-size:12.5px" onclick="vHint=1;draw()">${_vEye}Xem gợi ý ngữ cảnh</button>`;
+  h+=`<div class="c fc">${front}${dir?"":` <button class="b l" onclick="say('${E(w.f)}')">${_vSnd}</button>`}${flip?`<hr><div>${dir?w.f:w.vi}</div><div class="m" style="font-size:15.5px;margin-top:6px">/${w.ipa}/ · ${w.t}<br><b>${w.ex}</b> <button class="b l" onclick="say('${E(w.ex)}')">${_vSnd}</button><br>${w.exv}</div>`:`<div>${hintBox}</div>`}</div>`;
+  h+=flip?`<div class="c" style="display:flex;flex-wrap:wrap;gap:6px">${["Quên","Khó","Tốt","Dễ"].map((x,i)=>`<button class="b" style="margin:0;flex:1;min-width:68px" onclick="vHint=0;rate(${i})">${x}</button>`).join("")}</div>`:`<div class="c"><button class="b" style="margin:0" onclick="flip=1;draw()">Xem đáp án</button></div>`;
+  return h+list();
+}
+function list(){
+  const q=(vQ||"").trim().toLowerCase();
+  const rows=q?V.filter(w=>(w.f+" "+w.vi+" "+w.ex+" "+w.exv).toLowerCase().includes(q)):V;
+  return`<div class="c"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h3 style="margin:0">Tất cả từ (${rows.length}/${V.length})</h3><input type="search" placeholder="Tìm từ, nghĩa hoặc câu ví dụ…" value="${esc(vQ)}" oninput="vQ=this.value;const el=this.closest('.c').querySelector('#vlst');if(el)el.innerHTML=vRowsHTML(vQ)" style="max-width:260px;padding:7px 11px;font-size:13px"></div><div class="sc"><table><thead><tr><th>Từ &amp; IPA</th><th>Nghĩa</th><th>Ngữ cảnh (Ví dụ)</th></tr></thead><tbody id="vlst">${vRowsHTML(vQ)}</tbody></table></div></div>`;
+}
+function vRowsHTML(qStr){
+  const q=(qStr||"").trim().toLowerCase();
+  const rows=q?V.filter(w=>(w.f+" "+w.vi+" "+w.ex+" "+w.exv).toLowerCase().includes(q)):V;
+  return rows.map(w=>`<tr><td><b>${esc(w.f)}</b>${w.g?" <small class='m'>("+w.g+")</small>":""}<br><small class="m">/${esc(w.ipa)}/</small></td><td>${esc(w.vi)}</td><td><div style="font-size:13px;line-height:1.45">${esc(w.ex)} <button class="b l" style="padding:2px 6px;margin:0 0 0 2px" onclick="say('${E(w.ex)}')">${_vSnd}</button><br><span class="m">${esc(w.exv)}</span></div></td></tr>`).join("");
+}
 function rate(g){const w=due()[0],c=S.cards[w.f]||{i:0,ef:2.3};
 if(g==0){c.i=0;c.ef=Math.max(1.3,c.ef-.2);c.due=Date.now()+6e5}else{c.i=g==1?Math.max(1,Math.round(c.i*1.2)):g==2?(c.i==0?1:c.i==1?3:Math.round(c.i*c.ef)):(c.i==0?3:Math.round(c.i*c.ef*1.3));if(g==3)c.ef=Math.min(2.8,c.ef+.1);c.due=Date.now()+c.i*864e5}
 S.cards[w.f]=c;flip=0;act();draw()}
