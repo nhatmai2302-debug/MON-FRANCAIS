@@ -248,6 +248,41 @@ label svg.i.mi{vertical-align:-2.5px}
 .vq-fb.ok{background:rgba(16,185,129,0.10);border-color:rgba(110,231,183,0.35)}
 .vq-fb.bad{background:rgba(239,68,68,0.10);border-color:rgba(252,165,165,0.35)}
 
+
+/* === QUICK WINS: DUAL-PANE, PHONETIC LAB, FAUX AMIS, EXAM TOOLS === */
+.dual-pane{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:960px){
+  .dual-pane{grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:18px}
+  .dual-left{position:sticky;top:16px;max-height:calc(100vh - 36px);overflow-y:auto}
+}
+.dict-links{display:inline-flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.dict-a{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid rgba(196,181,253,0.28);background:rgba(139,92,246,0.08);color:var(--accs)!important;text-decoration:none}
+.dict-a:hover{background:rgba(139,92,246,0.20)}
+.rhythm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.rsyl{padding:4px 10px;border-radius:999px;font-size:13.5px;border:1px solid var(--bd);background:rgba(255,255,255,0.05)}
+.rsyl.st{background:rgba(139,92,246,0.24);border-color:rgba(196,181,253,0.65);color:#fff;font-weight:700;padding:5px 12px}
+:root[data-theme="light"] .rsyl.st{background:rgba(109,40,217,0.14);color:#4C1D95}
+.lia{color:#c4b5fd;font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+:root[data-theme="light"] .lia{color:#6D28D9}
+.fa-card{padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,0.04);margin-bottom:10px}
+.fa-pair{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:14.5px}
+.fa-wrong{color:#fca5a5;text-decoration:line-through;opacity:.88}
+.fa-right{color:#6ee7b7;font-weight:700}
+:root[data-theme="light"] .fa-wrong{color:#b91c1c}
+:root[data-theme="light"] .fa-right{color:#047857}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.ex-box{padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,0.04)}
+.ex-box input{width:100%;margin-top:6px;font-size:17px;font-weight:700;padding:7px 10px}
+.wc-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;margin:8px 0;font-size:13.5px;font-weight:600}
+.wc-bar.ok{background:rgba(16,185,129,0.14);border:1px solid rgba(110,231,183,0.4);color:#6ee7b7}
+.wc-bar.warn{background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.4);color:#fde68a}
+.wc-bar.bad{background:rgba(239,68,68,0.15);border:1px solid rgba(252,165,165,0.45);color:#fca5a5}
+:root[data-theme="light"] .wc-bar.ok{color:#065f46;background:#d1fae5}
+:root[data-theme="light"] .wc-bar.warn{color:#92400e;background:#fef3c7}
+:root[data-theme="light"] .wc-bar.bad{color:#991b1b;background:#fee2e2}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.tier-card{padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,0.04)}
+
 </style><style id="mf-violet-theme">
 /* === NOCTURNAL VIOLET GLASS THEME — REFINED v2 === */
 :root{
@@ -896,8 +931,80 @@ Object.entries(S.sc).forEach(([k,v])=>{let m;if(/^\d+$/.test(k))E.ling.push({lv:
 [0,1].map(e=>T.filter(t=>(t.e||0)==e).slice(-1)[0]).filter(Boolean).forEach(t=>{const s="Kiểm tra mốc "+t.d;E.nghe.push({lv:"A1",p:t.l,s});E.doc.push({lv:"A1",p:t.r,s});E.ling.push({lv:"A1",p:t.g,s});E.noi.push({lv:"A1",p:t.n,s:s+" (tự chấm)",self:1});E.viet.push({lv:"A1",p:t.v,s:s+" (tự chấm)",self:1})});
 const R=S.rub||[],cnt={};for(let i=R.length-1;i>=0;i--){const r=R[i],k=r.k+r.lv;cnt[k]=(cnt[k]||0)+1;if(cnt[k]<=3)E[r.k].push({lv:r.lv,p:r.p,s:"Rubric "+r.d,self:1})}return E}
 function lvOf(a){const th=TH();let r=null;for(const lv of["A1","A2","B1","B2","C1"]){const x=a.filter(e=>e.lv==lv);if(x.length>=2&&x.reduce((s,e)=>s+e.p,0)/x.length>=th.t&&Math.min(...x.map(e=>e.p))>=th.m)r=lv;else break}return r}
-function amh(){return`<span class="eb">Chuẩn đầu ra</span><h2>Learning outcomes & đánh giá</h2><p class="note">Nội dung diễn giải theo CEFR Companion Volume 2020 (Council of Europe), không trích nguyên văn descriptor. Ngưỡng đạt (mặc định ${TH().t}/${TH().m}) là quy định nội bộ của MON FRANÇAIS, không phải ngưỡng của CEFR.</p><div>`+[["o","Learning Outcomes"],["p","CEFR Profile"],["r","Rubrics"],["rp","Level Report"]].map(x=>`<button class="b ${am==x[0]?"":"l"}" onclick="am='${x[0]}';draw()">${x[1]}</button>`).join("")+`</div>`}
+function amh(){return`<span class="eb">Chuẩn đầu ra</span><h2>Learning outcomes & đánh giá</h2><p class="note">Nội dung diễn giải theo CEFR Companion Volume 2020 (Council of Europe), không trích nguyên văn descriptor. Ngưỡng đạt (mặc định ${TH().t}/${TH().m}) là quy định nội bộ của MON FRANÇAIS, không phải ngưỡng của CEFR.</p><div>`+[["o","Learning Outcomes"],["p","CEFR Profile"],["r","Rubrics"],["rp","Level Report"],["ex","Thi thử (DELF/DALF/TCF)"]].map(x=>`<button class="b ${am==x[0]?"":"l"}" onclick="am='${x[0]}';draw()">${x[1]}</button>`).join("")+`</div>`}
+let exDelf={co:"",ce:"",pe:"",po:""},exSyn="",tcfInt=null,tcfLeft=0,tcfKind="";
+function exDelfCalc(){
+  const vals=["co","ce","pe","po"].map(k=>exDelf[k]===""?null:Math.max(0,Math.min(25,+exDelf[k]||0)));
+  const filled=vals.every(v=>v!==null);
+  const sum=vals.reduce((a,b)=>a+(b||0),0);
+  const failMin=vals.some(v=>v!==null&&v<5);
+  const el=document.getElementById("delf-res");if(!el)return;
+  if(!filled){el.innerHTML=`<span class="m">Nhập đủ 4 điểm (0–25/kỹ năng) để kiểm tra kết quả.</span>`;return;}
+  if(failMin)el.innerHTML=`<div class="wc-bar bad">CHƯA ĐẠT (DÍNH ĐIỂM LIỆT &lt; 5/25) — Tổng: ${sum}/100</div>`;
+  else if(sum>=50)el.innerHTML=`<div class="wc-bar ok">ĐẠT DELF! Tổng: ${sum}/100 (không có kỹ năng nào &lt; 5/25)</div>`;
+  else el.innerHTML=`<div class="wc-bar warn">CHƯA ĐẠT — Tổng: ${sum}/100 (cần ≥ 50/100)</div>`;
+}
+function exSynCount(val){
+  exSyn=val;
+  const n=(val||"").trim()?val.trim().split(/\s+/).length:0;
+  const el=document.getElementById("syn-wc");if(!el)return;
+  let cls="warn",msg="Hơi ngắn so với khuyến nghị 200–240 từ";
+  if(n===0){cls="warn";msg="Nhập hoặc dán bài Synthèse de documents của bạn";}
+  else if(n<99){cls="bad";msg="CẢNH BÁO ĐỎ: dưới 99 từ — nguy cơ bị trừ nặng!";}
+  else if(n>300){cls="bad";msg="CẢNH BÁO ĐỎ: vượt quá 300 từ — bắt buộc rút gọn!";}
+  else if(n>=200&&n<=240){cls="ok";msg="CHUẨN KHUYẾN NGHỊ DALF C1 (200–240 từ)";}
+  else if(n>240){cls="warn";msg="Hơi dài hơn mức 200–240 từ";}
+  el.className="wc-bar "+cls;
+  el.textContent=`${n} từ — ${msg}`;
+}
+function tcfFmt(s){const m=Math.floor(s/60),r=s%60;return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");}
+function tcfPhase(kind,left){
+  if(kind!=="spk")return"";
+  const spent=720-left;
+  if(spent<120)return"Phần 1: Phỏng vấn hướng dẫn (2 phút)";
+  if(spent<240)return"Phần 2 · Chuẩn bị (2 phút)";
+  if(spent<450)return"Phần 2 · Trình bày & hỏi đáp (3p30)";
+  return"Phần 3: Tranh luận quan điểm — 0 phút chuẩn bị (4p30)";
+}
+function tcfStart(kind,sec){
+  if(tcfInt){clearInterval(tcfInt);tcfInt=null;}
+  tcfKind=kind;tcfLeft=sec;
+  const upd=()=>{
+    const tm=document.getElementById("tcf-tm"),ph=document.getElementById("tcf-ph");
+    if(tm)tm.textContent=tcfFmt(tcfLeft);
+    if(ph)ph.textContent=tcfPhase(tcfKind,tcfLeft);
+  };
+  upd();
+  tcfInt=setInterval(()=>{
+    if(tcfLeft<=0){clearInterval(tcfInt);tcfInt=null;if(document.getElementById("tcf-ph"))document.getElementById("tcf-ph").textContent="Hết giờ làm bài!";return;}
+    tcfLeft--;upd();
+  },1000);
+}
+function tcfStop(){if(tcfInt){clearInterval(tcfInt);tcfInt=null;}}
+function exToolsHTML(){
+  setTimeout(()=>{exDelfCalc();exSynCount(exSyn);},0);
+  return`<div class="c"><span class="eb">DELF A1 – B2</span><h3 style="margin-top:2px">Máy tính điểm &amp; cảnh báo điểm liệt (5/25)</h3>
+    <div class="ex-grid">
+      <div class="ex-box"><small class="m">Nghe (CO /25)</small><input type="number" min="0" max="25" value="${exDelf.co}" oninput="exDelf.co=this.value;exDelfCalc()"></div>
+      <div class="ex-box"><small class="m">Đọc (CE /25)</small><input type="number" min="0" max="25" value="${exDelf.ce}" oninput="exDelf.ce=this.value;exDelfCalc()"></div>
+      <div class="ex-box"><small class="m">Viết (PE /25)</small><input type="number" min="0" max="25" value="${exDelf.pe}" oninput="exDelf.pe=this.value;exDelfCalc()"></div>
+      <div class="ex-box"><small class="m">Nói (PO /25)</small><input type="number" min="0" max="25" value="${exDelf.po}" oninput="exDelf.po=this.value;exDelfCalc()"></div>
+    </div><div id="delf-res"></div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px"><select id="delf-lv" style="width:auto;padding:6px 10px"><option>A1</option><option>A2</option><option>B1</option><option selected>B2</option></select><button class="b l" style="margin:0;padding:6px 12px;font-size:13px" onclick="exSaveDelf()">Lưu vào lịch sử thi thử</button></div></div>
+  <div class="c"><span class="eb">DALF C1 · Synthèse de documents</span><h3 style="margin-top:2px">Bộ đếm từ thời gian thực (Khuyến nghị 200–240 từ)</h3>
+    <div id="syn-wc" class="wc-bar warn">0 từ — Nhập hoặc dán bài Synthèse de documents của bạn</div>
+    <textarea rows="6" placeholder="Dán hoặc viết bài Synthèse de documents (tiếng Pháp) tại đây…" oninput="exSynCount(this.value)">${esc(exSyn)}</textarea></div>
+  <div class="c"><span class="eb">TCF · Áp lực thời gian thực</span><h3 style="margin-top:2px">Đồng hồ đếm ngược 3 phần thi</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+      <button class="b" style="margin:0" onclick="tcfStart('rd',3600)">Đọc · 39 câu / 60p</button>
+      <button class="b l" style="margin:0" onclick="tcfStart('wr',3600)">Viết · 3 bài / 60p</button>
+      <button class="b l" style="margin:0" onclick="tcfStart('spk',720)">Nói · 12p (2p cbi P2, 0p P3)</button>
+      <button class="b l" style="margin:0" onclick="tcfStop()">Dừng</button>
+    </div>
+    <div style="font:800 36px/1.1 Manrope,sans-serif;font-variant-numeric:tabular-nums" id="tcf-tm">${tcfLeft?tcfFmt(tcfLeft):"00:00"}</div>
+    <div class="m" id="tcf-ph" style="margin-top:4px">${tcfKind?tcfPhase(tcfKind,tcfLeft):"Chọn 1 phần thi TCF để bắt đầu đếm ngược."}</div></div>`+exHistoryHTML();
+}
 function out(){let h=amh();
+if(am=="ex")return h+exToolsHTML();
 if(am=="o"){h+=`<div class="c" style="border-left:4px solid #f59e0b"><p style="margin:0;font-size:13.5px"><b>Lưu ý quan trọng:</b> Điểm chấm trong ứng dụng là <b>điểm tự đánh giá để luyện tập</b>, không phải điểm thi DELF/DALF chính thức do giám khảo được chứng nhận cấp.</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><a class="b l" style="margin:0;text-decoration:none;font-size:12.5px" href="https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1/exemples-sujets" target="_blank" rel="noopener">Đề mẫu FEI A1</a><a class="b l" style="margin:0;text-decoration:none;font-size:12.5px" href="https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a2/exemples-sujets" target="_blank" rel="noopener">Đề mẫu FEI A2</a><a class="b l" style="margin:0;text-decoration:none;font-size:12.5px" href="https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b1/exemples-sujets" target="_blank" rel="noopener">Đề mẫu FEI B1</a><a class="b l" style="margin:0;text-decoration:none;font-size:12.5px" href="https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2/exemples-sujets" target="_blank" rel="noopener">Đề mẫu FEI B2</a></div></div><h3>Khung thi chính thức DELF / DALF (France Éducation international)</h3>
 <div class="sc"><table>
 <tr><th>Cấp độ</th><th>Nghe (CO)</th><th>Đọc (CE)</th><th>Viết (PE)</th><th>Nói (PO)</th><th>Chuẩn đỗ chính thức</th></tr>
@@ -1499,7 +1606,7 @@ function dash(){
   h+=`<p class="m" style="margin-top:10px">Bài giáo trình A1/A2 tiếp theo chưa làm: ${nl?`<b>${nl.lv} — ${esc(nl.t)}</b> (${dn}/${tot} bài đã có điểm)`:"Đã hoàn thành toàn bộ bài hiện có."}</p>`;
   h+=`</div><div><div class="wd"><span class="eb">Le mot du jour</span><div class="f">${W.f}</div><p class="m" style="margin:4px 0">/${W.ipa}/ · ${W.t}${W.g?" ("+W.g+")":""}</p><p style="margin:6px 0"><b>${W.vi}</b></p><p class="m" style="margin:0 0 8px"><i>${W.ex}</i><br>${W.exv}</p><button class="b" onclick="say('${E(W.f)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Nghe</button><button class="b l" onclick="say('${E(W.ex)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Câu ví dụ</button></div>
 <h3>Weekly activity</h3>${wk()}<button class="b l" onclick="go('voc')">Ôn từ vựng (${due().length} đến hạn)</button></div></div>`;
-  return h;
+  h+=progHoursCard();return h;
 }
 function cards(){return`<div class="c"><button class="b" onclick="go('les')">Bài học A1</button><button class="b l" onclick="go('voc')">Ôn từ vựng (${due().length} từ đến hạn)</button><button class="b l" onclick="go('spk')">Luyện nói</button></div>`}
 const DAY_SECS=[["voc","Từ vựng",15],["gram","Ngữ pháp",20],["listen","Luyện nghe",15],["speak","Luyện nói",10],["read","Luyện đọc",10],["write","Luyện viết",10],["test","Kiểm tra",10]];
@@ -2182,6 +2289,108 @@ function diagSubmit(){
   else if(sc>=3){est="A1 (sơ cấp)";note="Bạn nhận diện được cấu trúc cơ bản; hãy học đều 90 phút/ngày từ Phase 1 để xây nền vững."}
   S.diag={d:td(),score:sc,total:DIAG_Q.length,est,note};save();act();draw();
 }
+
+/* === NHÓM B: 1.200–1.500H PROGRESS, 4-SKILL PLACEMENT, FLIPPED, EXAM HISTORY === */
+const HOUR_STAGES=[
+  {lv:"A0 → A1",m:"Tháng 1–2",target:200,desc:"Phát âm gốc, Présent, être/avoir/aller/faire, Passé composé (avoir), ~800 từ sinh hoạt"},
+  {lv:"A1 → A2",m:"Tháng 3–4",target:400,desc:"PC vs. Imparfait, Futur, Impératif, COD/COI, y/en, so sánh, +600 từ giao tiếp"},
+  {lv:"A2 → B2",m:"Tháng 5–8",target:1100,desc:"Thời lượng gấp đôi: Plus-que-parfait, Gérondif, Subjonctif, où/dont, Nominalisation"},
+  {lv:"B2 → C1",m:"Tháng 9–12",target:1500,desc:"Tư duy phản biện học thuật, đọc hàm ý văn bản dài, diễn đạt sắc thái tinh tế"}
+];
+function addStudyMin(mins){
+  S.min=S.min||{};
+  const k=td();
+  S.min[k]=(S.min[k]||0)+mins;
+  act();save();draw();
+}
+function totalStudyHours(){
+  const mins=Object.values(S.min||{}).reduce((a,b)=>a+(+b||0),0);
+  return Math.round((mins/60)*10)/10;
+}
+function progHoursCard(){
+  const hrs=totalStudyHours(),pct12=Math.min(100,Math.round((hrs/1200)*100)),pct15=Math.min(100,Math.round((hrs/1500)*100));
+  const curStage=HOUR_STAGES.find(st=>hrs<st.target)||HOUR_STAGES[3];
+  return`<div class="c">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+      <div><span class="eb">Lộ trình lũy tiến 52 tuần</span><h3 style="margin:2px 0">Tiến độ giờ học: ${hrs} / 1.200–1.500 giờ</h3></div>
+      <div style="display:flex;gap:6px"><button class="b l" style="margin:0;padding:5px 10px;font-size:12.5px" onclick="addStudyMin(30)">+30p hôm nay</button><button class="b" style="margin:0;padding:5px 10px;font-size:12.5px" onclick="addStudyMin(60)">+60p</button></div>
+    </div>
+    <div class="bar" style="margin:10px 0 6px"><i style="width:${Math.max(2,pct15)}%"></i></div>
+    <div class="m" style="font-size:12.5px;margin-bottom:10px">${pct12}% mốc tối thiểu (1.200h) · ${pct15}% mốc tối ưu (1.500h) · Đang ở: <b>${curStage.lv}</b></div>
+    <div class="tier-grid">${HOUR_STAGES.map(st=>{
+      const done=hrs>=st.target;
+      return`<div class="tier-card" style="padding:10px 12px;${done?"border-color:rgba(110,231,183,0.45)":""}"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${st.lv}</b><span class="m">${st.m} · mốc ${st.target}h</span></div><p class="m" style="font-size:12px;margin:4px 0 0;line-height:1.4">${st.desc}</p></div>`;
+    }).join("")}</div>
+  </div>`;
+}
+const LV_IDX={"A0":0,"A1":1,"A2":2,"B1":3,"B2":4,"C1":5};
+const LV_OPTS=["A0","A1","A2","B1","B2","C1"];
+function saveDiag4(){
+  const co=document.getElementById("d4-co").value;
+  const ce=document.getElementById("d4-ce").value;
+  const pe=document.getElementById("d4-pe").value;
+  const po=document.getElementById("d4-po").value;
+  const arr=[LV_IDX[co],LV_IDX[ce],LV_IDX[pe],LV_IDX[po]];
+  const gap=Math.max(...arr)-Math.min(...arr);
+  const weak=Math.min(LV_IDX[co],LV_IDX[po])<Math.max(LV_IDX[ce],LV_IDX[pe])-1;
+  S.diag4={d:td(),co,ce,pe,po,gap,weak};
+  act();save();draw();
+}
+function diag4Card(){
+  const cur4=S.diag4||{co:"A1",ce:"A1",pe:"A1",po:"A0"};
+  const sel=(id,val)=>`<select id="${id}" style="width:100%;margin-top:4px">${LV_OPTS.map(l=>`<option value="${l}" ${l===val?"selected":""}>${l}</option>`).join("")}</select>`;
+  let res="";
+  if(S.diag4){
+    const msgGap=S.diag4.weak
+      ? `<div class="wc-bar bad" style="margin-top:10px">Cảnh báo lệch kỹ năng (chênh ${S.diag4.gap} bậc): Đọc/Viết cao hơn Nghe/Nói → ưu tiên Lab Ngữ âm &amp; Shadowing trước khi đẩy ngữ pháp cao.</div>`
+      : `<div class="wc-bar ok" style="margin-top:10px">Hồ sơ 4 kỹ năng cân bằng (chênh ${S.diag4.gap} bậc) · Cập nhật ${S.diag4.d}.</div>`;
+    res=msgGap;
+  }
+  return`<div class="c"><span class="eb">Placement Test · 4 kỹ năng tách biệt</span><h3 style="margin-top:2px">Hồ sơ điểm xuất phát riêng (CO / CE / PE / PO)</h3>
+    <p class="m" style="margin-top:0">Tránh trường hợp đọc hiểu tốt nhưng nói yếu bị xếp nhầm cấp độ. Tự đánh giá riêng từng kỹ năng sau khi thử nghe &amp; nói nhanh:</p>
+    <div class="ex-grid">
+      <div class="ex-box"><small class="m">Nghe (CO)</small>${sel("d4-co",cur4.co)}</div>
+      <div class="ex-box"><small class="m">Đọc (CE)</small>${sel("d4-ce",cur4.ce)}</div>
+      <div class="ex-box"><small class="m">Viết (PE)</small>${sel("d4-pe",cur4.pe)}</div>
+      <div class="ex-box"><small class="m">Nói (PO)</small>${sel("d4-po",cur4.po)}</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+      <button class="b" style="margin:0" onclick="saveDiag4()">Lưu hồ sơ 4 kỹ năng</button>
+      <button class="b l" style="margin:0" onclick="go('spk');spkMode='lab';draw()">Mở Lab Ngữ âm kiểm tra →</button>
+    </div>${res}</div>`;
+}
+function togglePrep(d){
+  S.prepDone=S.prepDone||{};
+  S.prepDone[d]=!S.prepDone[d];
+  act();save();draw();
+}
+function flippedBanner(d){
+  const done=!!(S.prepDone&&S.prepDone[d]);
+  return`<div class="c" style="border-color:${done?"rgba(110,231,183,0.45)":"rgba(196,181,253,0.35)"};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <div><span class="eb" style="margin:0">Flipped Classroom · Lớp học đảo ngược</span><div style="font-weight:700;margin-top:2px">${done?"Đã xong Chuẩn bị 30 phút — Sẵn sàng Thực hành phản xạ":"Bước 1: Chuẩn bị 30 phút (Lý thuyết + Flashcard SRS có audio)"}</div><div class="m" style="font-size:12.5px">Hoàn thành bước đọc hiểu lý thuyết trước khi mở phần luyện phản xạ nghe–nói–viết.</div></div>
+    <button class="b ${done?"l":""}" style="margin:0;padding:7px 14px;font-size:13px" onclick="togglePrep(${d})">${done?"Đã xong (bấm để hoàn tác)":"Hoàn thành chuẩn bị →"}</button>
+  </div>`;
+}
+function exSaveDelf(){
+  const co=+exDelf.co||0,ce=+exDelf.ce||0,pe=+exDelf.pe||0,po=+exDelf.po||0;
+  if(exDelf.co===""||exDelf.ce===""||exDelf.pe===""||exDelf.po===""){msg("Vui lòng nhập đủ 4 điểm trước khi lưu.");return;}
+  const total=co+ce+pe+po;
+  const pass=(total>=50&&co>=5&&ce>=5&&pe>=5&&po>=5);
+  const lv=(document.getElementById("delf-lv")||{}).value||"A2";
+  S.exams=S.exams||[];
+  S.exams.unshift({id:Date.now(),d:td(),lv,co,ce,pe,po,total,pass});
+  if(S.exams.length>30)S.exams.length=30;
+  act();save();draw();
+}
+function exDelExam(id){S.exams=(S.exams||[]).filter(x=>x.id!==id);save();draw();}
+function exHistoryHTML(){
+  const list=S.exams||[];
+  return`<div class="c"><span class="eb">Lịch sử thi thử</span><h3 style="margin-top:2px">Các lần chấm DELF đã lưu (${list.length})</h3>`
+  +(list.length?`<div class="sc"><table><thead><tr><th>Ngày</th><th>Cấp</th><th>CO/CE/PE/PO</th><th>Tổng</th><th>Kết quả</th><th></th></tr></thead><tbody>`
+  +list.map(x=>`<tr><td>${x.d}</td><td><b>${x.lv}</b></td><td>${x.co}/${x.ce}/${x.pe}/${x.po}</td><td><b>${x.total}/100</b></td><td><span class="badge ${x.pass?"dn":"warn"}">${x.pass?"ĐẠT":"CHƯA ĐẠT"}</span></td><td><button class="b l" style="margin:0;padding:3px 8px;font-size:12px" onclick="exDelExam(${x.id})">Xóa</button></td></tr>`).join("")+`</tbody></table></div>`
+  :`<p class="m" style="margin:0">Chưa có bài thi nào được lưu. Nhập điểm 4 kỹ năng ở trên và bấm Lưu để theo dõi tiến bộ trên mọi thiết bị.</p>`)+`</div>`;
+}
+
 function diagView(){
   let h=`<div class="day-nav"><button class="b l" onclick="go('dash')">← Quay lại Tổng quan</button></div><span class="eb">Diagnostic Assessment</span><h2>Kiểm tra chẩn đoán đầu vào (A1–B1)</h2><p class="note">Bài kiểm tra 8 câu này chỉ ước lượng điểm xuất phát học tập, không phải chứng chỉ CEFR chính thức.</p><div class="c">`;
   h+=DIAG_Q.map((q,i)=>`<div style="margin:12px 0"><b>${i+1}. [${q[0]}] ${q[1]}</b>`+q[2].map((o,j)=>`<button class="b ${diagAns[i]==j?"":"l"} op" onclick="diagAns[${i}]=${j};draw()">${o}</button>`).join("")+`</div>`).join("");
@@ -2189,7 +2398,7 @@ function diagView(){
   if(S.diag){
     h+=`<div class="c" style="border-color:var(--ok)"><span class="eb">Kết quả đã lưu (${S.diag.d})</span><h3 style="margin-top:4px">${S.diag.est} — ${S.diag.score}/${S.diag.total} câu đúng</h3><p>${esc(S.diag.note)}</p><button class="b" onclick="openDay(1)">Bắt đầu học DAY 001 →</button></div>`;
   }
-  return h;
+  return h+diag4Card();
 }
 /* ---------- 14 BÀI GIẢNG BIÊN SOẠN CHI TIẾT ĐẦU TIÊN (WEEK 1–2) ---------- */
 const MF_DEEP={
@@ -3311,7 +3520,7 @@ function dayView(){
     <details style="margin:8px 0"><summary class="m" style="cursor:pointer"><b>Xem giáo án phân bổ đúng 90 phút (6 hoạt động)</b></summary><div style="margin-top:6px">`+rec.schedule.map(s=>`<div class="sch-row"><span><b>${s.name}</b> — <span class="m">${s.goal}</span></span><b>${s.min} phút</b></div>`).join("")+`<div class="sch-row"><b>Tổng cộng</b><b>${rec.schedule.reduce((a,b)=>a+b.min,0)} phút</b></div></div></details>
     <div class="res-card"><span class="eb" style="margin:0">${res.vidId?"Video bài giảng của buổi học":"Tài liệu & Nguồn học chính thức"}</span><p style="margin:4px 0"><b><a href="${res.url}" target="_blank" rel="noopener">${esc(res.name)} ↗</a></b> · <span class="m">${esc(res.src)} · ${esc(res.type)} · ${res.lv}${res.dur?" · "+res.dur:""}</span></p>${res.vidId?`<div id="vid-slot"><button class="vid-thumb" type="button" onclick="playVid('${res.vidId}','${E(res.name)}')" aria-label="Phát video ${esc(res.name)}"><img src="https://i.ytimg.com/vi/${res.vidId}/hqdefault.jpg" alt="${esc(res.name)}" loading="lazy"><span class="vid-play"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></span><span class="vid-dur">${res.dur}</span></button></div><p class="m" style="margin:4px 0 0;font-size:12.5px">Bấm <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>để phát ngay khi mở web đã publish (tự động mở tab YouTube nếu đang xem trước ở môi trường chặn nhúng để tránh lỗi 153). <a href="${res.url}" target="_blank" rel="noopener">Mở trực tiếp trên YouTube ↗</a></p>`:`<p class="m" style="margin:0;font-size:12.5px">Ghi chú xác minh: ${esc(res.note)}.</p>`}</div>
     <div class="res-card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px"><span class="eb" style="margin:0">Kho tài liệu tham khảo Drive · Cấp ${y.lv}</span><a href="${DRIVE_ROOT}" target="_blank" rel="noopener" style="font-size:12.5px">Mở toàn bộ thư mục ↗</a></div><div class="drv-list">`+[...(DRIVE_REFS[y.lv]||[]),...DRIVE_REFS.GEN].map(x=>`<div class="drv-item"><a href="${x.url}" target="_blank" rel="noopener">${esc(x.name)} ↗</a><span class="badge">${esc(x.tag)}</span></div>`).join("")+`</div></div>
-  </div>`+renderDayLibLinks(d,y)+renderTheoryAnim(d,rec,y)+renderDriveEx(d,y.lv)+`<div class="day-secs">`+DAY_SECS.map(s=>`<button class="b ${dsec==s[0]?"":"l"}" onclick="dsec='${s[0]}';draw()">${dm[s[0]]?"✓ ":""}${s[1]} <span class="m" style="color:${dsec==s[0]?"#dfe6ff":"var(--mut)"};font-size:12px">(${s[2]}p)</span></button>`).join("")+`</div>`;
+  </div>`+renderDayLibLinks(d,y)+renderTheoryAnim(d,rec,y)+renderDriveEx(d,y.lv)+flippedBanner(d)+`<div class="day-secs">`+DAY_SECS.map(s=>`<button class="b ${dsec==s[0]?"":"l"}" onclick="dsec='${s[0]}';draw()">${dm[s[0]]?"✓ ":""}${s[1]} <span class="m" style="color:${dsec==s[0]?"#dfe6ff":"var(--mut)"};font-size:12px">(${s[2]}p)</span></button>`).join("")+`</div>`;
   h+=`<div class="c"><div class="sec-head"><div><span class="eb" style="margin:0">${secMeta[2]} phút</span><h3 style="margin:2px 0 0">${secMeta[1]}</h3></div><button class="b ${isDone?"l":""}" onclick="toggleDaySec(${d},'${dsec}')">${isDone?"✓ Đã hoàn thành chuyên mục":"Đánh dấu hoàn thành"}</button></div>`;
   if(dsec=="voc"){
     h+=`<p class="m">${info.hasAuth?"Từ vựng trọng tâm của ngày":"Từ vựng ôn tập nền tảng (A1)"} — nhấn <svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>nghe fr-FR hoặc lưu vào Sổ tay.</p><div class="voc-grid">`;
@@ -3376,10 +3585,28 @@ function dayView(){
   </div>`;
   return h;
 }
-function les(){const l=LV()[li];let h=`<span class="eb">Lessons</span><h2>Bài học</h2><div><button class="b ${lvl=="A1"?"":"l"}" onclick="lvl='A1';li=0;draw()">A1</button><button class="b ${lvl=="A2"?"":"l"}" onclick="lvl='A2';li=0;draw()">A2</button></div><div>${LV().map((x,i)=>`<button class="b ${i==li?"":"l"}" onclick="li=${i};draw()">Bài ${i+1}${S.sc[K(i)]!=null?" ("+S.sc[K(i)]+"%)":""}</button>`).join("")}</div><div class="c"><h3>${l.t}</h3>${lof()}${l.th}`;
-if(l.dl)h+=`<h3>Hội thoại <button class="b l" onclick="say('${E(l.dl.map(x=>x[0].replace("— ","")).join(" "))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe cả đoạn</button></h3>`+l.dl.map(x=>`<p><button class="b l" onclick="say('${E(x[0].replace("— ",""))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
-const a=Q[K(li)]||(Q[K(li)]={});h+=`<h3>Bài tập</h3>`+l.q.map((q,i)=>`<div><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="pick(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}">${a[i]==q[2]?"✓ Đúng. ":"✗ Sai. Đáp án: "+q[1][q[2]]+". "}${q[3]}</div>`:"")+`</div>`).join("");
-const n=Object.keys(a).length;if(n==l.q.length)h+=`<p><b>Điểm: ${S.sc[K(li)]}%</b> <button class="b" onclick="delete Q['${K(li)}'];draw()">Làm lại</button></p>`;return h+`</div>`}
+function dictLinks(raw){
+  const clean=String(raw||"").replace(/^(le |la |l'|les |un |une |des )/i,"").split(/[\/(?,!]/)[0].trim().toLowerCase();
+  if(!clean)return"";
+  const u=encodeURIComponent(clean);
+  return`<span class="dict-links"><a class="dict-a" href="https://www.larousse.fr/dictionnaires/francais/${u}" target="_blank" rel="noopener">Larousse ↗</a><a class="dict-a" href="https://dictionnaire.lerobert.com/definition/${u}" target="_blank" rel="noopener">Le Robert ↗</a></span>`;
+}
+function tieredResourcesHTML(){
+  return`<div class="c"><span class="eb">Nguồn nghe · đọc phân tầng</span><h3 style="margin-top:2px">Kho tư liệu chuẩn theo cấp độ CEFR</h3><div class="tier-grid">
+    <div class="tier-card"><span class="badge dn">A1 – A2</span><p style="margin:6px 0 4px;font-size:13.5px">Có transcript, tốc độ chậm, bám sát giao tiếp nền.</p><div class="dict-links"><a class="dict-a" href="https://apprendre.tv5monde.com/" target="_blank" rel="noopener">TV5MONDE ↗</a><a class="dict-a" href="https://www.lepointdufle.net/" target="_blank" rel="noopener">Le Point du FLE ↗</a></div></div>
+    <div class="tier-card"><span class="badge ip">B1 – B2</span><p style="margin:6px 0 4px;font-size:13.5px">Tin tức tiếng Pháp chậm, nghe chủ động &amp; tra đơn ngữ.</p><div class="dict-links"><a class="dict-a" href="https://savoirs.rfi.fr/" target="_blank" rel="noopener">RFI Savoirs ↗</a><a class="dict-a" href="https://www.larousse.fr/dictionnaires/francais" target="_blank" rel="noopener">Larousse ↗</a></div></div>
+    <div class="tier-card"><span class="badge warn">C1</span><p style="margin:6px 0 4px;font-size:13.5px">Báo chí học thuật, văn bản dài nhiều hàm ý &amp; tranh luận.</p><div class="dict-links"><a class="dict-a" href="https://www.lemonde.fr/" target="_blank" rel="noopener">Le Monde ↗</a><a class="dict-a" href="https://www.lefigaro.fr/" target="_blank" rel="noopener">Le Figaro ↗</a><a class="dict-a" href="https://dictionnaire.lerobert.com/" target="_blank" rel="noopener">Le Robert ↗</a></div></div>
+  </div></div>`;
+}
+function les(){const l=LV()[li];let h=`<span class="eb">Lessons · Dual-Pane</span><h2>Bài học</h2><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><button class="b ${lvl=="A1"?"":"l"}" style="margin:0" onclick="lvl='A1';li=0;draw()">A1</button><button class="b ${lvl=="A2"?"":"l"}" style="margin:0" onclick="lvl='A2';li=0;draw()">A2</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">${LV().map((x,i)=>`<button class="b ${i==li?"":"l"}" style="margin:0;padding:6px 12px;font-size:13px" onclick="li=${i};draw()">Bài ${i+1}${S.sc[K(i)]!=null?" ("+S.sc[K(i)]+"%)":""}</button>`).join("")}</div>`;
+let left=`<div class="c dual-left"><span class="eb">Lý thuyết &amp; Ví dụ</span><h3>${l.t}</h3>${lof()}${l.th}`;
+if(l.dl)left+=`<h3>Hội thoại <button class="b l" onclick="say('${E(l.dl.map(x=>x[0].replace("— ","")).join(" "))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe cả đoạn</button></h3>`+l.dl.map(x=>`<p><button class="b l" style="padding:3px 7px" onclick="say('${E(x[0].replace("— ",""))}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg></button> ${x[0]}<br><span class="m">${x[1]}</span></p>`).join("");
+left+=`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);font-size:12.5px"><span class="m">Tra từ điển đơn ngữ (khuyến nghị từ B1+): </span>${dictLinks(l.t.split(/[·—(]/)[0].trim().split(" ")[0])}</div></div>`;
+const a=Q[K(li)]||(Q[K(li)]={});
+let right=`<div class="c"><span class="eb">Thực hành tương tác</span><h3>Bài tập (${Object.keys(a).length}/${l.q.length})</h3>`+l.q.map((q,i)=>`<div style="margin-bottom:14px"><b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<button class="b l op" onclick="pick(${i},${j})">${o}</button>`).join("")+(a[i]!=null?`<div class="${a[i]==q[2]?"ok":"bad"}" style="margin-top:6px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,0.04)">${a[i]==q[2]?"Đúng. ":"Chưa đúng — Đáp án: "+q[1][q[2]]+". "}${q[3]}</div>`:"")+`</div>`).join("");
+const n=Object.keys(a).length;if(n==l.q.length)right+=`<p><b>Điểm: ${S.sc[K(li)]}%</b> <button class="b" onclick="delete Q['${K(li)}'];draw()">Làm lại</button></p>`;
+right+=`</div>`;
+return h+`<div class="dual-pane">${left}${right}</div>`+tieredResourcesHTML();}
 function pick(i,j){const a=Q[K(li)]||(Q[K(li)]={});if(a[i]!=null)return;a[i]=j;const q=LV()[li].q;if(j!=q[i][2])logErr(q[i][0],lvl+" · "+LV()[li].t);if(Object.keys(a).length==q.length){S.sc[K(li)]=Math.round(q.filter((x,k)=>a[k]==x[2]).length/q.length*100)}act();draw()}
 let vMode="card",vHint=0,vqList=[],vqIdx=0,vqAns=null,vqOk=0,vqWrong=[],vqType="mix",vqOnlyDue=0,vQ="";
 const _vSnd='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
@@ -3515,7 +3742,7 @@ function list(){
 function vRowsHTML(qStr){
   const q=(qStr||"").trim().toLowerCase();
   const rows=q?V.filter(w=>(w.f+" "+w.vi+" "+w.ex+" "+w.exv).toLowerCase().includes(q)):V;
-  return rows.map(w=>`<tr><td><b>${esc(w.f)}</b>${w.g?" <small class='m'>("+w.g+")</small>":""}<br><small class="m">/${esc(w.ipa)}/</small></td><td>${esc(w.vi)}</td><td><div style="font-size:13px;line-height:1.45">${esc(w.ex)} <button class="b l" style="padding:2px 6px;margin:0 0 0 2px" onclick="say('${E(w.ex)}')">${_vSnd}</button><br><span class="m">${esc(w.exv)}</span></div></td></tr>`).join("");
+  return rows.map(w=>`<tr><td><b>${esc(w.f)}</b>${w.g?" <small class='m'>("+w.g+")</small>":""}<br><small class="m">/${esc(w.ipa)}/</small><br>${dictLinks(w.f)}</td><td>${esc(w.vi)}</td><td><div style="font-size:13px;line-height:1.45">${esc(w.ex)} <button class="b l" style="padding:2px 6px;margin:0 0 0 2px" onclick="say('${E(w.ex)}')">${_vSnd}</button><br><span class="m">${esc(w.exv)}</span></div></td></tr>`).join("");
 }
 function rate(g){const w=due()[0],c=S.cards[w.f]||{i:0,ef:2.3};
 if(g==0){c.i=0;c.ef=Math.max(1.3,c.ef-.2);c.due=Date.now()+6e5}else{c.i=g==1?Math.max(1,Math.round(c.i*1.2)):g==2?(c.i==0?1:c.i==1?3:Math.round(c.i*c.ef)):(c.i==0?3:Math.round(c.i*c.ef*1.3));if(g==3)c.ef=Math.min(2.8,c.ef+.1);c.due=Date.now()+c.i*864e5}
@@ -3526,8 +3753,75 @@ let si=0;const SP=[{n:"Giới thiệu bản thân",t:"Bonjour ! Je m'appelle Lin
 {n:"Một ngày của tôi",t:"Le matin, je travaille à huit heures. À midi, je mange du pain. Le soir, je finis à six heures et je rentre à la maison.",h:"Kể 3–4 việc trong ngày kèm giờ giấc."},
 {n:"Ở quán cà phê",t:"Bonjour ! Je voudrais un café, s'il vous plaît. Ça coûte combien ? Merci, au revoir !",h:"Đóng vai khách: gọi món, hỏi giá, cảm ơn. Thử thay bằng món khác."},
 {n:"Hỏi đường",t:"Excusez-moi, où est la gare, s'il vous plaît ? Tout droit, puis à gauche. Merci beaucoup !",h:"Hỏi và chỉ đường đến một nơi quen thuộc với bạn."}];
+let spkMode="topic",faQ=0,faAns=null,faIdx=0;
+const PHON_LAB=[
+  {t:"1. Âm /ʁ/ cuống họng (không rung đầu lưỡi)",desc:"Thả lỏng đầu lưỡi phía sau răng dưới, đẩy nhẹ luồng hơi ở cuống họng (giống tiếng khò nhẹ chữ 'kh').",items:[
+    ["rue, rouge, Paris, merci","ʁy, ʁuʒ, pa.ʁi, mɛʁ.si","Đường phố, màu đỏ, Paris, cảm ơn"],
+    ["travailler, rencontrer, architecture","tʁa.va.je, ʁɑ̃.kɔ̃.tʁe, aʁ.ʃi.tɛk.tyʁ","Làm việc, gặp gỡ, kiến trúc"]
+  ]},
+  {t:"2. Nhịp điệu Groupe rythmique (nhấn âm tiết cuối cụm)",desc:"Tiếng Pháp không nhấn thanh điệu từng chữ; cả cụm đọc liền mạch rồi kéo dài nhẹ đúng âm tiết cuối.",rhythm:[
+    {txt:"Je vais à l'école",syls:[["Je",0],["vais",0],["à",0],["l'é-",0],["cole",1]]},
+    {txt:"Nous habitons à Paris",syls:[["Nou-",0],["sa-",0],["bi-",0],["tons",0],["à",0],["Pa-",0],["ris",1]]}
+  ]},
+  {t:"3. Nối âm bắt buộc (Liaisons)",desc:"Nối phụ âm cuối sang nguyên âm hoặc 'h' câm đầu từ sau (sau les, des, nous, vous, un, deux…).",lia:[
+    ["les‿amis","les amis","le.za.mi","những người bạn"],
+    ["des‿enfants","des enfants","de.zɑ̃.fɑ̃","những đứa trẻ"],
+    ["nous‿avons","nous avons","nu.za.vɔ̃","chúng tôi có"],
+    ["vous‿êtes","vous êtes","vu.zɛt","bạn/quý vị là"],
+    ["un‿étudiant","un étudiant","œ̃.ne.ty.djɑ̃","một sinh viên"],
+    ["deux‿heures","deux heures","dø.zœʁ","hai giờ"]
+  ]},
+  {t:"4. Bật phụ âm cuối & cặp nguyên âm ngắn/dài",desc:"Phân biệt rõ /t, d, k, s, z/ khi đứng trước chữ 'e' câm hoặc ngoại lệ CaReFuL, và giữ khác biệt độ mở nguyên âm.",items:[
+    ["la mer / la mère","la mɛʁ / la mɛːʁ","Biển / người mẹ"],
+    ["le lit / le lu","lə li / lə ly","Cái giường / phần đã đọc"],
+    ["avec, sept, bus, sud","a.vɛk, sɛt, bys, syd","Với, số 7, xe buýt, hướng Nam"]
+  ]}
+];
+const FAUX_AMIS=[
+  ["pin","une pile","cục pin (không phải 'pin' = cây thông / le pin)","J'achète une pile pour la télécommande."],
+  ["boa","un pourboire","tiền boa (tiền tip quán ăn)","On laisse un pourboire au serveur."],
+  ["gôm","une gomme","cục tẩy (không phải keo dán = la colle)","Prête-moi ta gomme, s'il te plaît."],
+  ["mít tinh","une réunion","cuộc họp (không phải biểu tình = manifestation)","La réunion commence à neuf heures."],
+  ["ga","une gare","nhà ga tàu hỏa","Le train part de la gare du Nord."],
+  ["bốt","une botte","đôi ủng / giày cao cổ","Elle porte des bottes noires en hiver."],
+  ["xăng","l'essence (f.)","nhiên liệu xăng (không phải sang = sang/máu)","Je dois faire le plein d'essence."],
+  ["xà phòng","un savon","bánh xà phòng rửa tay","Lave-toi les mains avec du savon."],
+  ["ca-táp","un cartable","cặp sách đi học","Il range ses livres dans son cartable."],
+  ["búp bê","une poupée","con búp bê","La petite fille joue avec une poupée."]
+];
+function phonLabHTML(){
+  const _pl='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>';
+  return`<div class="c"><span class="eb">Phonetics &amp; Shadowing Lab</span><h3 style="margin-top:2px">4 lỗi phát âm phổ biến nhất của người Việt</h3><p class="m" style="margin-bottom:0">Bấm nghe chậm 0.65× trước, nhại theo ngay (Shadowing) rồi dùng khung ghi âm bên dưới để tự đối chiếu.</p></div>`
+  +PHON_LAB.map(sec=>{
+    let body="";
+    if(sec.rhythm)body=sec.rhythm.map(r=>`<div style="margin:10px 0"><div class="rhythm">${r.syls.map(s=>`<span class="rsyl ${s[1]?"st":""}">${s[0]}</span>`).join("")}</div><button class="b l" style="margin:0;padding:5px 11px;font-size:12.5px" onclick="say('${E(r.txt)}')">${_pl}Nghe nhịp</button> <button class="b l" style="margin:0;padding:5px 11px;font-size:12.5px" onclick="say('${E(r.txt)}',.65)">${_pl}Chậm</button></div>`).join("");
+    if(sec.lia)body=`<div style="display:grid;gap:8px;margin-top:8px">`+sec.lia.map(x=>`<div class="fa-card" style="margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><div><span class="lia" style="font-size:16px">${x[0]}</span> <span class="m">/${x[2]}/ · ${x[3]}</span></div><div><button class="b l" style="margin:0;padding:4px 10px;font-size:12.5px" onclick="say('${E(x[1])}')">${_pl}Nghe</button> <button class="b l" style="margin:0;padding:4px 10px;font-size:12.5px" onclick="say('${E(x[1])}',.65)">${_pl}Chậm</button></div></div>`).join("")+`</div>`;
+    if(sec.items)body=sec.items.map(it=>`<div class="fa-card" style="margin:8px 0 0"><div style="font-weight:700;font-size:15.5px">${it[0]}</div><div class="m" style="font-size:13px;margin:2px 0 8px">/${it[1]}/ · ${it[2]}</div><button class="b l" style="margin:0;padding:4px 10px;font-size:12.5px" onclick="say('${E(it[0])}')">${_pl}Nghe</button> <button class="b l" style="margin:0;padding:4px 10px;font-size:12.5px" onclick="say('${E(it[0])}',.65)">${_pl}Chậm</button></div>`).join("");
+    return`<div class="c"><h3>${sec.t}</h3><p class="m" style="margin-top:0">${sec.desc}</p>${body}</div>`;
+  }).join("");
+}
+function fauxAmisHTML(){
+  const _pl='<svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>';
+  const curF=FAUX_AMIS[faIdx%FAUX_AMIS.length];
+  const opts=[curF[1],FAUX_AMIS[(faIdx+3)%FAUX_AMIS.length][1],FAUX_AMIS[(faIdx+5)%FAUX_AMIS.length][1],FAUX_AMIS[(faIdx+7)%FAUX_AMIS.length][1]].sort();
+  return`<div class="c"><span class="eb">Cảnh báo "Từ giả" (Faux Amis)</span><h3 style="margin-top:2px">Ôn nhanh từ mượn Việt–Pháp dễ lệch nghĩa</h3>
+    <p style="margin:6px 0">Trong tiếng Việt gọi là <b>“${curF[0]}”</b> — từ tiếng Pháp đúng là gì?</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px">`+opts.map((o,i)=>{
+      const isOk=o===curF[1];
+      let cls="vq-opt";
+      if(faAns!==null){if(isOk)cls+=" vq-ok";else if(i===faAns)cls+=" vq-bad";}
+      return`<button class="${cls}" ${faAns!==null?"disabled":""} onclick="faAns=${i};draw()">${o}</button>`;
+    }).join("")+`</div>`
+    +(faAns!==null?`<div class="vq-fb ${opts[faAns]===curF[1]?"ok":"bad"}" style="margin-top:10px"><b>${opts[faAns]===curF[1]?"Đúng!":"Chưa đúng."}</b> ${curF[1]} — ${curF[2]}<br><i>${curF[3]}</i> <button class="b l" style="padding:3px 8px;margin:0 0 0 4px" onclick="say('${E(curF[3])}')">${_pl}Nghe</button><div style="margin-top:8px"><button class="b" style="margin:0" onclick="faIdx++;faAns=null;draw()">Từ tiếp theo →</button></div></div>`:"")
+  +`</div><div class="c"><h3>Bảng đối chiếu 10 từ giả phổ biến</h3>`
+  +FAUX_AMIS.map(f=>`<div class="fa-card"><div class="fa-pair"><span class="fa-wrong">“${f[0]}”</span><span>→</span><span class="fa-right">${f[1]}</span>${dictLinks(f[1])}</div><div class="m" style="font-size:13px;margin-bottom:4px">${f[2]}</div><div style="font-size:13.5px"><i>${f[3]}</i> <button class="b l" style="padding:2px 7px;margin:0 0 0 4px;font-size:12px" onclick="say('${E(f[3])}')">${_pl}Nghe</button></div></div>`).join("")+`</div>`;
+}
 function spk(){const t=SP[si].t;
-return`<span class="eb">Speaking</span><h2>Luyện nói</h2><div>${SP.map((x,i)=>`<button class="b ${i==si?"":"l"}" onclick="si=${i};draw()">${x.n}</button>`).join("")}</div><div class="c"><p>Bài nói mẫu (A1):</p><p><i>${t}</i></p><button class="b l" onclick="say('${E(t)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(t)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button><p class="m">${SP[si].h}</p></div>
+const bar=`<div class="c" style="display:flex;flex-wrap:wrap;gap:6px"><button class="b ${spkMode=="topic"?"":"l"}" style="margin:0" onclick="spkMode='topic';draw()">Chủ đề luyện nói</button><button class="b ${spkMode=="lab"?"":"l"}" style="margin:0" onclick="spkMode='lab';draw()">Lab Ngữ âm (4 lỗi)</button><button class="b ${spkMode=="faux"?"":"l"}" style="margin:0" onclick="spkMode='faux';draw()">Từ giả Faux Amis</button></div>`;
+const head=`<span class="eb">Speaking &amp; Phonetics</span><h2>Luyện nói &amp; Ngữ âm</h2>`+bar;
+if(spkMode=="faux")return head+fauxAmisHTML();
+if(spkMode=="lab")return head+phonLabHTML()+`<div class="c"><h3 style="margin-top:0">Ghi âm đối chiếu (Shadowing)</h3><button class="b" onclick="rc()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ghi âm</button><button class="b l" onclick="rec&&rec.state=='recording'&&rec.stop()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Dừng</button><div id="ra"></div></div>`;
+return head+`<div>${SP.map((x,i)=>`<button class="b ${i==si?"":"l"}" onclick="si=${i};draw()">${x.n}</button>`).join("")}</div><div class="c"><p>Bài nói mẫu (A1):</p><p><i>${t}</i></p><button class="b l" onclick="say('${E(t)}')"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe</button><button class="b l" onclick="say('${E(t)}',.6)"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4.5 19 12 7 19.5 7 4.5"/></svg>Nghe chậm</button><p class="m">${SP[si].h}</p></div>
 <div class="c"><button class="b" onclick="rc()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ghi âm</button><button class="b l" onclick="rec&&rec.state=='recording'&&rec.stop()"><svg class="i mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Dừng</button><div id="ra"></div><p id="rt" class="m"></p><h3>Tự đánh giá</h3>${["Phụ âm cuối câm đúng","Âm r từ cuống họng","Có đủ động từ être/avoir/habiter","Nói liền mạch, không dừng quá 3 giây"].map(x=>`<label><input type="checkbox"> ${x}</label><br>`).join("")}</div>`}
 async function rc(){if(!navigator.mediaDevices||!window.MediaRecorder){$("#rt").textContent="Trình duyệt hoặc ngữ cảnh này không hỗ trợ ghi âm. Hãy thử Chrome/Edge và cho phép micro.";return}
 try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());$("#ra").innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(chunks))}"></audio>`;act()};rec.start();$("#rt").textContent="Đang ghi âm…"}catch(e){$("#rt").textContent="Không truy cập được micro: "+e.message}}
